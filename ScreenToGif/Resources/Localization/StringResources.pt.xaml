@@ -623,7 +623,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">O caminho da biblioteca Gifski contém um ou mais caracteres inválidos. Por favor, selecione um caminho válido para o executável.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licença do FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licença do Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Licença do SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Sem permissão de gravação na pasta</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Não é possível salvar o download na pasta devido à falta de permissão de gravação.&#10;&#10;Gostaria de iniciar o downloader como administrador para finalizar o download?</s:String>
     

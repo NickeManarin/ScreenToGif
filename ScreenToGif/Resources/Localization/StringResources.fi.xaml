@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Gifski-kirjaston polku sisältää yhden tai useamman virheellisen merkin. Valitse kirjastolle kelvollinen sijainti.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg lisenssi</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski lisenssi</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx lisenssi</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Puuttuva kirjoitusoikeus kansiossa</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Latausta ei ole mahdollista tallentaa kansioon, koska kirjoitusoikeudet puuttuvat.&#10;&#10;Haluaisitko käynnistää latausohjelman järjestelmänvalvojan oikeuksin, jotta lataus saataisiin valmiiksi?</s:String>
     

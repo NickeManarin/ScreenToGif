@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">مسار القابل للتنفيذ جيرسكي يحتوي على واحد او اكثر من الاحرف غير صالحه. الرجاء تحديد موقع صالح له قابل للتنفيذ.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg رخصة</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski رخصه</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx رخصة</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">إذن الكتابة مفقود في المجلد</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">لا يمكن حفظ التنزيل في المجلد بسبب عدم وجود صلاحيات كتابة.&#10;&#10;هل ترغب في تشغيل أداة التنزيل بصلاحيات المسؤول لإكمال التنزيل؟</s:String>
 

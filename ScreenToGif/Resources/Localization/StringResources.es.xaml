@@ -503,7 +503,6 @@
     <s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">La ruta de acceso de las bibliotecas SharpDx contiene uno o varios caracteres no válidos. Seleccione una carpeta válida para esas bibliotecas.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licencia FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licencia Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Licencia SharpDx</s:String>
 
     <!--Options • Donations-->
     <s:String x:Key="S.Options.Donate.Donate">Donar</s:String>

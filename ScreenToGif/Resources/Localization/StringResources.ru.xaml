@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Путь к Gifski содержит недопустимые символы. Выберите правильное расположение файла.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Лицензия FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Лицензия Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Лицензия SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Отсутствует разрешение на запись в папку</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Невозможно сохранить загрузку в папке из-за отсутствия разрешения на запись.&#10;&#10;Запустить загрузчик с правами администратора, чтобы завершить загрузку?</s:String>
     

@@ -591,7 +591,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">வபவசுகி நூலகத்தின் பாதையில் ஒன்று அல்லது அதற்கு மேற்பட்ட செல்லாத எழுத்துக்கள் உள்ளன. அந்த நூலகத்திற்கு ஒரு செல்லுபடியாகும் இடத்தைத் தேர்ந்தெடு.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">வேமுபநிகு உரிமம்</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">வபவசுகி உரிமம்</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">கூர்டிஎஃ உரிமம்</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">கோப்புறையில் எழுத இசைவு இல்லை</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">எழுதும் இசைவு இல்லாததால் கோப்புறையில் பதிவிறக்கத்தைச் சேமிக்க முடியாது.&#10;&#10;நிர்வாக உரிமைகளுடன் பதிவிறக்கியைத் தொடங்க விரும்புகிறீர்களா? பதிவிறக்கம்?</s:String>
     

@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Il percorso dell'eseguibile di Gifski contiene uno o più caratteri non validi. Selezionare una posizione valida dell'eseguibile.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licenza FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licenza Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Licenza SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Autorizzazione di scrittura mancante nella cartella</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Non è possibile salvare il download nella cartella per mancanza dei permessi di scrittura.&#10;&#10;Avviare il download con diritti di amministratore per terminare il download?</s:String>
     

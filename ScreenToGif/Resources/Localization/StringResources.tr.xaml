@@ -577,7 +577,6 @@
     <s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">SharpDx kütüphanesinin yolu bir veya daha fazla geçersiz karakter içeriyor. Lütfen kütüphane için geçerli bir konum seçin.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg lisansı</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski lisansı</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx lisansı</s:String>
 
     <!--Options • Donations-->
     <s:String x:Key="S.Options.Donate.Donate">Bağış Yap</s:String>

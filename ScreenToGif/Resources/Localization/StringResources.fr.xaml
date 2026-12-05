@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Le chemin de l'exécutable Gifski contient un ou plusieurs caractères non valides. Veuillez sélectionner un emplacement valide pour cet exécutable.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licence FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licence Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Licence SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Permission d'écriture manquante dans le dossier</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Il n'est pas possible d'enregistrer le téléchargement dans le dossier en raison d'un manque d'autorisation d'écriture.&#10;&#10;Voulez-vous démarrer le téléchargeur avec des droits d'administration pour terminer le téléchargement ?</s:String>
     

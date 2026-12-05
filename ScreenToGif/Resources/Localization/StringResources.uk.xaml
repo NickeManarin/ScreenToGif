@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Шлях до бібліотеки Gifski містить один або декілька неприпустимих символів. Будь ласка, виберіть правильне розташування для цієї бібліотеки.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Ліцензія FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Ліцензія Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Ліцензія SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Відсутній дозвіл на запис у папці</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Неможливо зберегти завантаження у теці через відсутність прав на запис.&#10;&#10;Бажаєте запустити завантажувач з адміністративними правами, щоб завершити завантаження?</s:String>
     

@@ -498,7 +498,6 @@
     <!--<s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">The path for the SharpDx libraries contains one or more invalid characters. Please, select a valid folder for those libraries.</s:String>-->
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg 라이선스</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski 라이선스</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx 라이센스</s:String>
 
     <!--Options • Donations-->
     <s:String x:Key="S.Options.Donate.Donate">기부</s:String>

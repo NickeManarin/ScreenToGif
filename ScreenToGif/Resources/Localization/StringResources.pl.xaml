@@ -588,7 +588,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Ścieżka do Gifski zawiera jeden lub więcej nieprawidłowych znaków. Proszę, wybierz właściwą ścieżkę.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licencja FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licencja Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Licencja SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Brak uprawnień do zapisu do katalogu</s:String>
     <!--<s:String x:Key="S.Options.Extras.Permission.Observation">It's not possible to save the download in the folder due to a lack of write permission.&#10;&#10;Would you like to start the downloader with administrative rights to finish the download?</s:String>-->
     

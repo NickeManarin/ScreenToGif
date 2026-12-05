@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Cesta spustitelného souboru Gifski obsahuje neplatné znaky. Prosím zvolte platné umístění souboru.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg licence</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski licence</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx licence</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Chybí oprávnění pro zápis do složky</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Stahovanou položku není možné uložit do složky kvůli chybějící oprávněním k zápisu.&#10;&#10;Chcete spustit stahovač s právy správce, aby se stahování dokončilo?</s:String>
     

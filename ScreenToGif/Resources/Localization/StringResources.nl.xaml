@@ -590,7 +590,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Het pad van Gifski bevat een of meer ongeldige tekens. Selecteer de juiste locatie van het bestand.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg licentie</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski licentie</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx-licentie</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Geen bewerkingsrechten voor deze map</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Het is niet mogelijk om de download in de map op te slaan vanwege een gebrek aan schrijfrechten. &#10;&#10;Wil je de downloader starten met beheerdersrechten om de download te voltooien?</s:String>
     

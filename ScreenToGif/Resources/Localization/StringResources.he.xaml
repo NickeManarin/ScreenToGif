@@ -588,7 +588,6 @@
     <s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">הנתיב של ספריות SharpDx מכיל תו אחד או יותר לא חוקיים. אנא בחר תיקייה תקפה עבור ספריות אלה.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">רישיון FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">רישיון גיפסקי</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">רישיון SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">חסרה הרשאת כתיבה בתיקייה</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">לא ניתן לשמור את ההורדה בתיקייה בגלל היעדר הרשאת כתיבה. &#10; &#10; האם ברצונך להפעיל את ההורדה עם זכויות ניהול כדי לסיים את ההורדה?</s:String>
     

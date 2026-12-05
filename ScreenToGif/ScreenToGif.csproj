@@ -129,7 +129,8 @@
     <PackageReference Include="KGySoft.Drawing.Wpf" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="SharpDX.Direct3D11" />
+    <PackageReference Include="Vortice.Direct3D11" />
+    <PackageReference Include="Vortice.DXGI" />
     <PackageReference Include="System.Management" />
   </ItemGroup>
   <ItemGroup>

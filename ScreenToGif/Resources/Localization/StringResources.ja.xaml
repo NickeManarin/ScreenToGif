@@ -578,7 +578,6 @@
     <s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">SharpDx フォルダー用のパスは、不正な文字を一つ以上含んでいます。不正な文字を含まないフォルダーを選択してください。</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg ライセンス</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski ライセンス</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx ライセンス</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">フォルダの書き込み権限がありません</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">書き込み権限がないため、ダウンロードしたものをフォルダに保存することができません。 &#10;&#10;ダウンロードを終了するために、管理者権限でダウンローダーを起動しますか？</s:String>
     

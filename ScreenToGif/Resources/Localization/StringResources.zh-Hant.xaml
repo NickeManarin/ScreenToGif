@@ -620,7 +620,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Gifski 元件的路徑包含一個或多個無效字元。請為該可執行檔案選擇一個有效的位置。</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg 授權條款</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski 授權條款</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx 授權條款</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">缺少資料夾的寫入權限</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">因缺少資料夾寫入權限而無法儲存下載的資料。&#10;&#10;請問您想要使用系統管理員權限來啟動下載器嗎？</s:String>
 

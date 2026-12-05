@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">A Gifski könyvtár elérési útja egy vagy több érvénytelen karaktert tartalmaz. Válassz érvényes helyet a könyvtárhoz.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg licenc</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski licenc</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx licenc</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Hiányzó írási engedély a mappában</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">A letöltést nem lehet elmenteni a mappába az írási jogosultság hiánya miatt.&#10;&#10;Szeretnéd a letöltőprogramot rendszergazdai jogokkal elindítani, hogy befejezze a letöltést?</s:String>
     

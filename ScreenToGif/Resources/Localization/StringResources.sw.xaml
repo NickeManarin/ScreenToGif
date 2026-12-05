@@ -465,7 +465,6 @@
     <s:String x:Key="S.Options.Extras.SharpDxLocation.Invalid">Kijia cha maktaba ya SharpDx ina vibambo batili moja au zaidi. Tafadhali, chagua folda halali ya maktaba hizo.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Leseni ya FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Leseni ya Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Leseni ya SharpDx</s:String>
 
     <!--Options • Donations-->
     <s:String x:Key="S.Options.Donate.Donate">Toa mchango</s:String>

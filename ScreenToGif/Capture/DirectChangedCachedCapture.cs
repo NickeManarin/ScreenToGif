@@ -3,11 +3,12 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using ScreenToGif.Model;
 using ScreenToGif.Util;
-using SharpDX;
-using SharpDX.Direct3D11;
-using SharpDX.DXGI;
-using SharpDX.Mathematics.Interop;
-using MapFlags = SharpDX.Direct3D11.MapFlags;
+using SharpGen.Runtime;
+using Vortice;
+using Vortice.Direct3D11;
+using Vortice.DXGI;
+using Box = Vortice.Mathematics.Box;
+using MapFlags = Vortice.Direct3D11.MapFlags;
 
 namespace ScreenToGif.Capture;
 
@@ -21,7 +22,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
         try
         {
             //Try to get the duplicated output frame within given time.
-            res = DuplicatedOutput.TryAcquireNextFrame(0, out var info, out var resource);
+            res = DuplicatedOutput.AcquireNextFrame(0, out var info, out var resource);
 
             if (res.Failure || resource == null || info.TotalMetadataBufferSize == 0)
             {
@@ -33,14 +34,14 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             #region Process changes
 
             //Copy resource into memory that can be accessed by the CPU.
-            using (var screenTexture = resource.QueryInterface<Texture2D>())
+            using (var screenTexture = resource.QueryInterface<ID3D11Texture2D>())
             {
                 #region Moved rectangles
 
-                var movedRectangles = new OutputDuplicateMoveRectangle[info.TotalMetadataBufferSize];
-                DuplicatedOutput.GetFrameMoveRects(movedRectangles.Length, movedRectangles, out var movedRegionsLength);
+                var movedRectangles = new OutduplMoveRect[info.TotalMetadataBufferSize];
+                DuplicatedOutput.GetFrameMoveRects((uint)movedRectangles.Length, movedRectangles, out var movedRegionsLength).CheckError();
 
-                for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutputDuplicateMoveRectangle)); movedIndex++)
+                for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutduplMoveRect)); movedIndex++)
                 {
                     //Crop the destination rectangle to the scree area rectangle.
                     var left = Math.Max(movedRectangles[movedIndex].DestinationRect.Left, Left);
@@ -55,8 +56,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
                         var sourceWidth = movedRectangles[movedIndex].SourcePoint.X + (right - left);
                         var sourceHeight = movedRectangles[movedIndex].SourcePoint.Y + (bottom - top);
 
-                        Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1),
-                            StagingTexture, 0, left - Left, top - Top);
+                        Device.ImmediateContext.CopySubresourceRegion(StagingTexture, 0, (uint)(left - Left), (uint)(top - Top), 0, screenTexture, 0, new Box(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1));
                         wasCaptured = true;
                     }
                 }
@@ -65,10 +65,10 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
 
                 #region Dirty rectangles
 
-                var dirtyRectangles = new RawRectangle[info.TotalMetadataBufferSize];
-                DuplicatedOutput.GetFrameDirtyRects(dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength);
+                var dirtyRectangles = new RawRect[info.TotalMetadataBufferSize];
+                DuplicatedOutput.GetFrameDirtyRects((uint)dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength).CheckError();
 
-                for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRectangle)); dirtyIndex++)
+                for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRect)); dirtyIndex++)
                 {
                     //Crop screen positions and size to frame sizes.
                     var left = Math.Max(dirtyRectangles[dirtyIndex].Left, Left);
@@ -79,7 +79,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
                     //Copies from the screen texture only the area which the user wants to capture.
                     if (right > left && bottom > top)
                     {
-                        Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(left, top, 0, right, bottom, 1), StagingTexture, 0, left - Left, top - Top);
+                        Device.ImmediateContext.CopySubresourceRegion(StagingTexture, 0, (uint)(left - Left), (uint)(top - Top), 0, screenTexture, 0, new Box(left, top, 0, right, bottom, 1));
                         wasCaptured = true;
                     }
                 }
@@ -98,13 +98,12 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
 
             #region Gets the image data
 
-            //Gets the staging texture as a stream.
-            var data = Device.ImmediateContext.MapSubresource(StagingTexture, 0, MapMode.Read, MapFlags.None, out var stream);
+            //Maps the staging texture, so the CPU can read its pixels.
+            var data = Device.ImmediateContext.Map(StagingTexture, 0, MapMode.Read, MapFlags.None);
 
-            if (data.IsEmpty)
+            if (data.DataPointer == IntPtr.Zero)
             {
-                Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
-                stream?.Dispose();
+                Device.ImmediateContext.Unmap(StagingTexture, 0);
                 resource.Dispose();
                 return FrameCount;
             }
@@ -113,30 +112,29 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             FrameCount++;
             frame.Path = $"{Project.FullPath}{FrameCount}.png";
             frame.Delay = FrameRate.GetMilliseconds();
-            frame.DataLength = stream.Length;
-            frame.Data = new byte[stream.Length];
+            frame.DataLength = (long)data.RowPitch * Height;
+            frame.Data = new byte[frame.DataLength];
 
             //BGRA32 is 4 bytes.
             for (var height = 0; height < Height; height++)
             {
-                stream.Position = height * data.RowPitch;
-                Marshal.Copy(new IntPtr(stream.DataPointer.ToInt64() + height * data.RowPitch), frame.Data, height * Width * 4, Width * 4);
+                Marshal.Copy(IntPtr.Add(data.DataPointer, height * (int)data.RowPitch), frame.Data, height * Width * 4, Width * 4);
             }
 
             BlockingCollection.Add(frame);
 
             #endregion
 
-            Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+            Device.ImmediateContext.Unmap(StagingTexture, 0);
 
             resource.Dispose();
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.WaitTimeout.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.WaitTimeout.Code)
         {
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceRemoved.Result.Code || se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceReset.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceRemoved.Code || se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceReset.Code)
         {
             //When the device gets lost or reset, the resources should be instantiated again.
             DisposeInternal();
@@ -157,7 +155,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             {
                 //Only release the frame if there was a success in capturing it.
                 if (res.Success)
-                    DuplicatedOutput.ReleaseFrame();
+                    DuplicatedOutput.ReleaseFrame().CheckError();
             }
             catch (Exception e)
             {
@@ -174,7 +172,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
         try
         {
             //Try to get the duplicated output frame within given time.
-            res = DuplicatedOutput.TryAcquireNextFrame(0, out var info, out var resource);
+            res = DuplicatedOutput.AcquireNextFrame(0, out var info, out var resource);
 
             //Checks how to proceed with the capture. It could have failed, or the screen, cursor or both could have been captured.
             if ((res.Failure || resource == null) && info.TotalMetadataBufferSize == 0 && info.LastMouseUpdateTime == 0)
@@ -197,14 +195,14 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             if (info.TotalMetadataBufferSize > 0 && resource != null)
             {
                 //Copies the screen data into memory that can be accessed by the CPU.
-                using (var screenTexture = resource.QueryInterface<Texture2D>())
+                using (var screenTexture = resource.QueryInterface<ID3D11Texture2D>())
                 {
                     #region Moved rectangles
 
-                    var movedRectangles = new OutputDuplicateMoveRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameMoveRects(movedRectangles.Length, movedRectangles, out var movedRegionsLength);
+                    var movedRectangles = new OutduplMoveRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameMoveRects((uint)movedRectangles.Length, movedRectangles, out var movedRegionsLength).CheckError();
 
-                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutputDuplicateMoveRectangle)); movedIndex++)
+                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutduplMoveRect)); movedIndex++)
                     {
                         //Crop the destination rectangle to the scree area rectangle.
                         var left = Math.Max(movedRectangles[movedIndex].DestinationRect.Left, Left);
@@ -219,8 +217,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
                             var sourceWidth = movedRectangles[movedIndex].SourcePoint.X + (right - left);
                             var sourceHeight = movedRectangles[movedIndex].SourcePoint.Y + (bottom - top);
 
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1),
-                                BackingTexture, 0, left - Left, top - Top);
+                            Device.ImmediateContext.CopySubresourceRegion(BackingTexture, 0, (uint)(left - Left), (uint)(top - Top), 0, screenTexture, 0, new Box(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1));
 
                             wasCaptured = true;
                         }
@@ -230,10 +227,10 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
 
                     #region Dirty rectangles
 
-                    var dirtyRectangles = new RawRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameDirtyRects(dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength);
+                    var dirtyRectangles = new RawRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameDirtyRects((uint)dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength).CheckError();
 
-                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRectangle)); dirtyIndex++)
+                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRect)); dirtyIndex++)
                     {
                         //Crop screen positions and size to frame sizes.
                         var left = Math.Max(dirtyRectangles[dirtyIndex].Left, Left);
@@ -244,7 +241,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
                         //Copies from the screen texture only the area which the user wants to capture.
                         if (right > left && bottom > top)
                         {
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(left, top, 0, right, bottom, 1), BackingTexture, 0, left - Left, top - Top);
+                            Device.ImmediateContext.CopySubresourceRegion(BackingTexture, 0, (uint)(left - Left), (uint)(top - Top), 0, screenTexture, 0, new Box(left, top, 0, right, bottom, 1));
                             wasCaptured = true;
                         }
                     }
@@ -254,7 +251,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             }
 
             //Copy the captured desktop texture into a staging texture, in order to show the mouse cursor and not make the captured texture dirty with it.
-            Device.ImmediateContext.CopyResource(BackingTexture, StagingTexture);
+            Device.ImmediateContext.CopyResource(StagingTexture, BackingTexture);
 
             //Gets the cursor image and merges with the staging texture.
             if (!GetCursor(StagingTexture, info, frame) && !wasCaptured)
@@ -271,13 +268,12 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
 
             #region Gets the image data
 
-            //Gets the staging texture as a stream.
-            var data = Device.ImmediateContext.MapSubresource(StagingTexture, 0, MapMode.Read, MapFlags.None, out var stream);
+            //Maps the staging texture, so the CPU can read its pixels.
+            var data = Device.ImmediateContext.Map(StagingTexture, 0, MapMode.Read, MapFlags.None);
 
-            if (data.IsEmpty)
+            if (data.DataPointer == IntPtr.Zero)
             {
-                Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
-                stream?.Dispose();
+                Device.ImmediateContext.Unmap(StagingTexture, 0);
                 resource?.Dispose();
                 return FrameCount;
             }
@@ -286,31 +282,29 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             FrameCount++;
             frame.Path = $"{Project.FullPath}{FrameCount}.png";
             frame.Delay = FrameRate.GetMilliseconds();
-            frame.DataLength = stream.Length;
-            frame.Data = new byte[stream.Length];
+            frame.DataLength = (long)data.RowPitch * Height;
+            frame.Data = new byte[frame.DataLength];
 
             //BGRA32 is 4 bytes.
             for (var height = 0; height < Height; height++)
             {
-                stream.Position = height * data.RowPitch;
-                Marshal.Copy(new IntPtr(stream.DataPointer.ToInt64() + height * data.RowPitch), frame.Data, height * Width * 4, Width * 4);
+                Marshal.Copy(IntPtr.Add(data.DataPointer, height * (int)data.RowPitch), frame.Data, height * Width * 4, Width * 4);
             }
 
             BlockingCollection.Add(frame);
 
             #endregion
 
-            Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
-            stream.Dispose();
+            Device.ImmediateContext.Unmap(StagingTexture, 0);
             resource?.Dispose();
 
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.WaitTimeout.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.WaitTimeout.Code)
         {
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceRemoved.Result.Code || se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceReset.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceRemoved.Code || se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceReset.Code)
         {
             //When the device gets lost or reset, the resources should be instantiated again.
             DisposeInternal();
@@ -332,7 +326,7 @@ internal class DirectChangedCachedCapture : DirectCachedCapture
             {
                 //Only release the frame if there was a success in capturing it.
                 if (res.Success)
-                    DuplicatedOutput.ReleaseFrame();
+                    DuplicatedOutput.ReleaseFrame().CheckError();
             }
             catch (Exception e)
             {

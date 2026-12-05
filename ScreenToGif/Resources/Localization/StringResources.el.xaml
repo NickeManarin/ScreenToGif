@@ -587,7 +587,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Η διαδρομή της βιβλιοθήκης Gifski περιέχει έναν ή περισσότερους μη έγκυρους χαρακτήρες. Επιλέξτε μια έγκυρη τοποθεσία για αυτήν τη βιβλιοθήκη.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Άδεια χρήσης FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Άδεια χρήσης Gifski</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">Άδεια χρήσης  SharpDx</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Λείπουν δικαιώματα εγγραφής στο φάκελο</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Δεν είναι δυνατή η αποθήκευση της λήψης στο φάκελο λόγω έλλειψης δικαιωμάτων εγγραφής.&#10;&#10; Θέλετε να ξεκινήσετε τη λήψη με δικαιώματα διαχειριστή για να ολοκληρώσετε τη λήψη?</s:String>
     

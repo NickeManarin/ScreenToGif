@@ -4,19 +4,21 @@ using ScreenToGif.Model;
 using ScreenToGif.Native.External;
 using ScreenToGif.Native.Structs;
 using ScreenToGif.Util;
-using SharpDX;
-using SharpDX.Direct3D;
-using SharpDX.Direct3D11;
-using SharpDX.DXGI;
-using SharpDX.Mathematics.Interop;
+using SharpGen.Runtime;
+using Vortice;
+using Vortice.Direct3D;
+using Vortice.Direct3D11;
+using Vortice.DXGI;
+using Vortice.DXGI.Debug;
+using Box = Vortice.Mathematics.Box;
+using MapFlags = Vortice.Direct3D11.MapFlags;
 using System;
+using System.Collections.Generic;
 using System.Drawing.Imaging;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
-using Device = SharpDX.Direct3D11.Device;
-using MapFlags = SharpDX.Direct3D11.MapFlags;
 
 namespace ScreenToGif.Capture;
 
@@ -38,38 +40,38 @@ internal class DirectImageCapture : BaseCapture
     /// <summary>
     /// The current device being duplicated.
     /// </summary>
-    protected internal Device Device;
+    protected internal ID3D11Device Device;
 
     /// <summary>
     /// The desktop duplication interface.
     /// </summary>
-    protected internal OutputDuplication DuplicatedOutput;
+    protected internal IDXGIOutputDuplication DuplicatedOutput;
 
     /// <summary>
     /// The rotation of the screen.
     /// </summary>
-    protected internal DisplayModeRotation DisplayRotation;
+    protected internal ModeRotation DisplayRotation;
 
     /// <summary>
     /// The texture used to copy the pixel data from the desktop to the destination image.
     /// </summary>
-    protected internal Texture2D StagingTexture;
+    protected internal ID3D11Texture2D StagingTexture;
 
     /// <summary>
     /// The texture used exclusively to be a backing texture when capturing the cursor shape.
     /// This texture will always hold only the desktop texture, without the cursor.
     /// </summary>
-    protected internal Texture2D BackingTexture;
+    protected internal ID3D11Texture2D BackingTexture;
 
     /// <summary>
     /// The texture used exclusively to be a backing texture when capturing screens which are rotated.
     /// </summary>
-    protected internal Texture2D TransformTexture;
+    protected internal ID3D11Texture2D TransformTexture;
 
     /// <summary>
     /// Texture used to merge the cursor with the background image (desktop).
     /// </summary>
-    protected internal Texture2D CursorStagingTexture;
+    protected internal ID3D11Texture2D CursorStagingTexture;
 
     /// <summary>
     /// The buffer that holds all pixel data of the cursor.
@@ -79,12 +81,12 @@ internal class DirectImageCapture : BaseCapture
     /// <summary>
     /// The details of the cursor.
     /// </summary>
-    protected internal OutputDuplicatePointerShapeInformation CursorShapeInfo;
+    protected internal OutduplPointerShapeInfo CursorShapeInfo;
 
     /// <summary>
     /// The previous position of the mouse cursor.
     /// </summary>
-    protected internal OutputDuplicatePointerPosition PreviousPosition;
+    protected internal OutduplPointerPosition PreviousPosition;
 
     /// <summary>
     /// The latest time in which a frame or metadata was captured.
@@ -102,6 +104,19 @@ internal class DirectImageCapture : BaseCapture
     /// Flag that holds the information whether the previous capture had a major crash.
     /// </summary>
     protected internal bool MajorCrashHappened = false;
+
+    /// <summary>
+    /// The feature levels that Direct3D 11 uses when none are specified (the levels SharpDX used to request).
+    /// </summary>
+    private static readonly FeatureLevel[] DefaultFeatureLevels =
+    [
+        FeatureLevel.Level_11_0,
+        FeatureLevel.Level_10_1,
+        FeatureLevel.Level_10_0,
+        FeatureLevel.Level_9_3,
+        FeatureLevel.Level_9_2,
+        FeatureLevel.Level_9_1
+    ];
 
     #endregion
 
@@ -128,54 +143,37 @@ internal class DirectImageCapture : BaseCapture
         MajorCrashHappened = false;
 
 #if DEBUG
-        Device = new Device(DriverType.Hardware, DeviceCreationFlags.Debug);
+        Device = D3D11.D3D11CreateDevice(DriverType.Hardware, DeviceCreationFlags.Debug, DefaultFeatureLevels);
 
-        var debug = SharpDX.DXGI.InfoQueue.TryCreate();
-        debug?.SetBreakOnSeverity(DebugId.All, InformationQueueMessageSeverity.Corruption, true);
-        debug?.SetBreakOnSeverity(DebugId.All, InformationQueueMessageSeverity.Error, true);
-        debug?.SetBreakOnSeverity(DebugId.All, InformationQueueMessageSeverity.Warning, true);
+        if (DXGI.DXGIGetDebugInterface1(out IDXGIInfoQueue debug).Success)
+        {
+            using (debug)
+            {
+                debug.SetBreakOnSeverity(DXGI.DebugAll, InfoQueueMessageSeverity.Corruption, true);
+                debug.SetBreakOnSeverity(DXGI.DebugAll, InfoQueueMessageSeverity.Error, true);
+                debug.SetBreakOnSeverity(DXGI.DebugAll, InfoQueueMessageSeverity.Warning, true);
+            }
+        }
 
-        var debug2 = DXGIDebug.TryCreate();
-        debug2?.ReportLiveObjects(DebugId.Dx, DebugRloFlags.Summary | DebugRloFlags.Detail);
-
+        if (DXGI.DXGIGetDebugInterface1(out IDXGIDebug debug2).Success)
+        {
+            using (debug2)
+                debug2.ReportLiveObjects(DXGI.DebugDx, ReportLiveObjectFlags.Summary | ReportLiveObjectFlags.Detail);
+        }
 #else
-        Device = new Device(DriverType.Hardware, DeviceCreationFlags.VideoSupport);
+        Device = D3D11.D3D11CreateDevice(DriverType.Hardware, DeviceCreationFlags.VideoSupport, DefaultFeatureLevels);
 #endif
 
-        using (var multiThread = Device.QueryInterface<Multithread>())
+        using (var multiThread = Device.QueryInterface<ID3D11Multithread>())
             multiThread.SetMultithreadProtected(true);
 
         //Texture used to copy contents from the GPU to be accessible by the CPU.
-        StagingTexture = new Texture2D(Device, new Texture2DDescription
-        {
-            ArraySize = 1,
-            BindFlags = BindFlags.None,
-            CpuAccessFlags = CpuAccessFlags.Read,
-            Format = Format.B8G8R8A8_UNorm,
-            Width = Width,
-            Height = Height,
-            OptionFlags = ResourceOptionFlags.None,
-            MipLevels = 1,
-            SampleDescription = new SampleDescription(1, 0),
-            Usage = ResourceUsage.Staging
-        });
+        StagingTexture = CreateTexture(Width, Height, BindFlags.None, ResourceUsage.Staging, CpuAccessFlags.Read);
 
         //Texture that is used to receive the pixel data from the GPU.
-        BackingTexture = new Texture2D(Device, new Texture2DDescription
-        {
-            ArraySize = 1,
-            BindFlags = BindFlags.RenderTarget | BindFlags.ShaderResource,
-            CpuAccessFlags = CpuAccessFlags.None,
-            Format = Format.B8G8R8A8_UNorm,
-            Width = Width,
-            Height = Height,
-            OptionFlags = ResourceOptionFlags.None,
-            MipLevels = 1,
-            SampleDescription = new SampleDescription(1, 0),
-            Usage = ResourceUsage.Default
-        });
+        BackingTexture = CreateTexture(Width, Height, BindFlags.RenderTarget | BindFlags.ShaderResource, ResourceUsage.Default, CpuAccessFlags.None);
 
-        using (var factory = new Factory1())
+        using (var factory = DXGI.CreateDXGIFactory1<IDXGIFactory1>())
         {
             //Get the Output1 based on the current capture region position.
             using (var output1 = GetOutput(factory))
@@ -185,19 +183,19 @@ internal class DirectImageCapture : BaseCapture
                     //Make sure to run with the integrated graphics adapter if using a Microsoft hybrid system. https://stackoverflow.com/a/54196789/1735672
                     DuplicatedOutput = output1.DuplicateOutput(Device);
                 }
-                catch (SharpDXException e) when (e.Descriptor == SharpDX.DXGI.ResultCode.NotCurrentlyAvailable)
+                catch (SharpGenException e) when (e.ResultCode.Code == Vortice.DXGI.ResultCode.NotCurrentlyAvailable.Code)
                 {
                     throw new Exception("Too many applications using the Desktop Duplication API. Please close one of the applications and try again.", e);
                 }
-                catch (SharpDXException e) when (e.Descriptor == SharpDX.DXGI.ResultCode.Unsupported)
+                catch (SharpGenException e) when (e.ResultCode.Code == Vortice.DXGI.ResultCode.Unsupported.Code)
                 {
                     throw new GraphicsConfigurationException("The Desktop Duplication API is not supported on this computer.", e);
                 }
-                catch (SharpDXException e) when (e.Descriptor == SharpDX.DXGI.ResultCode.InvalidCall)
+                catch (SharpGenException e) when (e.ResultCode.Code == Vortice.DXGI.ResultCode.InvalidCall.Code)
                 {
                     throw new GraphicsConfigurationException("The Desktop Duplication API is not supported on this screen.", e);
                 }
-                catch (SharpDXException e) when (e.Descriptor.NativeApiCode == "E_INVALIDARG")
+                catch (SharpGenException e) when (e.ResultCode.Code == Result.InvalidArg.Code)
                 {
                     throw new GraphicsConfigurationException("Looks like that the Desktop Duplication API is not supported on this screen.", e);
                 }
@@ -208,18 +206,31 @@ internal class DirectImageCapture : BaseCapture
     /// <summary>
     /// Get the correct Output1 based on region to be captured.
     /// </summary>
-    private Output1 GetOutput(Factory1 factory)
+    private IDXGIOutput1 GetOutput(IDXGIFactory1 factory)
     {
+        var outputs = new List<IDXGIOutput>();
+
         try
         {
+            //Lists the outputs (screens) of all adapters (graphics cards).
+            for (uint adapterIndex = 0; factory.EnumAdapters1(adapterIndex, out var adapter).Success; adapterIndex++)
+            {
+                using (adapter)
+                {
+                    for (uint outputIndex = 0; adapter.EnumOutputs(outputIndex, out var enumeratedOutput).Success; outputIndex++)
+                        outputs.Add(enumeratedOutput);
+                }
+            }
+
             //Gets the output with the bigger area being intersected.
-            var output = factory.Adapters1.SelectMany(s => s.Outputs).FirstOrDefault(f => f.Description.DeviceName == DeviceName) ??
-                         factory.Adapters1.SelectMany(s => s.Outputs).OrderByDescending(f =>
+            var output = outputs.FirstOrDefault(f => f.Description.DeviceName == DeviceName) ??
+                         outputs.OrderByDescending(f =>
                          {
-                             var x = Math.Max(Left, f.Description.DesktopBounds.Left);
-                             var num1 = Math.Min(Left + Width, f.Description.DesktopBounds.Right);
-                             var y = Math.Max(Top, f.Description.DesktopBounds.Top);
-                             var num2 = Math.Min(Top + Height, f.Description.DesktopBounds.Bottom);
+                             var bounds = f.Description.DesktopCoordinates;
+                             var x = Math.Max(Left, bounds.Left);
+                             var num1 = Math.Min(Left + Width, bounds.Right);
+                             var y = Math.Max(Top, bounds.Top);
+                             var num2 = Math.Min(Top + Height, bounds.Bottom);
 
                              if (num1 >= x && num2 >= y)
                                  return num1 - x + num2 - y;
@@ -231,36 +242,39 @@ internal class DirectImageCapture : BaseCapture
                 throw new Exception($"Could not find a proper output device for the area of L: {Left}, T: {Top}, Width: {Width}, Height: {Height}.");
 
             //Position adjustments, so the correct region is captured.
-            OffsetLeft = output.Description.DesktopBounds.Left;
-            OffsetTop = output.Description.DesktopBounds.Top;
-            DisplayRotation = output.Description.Rotation;
+            var description = output.Description;
+            OffsetLeft = description.DesktopCoordinates.Left;
+            OffsetTop = description.DesktopCoordinates.Top;
+            DisplayRotation = description.Rotation;
 
-            if (DisplayRotation != DisplayModeRotation.Identity)
-            {
-                //Texture that is used to receive the pixel data from the GPU.
-                TransformTexture = new Texture2D(Device, new Texture2DDescription
-                {
-                    ArraySize = 1,
-                    BindFlags = BindFlags.RenderTarget | BindFlags.ShaderResource,
-                    CpuAccessFlags = CpuAccessFlags.None,
-                    Format = Format.B8G8R8A8_UNorm,
-                    Width = Height,
-                    Height = Width,
-                    OptionFlags = ResourceOptionFlags.None,
-                    MipLevels = 1,
-                    SampleDescription = new SampleDescription(1, 0),
-                    Usage = ResourceUsage.Default
-                });
-            }
+            //Texture that is used to receive the pixel data from the GPU.
+            if (DisplayRotation != ModeRotation.Identity)
+                TransformTexture = CreateTexture(Height, Width, BindFlags.RenderTarget | BindFlags.ShaderResource, ResourceUsage.Default, CpuAccessFlags.None);
 
             //Create textures in here, after detecting the orientation?
 
-            return output.QueryInterface<Output1>();
+            //QueryInterface adds its own reference, so all enumerated outputs can be released below.
+            return output.QueryInterface<IDXGIOutput1>();
         }
-        catch (SharpDXException ex)
+        catch (SharpGenException ex)
         {
             throw new Exception("Could not find the specified output device.", ex);
         }
+        finally
+        {
+            foreach (var enumeratedOutput in outputs)
+                enumeratedOutput.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Creates a single BGRA texture, the format used by the Desktop Duplication API.
+    /// </summary>
+    protected internal ID3D11Texture2D CreateTexture(int width, int height, BindFlags bindFlags, ResourceUsage usage, CpuAccessFlags cpuAccessFlags)
+    {
+        var description = new Texture2DDescription(Format.B8G8R8A8_UNorm, (uint)width, (uint)height, 1, 1, bindFlags, usage, cpuAccessFlags, 1, 0, ResourceOptionFlags.None);
+
+        return Device.CreateTexture2D(description);
     }
 
 
@@ -271,7 +285,7 @@ internal class DirectImageCapture : BaseCapture
         try
         {
             //Try to get the duplicated output frame within given time.
-            res = DuplicatedOutput.TryAcquireNextFrame(0, out var info, out var resource);
+            res = DuplicatedOutput.AcquireNextFrame(0, out var info, out var resource);
 
             if (FrameCount == 0 && (res.Failure || resource == null))
             {
@@ -286,14 +300,14 @@ internal class DirectImageCapture : BaseCapture
             if (info.TotalMetadataBufferSize > 0)
             {
                 //Copy resource into memory that can be accessed by the CPU.
-                using (var screenTexture = resource.QueryInterface<Texture2D>())
+                using (var screenTexture = resource.QueryInterface<ID3D11Texture2D>())
                 {
                     #region Moved rectangles
 
-                    var movedRectangles = new OutputDuplicateMoveRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameMoveRects(movedRectangles.Length, movedRectangles, out var movedRegionsLength);
+                    var movedRectangles = new OutduplMoveRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameMoveRects((uint)movedRectangles.Length, movedRectangles, out var movedRegionsLength).CheckError();
 
-                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutputDuplicateMoveRectangle)); movedIndex++)
+                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutduplMoveRect)); movedIndex++)
                     {
                         //Crop the destination rectangle to the screen area rectangle.
                         var left = Math.Max(movedRectangles[movedIndex].DestinationRect.Left, Left - OffsetLeft);
@@ -308,9 +322,7 @@ internal class DirectImageCapture : BaseCapture
                             var sourceWidth = movedRectangles[movedIndex].SourcePoint.X + (right - left);
                             var sourceHeight = movedRectangles[movedIndex].SourcePoint.Y + (bottom - top);
 
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0,
-                                new ResourceRegion(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1),
-                                StagingTexture, 0, left - (Left - OffsetLeft), top - (Top - OffsetTop));
+                            Device.ImmediateContext.CopySubresourceRegion(StagingTexture, 0, (uint)(left - (Left - OffsetLeft)), (uint)(top - (Top - OffsetTop)), 0, screenTexture, 0, new Box(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1));
                         }
                     }
 
@@ -318,10 +330,10 @@ internal class DirectImageCapture : BaseCapture
 
                     #region Dirty rectangles
 
-                    var dirtyRectangles = new RawRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameDirtyRects(dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength);
+                    var dirtyRectangles = new RawRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameDirtyRects((uint)dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength).CheckError();
 
-                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRectangle)); dirtyIndex++)
+                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRect)); dirtyIndex++)
                     {
                         //Crop screen positions and size to frame sizes.
                         var left = Math.Max(dirtyRectangles[dirtyIndex].Left, Left - OffsetLeft);
@@ -331,7 +343,7 @@ internal class DirectImageCapture : BaseCapture
 
                         //Copies from the screen texture only the area which the user wants to capture.
                         if (right > left && bottom > top)
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(left, top, 0, right, bottom, 1), StagingTexture, 0, left - (Left - OffsetLeft), top - (Top - OffsetTop));
+                            Device.ImmediateContext.CopySubresourceRegion(StagingTexture, 0, (uint)(left - (Left - OffsetLeft)), (uint)(top - (Top - OffsetTop)), 0, screenTexture, 0, new Box(left, top, 0, right, bottom, 1));
                     }
 
                     #endregion
@@ -342,12 +354,12 @@ internal class DirectImageCapture : BaseCapture
 
             #region Gets the image data
 
-            //Gets the staging texture as a stream.
-            var data = Device.ImmediateContext.MapSubresource(StagingTexture, 0, MapMode.Read, MapFlags.None);
+            //Maps the staging texture, so the CPU can read its pixels.
+            var data = Device.ImmediateContext.Map(StagingTexture, 0, MapMode.Read, MapFlags.None);
 
-            if (data.IsEmpty)
+            if (data.DataPointer == IntPtr.Zero)
             {
-                Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+                Device.ImmediateContext.Unmap(StagingTexture, 0);
                 resource?.Dispose();
                 return FrameCount;
             }
@@ -363,10 +375,10 @@ internal class DirectImageCapture : BaseCapture
             for (var y = 0; y < Height; y++)
             {
                 //Copy a single line.
-                Utilities.CopyMemory(destPtr, sourcePtr, Width * 4);
+                MemoryHelpers.CopyMemory(destPtr, sourcePtr, Width * 4);
 
                 //Advance pointers.
-                sourcePtr = IntPtr.Add(sourcePtr, data.RowPitch);
+                sourcePtr = IntPtr.Add(sourcePtr, (int)data.RowPitch);
                 destPtr = IntPtr.Add(destPtr, mapDest.Stride);
             }
 
@@ -384,16 +396,16 @@ internal class DirectImageCapture : BaseCapture
 
             #endregion
 
-            Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+            Device.ImmediateContext.Unmap(StagingTexture, 0);
 
             resource?.Dispose();
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.WaitTimeout.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.WaitTimeout.Code)
         {
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceRemoved.Result.Code || se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceReset.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceRemoved.Code || se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceReset.Code)
         {
             //When the device gets lost or reset, the resources should be instantiated again.
             DisposeInternal();
@@ -418,7 +430,7 @@ internal class DirectImageCapture : BaseCapture
             {
                 //Only release the frame if there was a success in capturing it.
                 if (res.Success)
-                    DuplicatedOutput.ReleaseFrame();
+                    DuplicatedOutput.ReleaseFrame().CheckError();
             }
             catch (Exception e)
             {
@@ -439,7 +451,7 @@ internal class DirectImageCapture : BaseCapture
         try
         {
             //Try to get the duplicated output frame within given time.
-            res = DuplicatedOutput.TryAcquireNextFrame(0, out var info, out var resource);
+            res = DuplicatedOutput.AcquireNextFrame(0, out var info, out var resource);
 
             //Checks how to proceed with the capture. It could have failed, or the screen, cursor or both could have been captured.
             if (FrameCount == 0 && info.LastMouseUpdateTime == 0 && (res.Failure || resource == null))
@@ -462,14 +474,14 @@ internal class DirectImageCapture : BaseCapture
             if (info.TotalMetadataBufferSize > 0)
             {
                 //Copies the screen data into memory that can be accessed by the CPU.
-                using (var screenTexture = resource.QueryInterface<Texture2D>())
+                using (var screenTexture = resource.QueryInterface<ID3D11Texture2D>())
                 {
                     #region Moved rectangles
 
-                    var movedRectangles = new OutputDuplicateMoveRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameMoveRects(movedRectangles.Length, movedRectangles, out var movedRegionsLength);
+                    var movedRectangles = new OutduplMoveRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameMoveRects((uint)movedRectangles.Length, movedRectangles, out var movedRegionsLength).CheckError();
 
-                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutputDuplicateMoveRectangle)); movedIndex++)
+                    for (var movedIndex = 0; movedIndex < movedRegionsLength / Marshal.SizeOf(typeof(OutduplMoveRect)); movedIndex++)
                     {
                         //Crop the destination rectangle to the screen area rectangle.
                         var left = Math.Max(movedRectangles[movedIndex].DestinationRect.Left, Left - OffsetLeft);
@@ -484,9 +496,7 @@ internal class DirectImageCapture : BaseCapture
                             var sourceWidth = movedRectangles[movedIndex].SourcePoint.X + (right - left);
                             var sourceHeight = movedRectangles[movedIndex].SourcePoint.Y + (bottom - top);
 
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0,
-                                new ResourceRegion(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1),
-                                BackingTexture, 0, left - (Left - OffsetLeft), top - (Top - OffsetTop));
+                            Device.ImmediateContext.CopySubresourceRegion(BackingTexture, 0, (uint)(left - (Left - OffsetLeft)), (uint)(top - (Top - OffsetTop)), 0, screenTexture, 0, new Box(movedRectangles[movedIndex].SourcePoint.X, movedRectangles[movedIndex].SourcePoint.Y, 0, sourceWidth, sourceHeight, 1));
                         }
                     }
 
@@ -494,10 +504,10 @@ internal class DirectImageCapture : BaseCapture
 
                     #region Dirty rectangles
 
-                    var dirtyRectangles = new RawRectangle[info.TotalMetadataBufferSize];
-                    DuplicatedOutput.GetFrameDirtyRects(dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength);
+                    var dirtyRectangles = new RawRect[info.TotalMetadataBufferSize];
+                    DuplicatedOutput.GetFrameDirtyRects((uint)dirtyRectangles.Length, dirtyRectangles, out var dirtyRegionsLength).CheckError();
 
-                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRectangle)); dirtyIndex++)
+                    for (var dirtyIndex = 0; dirtyIndex < dirtyRegionsLength / Marshal.SizeOf(typeof(RawRect)); dirtyIndex++)
                     {
                         //Crop screen positions and size to frame sizes.
                         var left = Math.Max(dirtyRectangles[dirtyIndex].Left, Left - OffsetLeft);
@@ -507,7 +517,7 @@ internal class DirectImageCapture : BaseCapture
 
                         //Copies from the screen texture only the area which the user wants to capture.
                         if (right > left && bottom > top)
-                            Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(left, top, 0, right, bottom, 1), BackingTexture, 0, left - (Left - OffsetLeft), top - (Top - OffsetTop));
+                            Device.ImmediateContext.CopySubresourceRegion(BackingTexture, 0, (uint)(left - (Left - OffsetLeft)), (uint)(top - (Top - OffsetTop)), 0, screenTexture, 0, new Box(left, top, 0, right, bottom, 1));
                     }
 
                     #endregion
@@ -517,7 +527,7 @@ internal class DirectImageCapture : BaseCapture
             if (info.TotalMetadataBufferSize > 0 || info.LastMouseUpdateTime > 0)
             {
                 //Copy the captured desktop texture into a staging texture, in order to show the mouse cursor and not make the captured texture dirty with it.
-                Device.ImmediateContext.CopyResource(BackingTexture, StagingTexture);
+                Device.ImmediateContext.CopyResource(StagingTexture, BackingTexture);
 
                 //Gets the cursor image and merges with the staging texture.
                 GetCursor(StagingTexture, info, frame);
@@ -531,11 +541,11 @@ internal class DirectImageCapture : BaseCapture
             #region Gets the image data
 
             //Get the desktop capture texture.
-            var data = Device.ImmediateContext.MapSubresource(StagingTexture, 0, MapMode.Read, MapFlags.None);
+            var data = Device.ImmediateContext.Map(StagingTexture, 0, MapMode.Read, MapFlags.None);
 
-            if (data.IsEmpty)
+            if (data.DataPointer == IntPtr.Zero)
             {
-                Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+                Device.ImmediateContext.Unmap(StagingTexture, 0);
                 resource?.Dispose();
                 return FrameCount;
             }
@@ -551,10 +561,10 @@ internal class DirectImageCapture : BaseCapture
             for (var y = 0; y < Height; y++)
             {
                 //Copy a single line.
-                Utilities.CopyMemory(destPtr, sourcePtr, Width * 4);
+                MemoryHelpers.CopyMemory(destPtr, sourcePtr, Width * 4);
 
                 //Advance pointers.
-                sourcePtr = IntPtr.Add(sourcePtr, data.RowPitch);
+                sourcePtr = IntPtr.Add(sourcePtr, (int)data.RowPitch);
                 destPtr = IntPtr.Add(destPtr, mapDest.Stride);
             }
 
@@ -572,16 +582,16 @@ internal class DirectImageCapture : BaseCapture
 
             #endregion
 
-            Device.ImmediateContext?.UnmapSubresource(StagingTexture, 0);
+            Device.ImmediateContext?.Unmap(StagingTexture, 0);
 
             resource?.Dispose();
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.WaitTimeout.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.WaitTimeout.Code)
         {
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceRemoved.Result.Code || se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceReset.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceRemoved.Code || se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceReset.Code)
         {
             //When the device gets lost or reset, the resources should be instantiated again.
             DisposeInternal();
@@ -606,7 +616,7 @@ internal class DirectImageCapture : BaseCapture
             {
                 //Only release the frame if there was a success in capturing it.
                 if (res.Success)
-                    DuplicatedOutput.ReleaseFrame();
+                    DuplicatedOutput.ReleaseFrame().CheckError();
             }
             catch (Exception e)
             {
@@ -627,7 +637,7 @@ internal class DirectImageCapture : BaseCapture
         try
         {
             //Try to get the duplicated output frame within given time.
-            res = DuplicatedOutput.TryAcquireNextFrame(1000, out var info, out var resource);
+            res = DuplicatedOutput.AcquireNextFrame(1000, out var info, out var resource);
 
             //Checks how to proceed with the capture. It could have failed, or the screen, cursor or both could have been captured.
             if (res.Failure || resource == null || (!showCursor && info.AccumulatedFrames == 0) || (showCursor && info.AccumulatedFrames == 0 && info.LastMouseUpdateTime <= LastProcessTime))
@@ -652,15 +662,15 @@ internal class DirectImageCapture : BaseCapture
             LastProcessTime = Math.Max(info.LastPresentTime, info.LastMouseUpdateTime);
 
             //Copy resource into memory that can be accessed by the CPU.
-            using (var screenTexture = resource.QueryInterface<Texture2D>())
+            using (var screenTexture = resource.QueryInterface<ID3D11Texture2D>())
             {
                 if (showCursor)
                 {
                     //Copies from the screen texture only the area which the user wants to capture.
-                    Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(TrueLeft, TrueTop, 0, TrueRight, TrueBottom, 1), BackingTexture, 0);
+                    Device.ImmediateContext.CopySubresourceRegion(BackingTexture, 0, 0, 0, 0, screenTexture, 0, new Box(TrueLeft, TrueTop, 0, TrueRight, TrueBottom, 1));
 
                     //Copy the captured desktop texture into a staging texture, in order to show the mouse cursor and not make the captured texture dirty with it.
-                    Device.ImmediateContext.CopyResource(BackingTexture, StagingTexture);
+                    Device.ImmediateContext.CopyResource(StagingTexture, BackingTexture);
 
                     //Gets the cursor image and merges with the staging texture.
                     GetCursor(StagingTexture, info, frame);
@@ -668,19 +678,19 @@ internal class DirectImageCapture : BaseCapture
                 else
                 {
                     //Copies from the screen texture only the area which the user wants to capture.
-                    Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, new ResourceRegion(TrueLeft, TrueTop, 0, TrueRight, TrueBottom, 1), StagingTexture, 0);
+                    Device.ImmediateContext.CopySubresourceRegion(StagingTexture, 0, 0, 0, 0, screenTexture, 0, new Box(TrueLeft, TrueTop, 0, TrueRight, TrueBottom, 1));
                 }
             }
 
             //Get the desktop capture texture.
-            var data = Device.ImmediateContext.MapSubresource(StagingTexture, 0, MapMode.Read, MapFlags.None);
+            var data = Device.ImmediateContext.Map(StagingTexture, 0, MapMode.Read, MapFlags.None);
 
-            if (data.IsEmpty)
+            if (data.DataPointer == IntPtr.Zero)
             {
                 //frame.WasDropped = true;
                 //BlockingCollection.Add(frame);
 
-                Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+                Device.ImmediateContext.Unmap(StagingTexture, 0);
                 resource.Dispose();
                 return FrameCount;
             }
@@ -698,10 +708,10 @@ internal class DirectImageCapture : BaseCapture
             for (var y = 0; y < Height; y++)
             {
                 //Copy a single line.
-                Utilities.CopyMemory(destPtr, sourcePtr, Width * 4);
+                MemoryHelpers.CopyMemory(destPtr, sourcePtr, Width * 4);
 
                 //Advance pointers.
-                sourcePtr = IntPtr.Add(sourcePtr, data.RowPitch);
+                sourcePtr = IntPtr.Add(sourcePtr, (int)data.RowPitch);
                 destPtr = IntPtr.Add(destPtr, mapDest.Stride);
             }
 
@@ -717,16 +727,16 @@ internal class DirectImageCapture : BaseCapture
 
             #endregion
 
-            Device.ImmediateContext.UnmapSubresource(StagingTexture, 0);
+            Device.ImmediateContext.Unmap(StagingTexture, 0);
 
             resource.Dispose();
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.WaitTimeout.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.WaitTimeout.Code)
         {
             return FrameCount;
         }
-        catch (SharpDXException se) when (se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceRemoved.Result.Code || se.ResultCode.Code == SharpDX.DXGI.ResultCode.DeviceReset.Result.Code)
+        catch (SharpGenException se) when (se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceRemoved.Code || se.ResultCode.Code == Vortice.DXGI.ResultCode.DeviceReset.Code)
         {
             //When the device gets lost or reset, the resources should be instantiated again.
             DisposeInternal();
@@ -748,7 +758,7 @@ internal class DirectImageCapture : BaseCapture
             {
                 //Only release the frame if there was a success in capturing it.
                 if (res.Success)
-                    DuplicatedOutput.ReleaseFrame();
+                    DuplicatedOutput.ReleaseFrame().CheckError();
             }
             catch (Exception e)
             {
@@ -763,7 +773,7 @@ internal class DirectImageCapture : BaseCapture
     }
 
 
-    protected internal bool GetCursor(Texture2D screenTexture, OutputDuplicateFrameInformation info, FrameInfo frame)
+    protected internal bool GetCursor(ID3D11Texture2D screenTexture, OutduplFrameInfo info, FrameInfo frame)
     {
         //Prepare buffer array to hold the cursor shape.
         if (CursorShapeBuffer == null || info.PointerShapeBufferSize > CursorShapeBuffer.Length)
@@ -777,7 +787,7 @@ internal class DirectImageCapture : BaseCapture
             var cursorBufferAddress = pinnedBuffer.AddrOfPinnedObject();
 
             //Load the cursor shape into the buffer.
-            DuplicatedOutput.GetFramePointerShape(info.PointerShapeBufferSize, cursorBufferAddress, out _, out CursorShapeInfo);
+            DuplicatedOutput.GetFramePointerShape(info.PointerShapeBufferSize, cursorBufferAddress, out _, out CursorShapeInfo).CheckError();
 
             //If the cursor is monochrome, it will return the cursor shape twice, one is the mask.
             if (CursorShapeInfo.Type == 1)
@@ -806,92 +816,77 @@ internal class DirectImageCapture : BaseCapture
             return false;
         }
 
+        //The Desktop Duplication API reports sizes as unsigned values, but the cut calculations below need negative numbers.
+        var shapeWidth = (int)CursorShapeInfo.Width;
+        var shapeHeight = (int)CursorShapeInfo.Height;
+        var screenDescription = screenTexture.Description;
+
         //Don't let it bleed beyond the top-left corner, calculate the dimensions of the portion of the cursor that will appear.
         var leftCut = frame.CursorX;
         var topCut = frame.CursorY;
-        var rightCut = screenTexture.Description.Width - (frame.CursorX + CursorShapeInfo.Width);
-        var bottomCut = screenTexture.Description.Height - (frame.CursorY + CursorShapeInfo.Height);
+        var rightCut = (int)screenDescription.Width - (frame.CursorX + shapeWidth);
+        var bottomCut = (int)screenDescription.Height - (frame.CursorY + shapeHeight);
 
         //Adjust to the hotspot offset, so it's possible to add the highlight correctly later.
         frame.CursorX += CursorShapeInfo.HotSpot.X;
         frame.CursorY += CursorShapeInfo.HotSpot.Y;
 
         //Don't try merging the textures if the cursor is out of bounds.
-        if (leftCut + CursorShapeInfo.Width < 1 || topCut + CursorShapeInfo.Height < 1 || rightCut + CursorShapeInfo.Width < 1 || bottomCut + CursorShapeInfo.Height < 1)
+        if (leftCut + shapeWidth < 1 || topCut + shapeHeight < 1 || rightCut + shapeWidth < 1 || bottomCut + shapeHeight < 1)
             return false;
 
         var cursorLeft = Math.Max(leftCut, 0);
         var cursorTop = Math.Max(topCut, 0);
-        var cursorWidth = leftCut < 0 ? CursorShapeInfo.Width + leftCut : rightCut < 0 ? CursorShapeInfo.Width + rightCut : CursorShapeInfo.Width;
-        var cursorHeight = topCut < 0 ? CursorShapeInfo.Height + topCut : bottomCut < 0 ? CursorShapeInfo.Height + bottomCut : CursorShapeInfo.Height;
+        var cursorWidth = leftCut < 0 ? shapeWidth + leftCut : rightCut < 0 ? shapeWidth + rightCut : shapeWidth;
+        var cursorHeight = topCut < 0 ? shapeHeight + topCut : bottomCut < 0 ? shapeHeight + bottomCut : shapeHeight;
 
         //The staging texture must be able to hold all pixels.
-        if (CursorStagingTexture == null || CursorStagingTexture.Description.Width != cursorWidth || CursorStagingTexture.Description.Height != cursorHeight)
+        if (CursorStagingTexture == null || CursorStagingTexture.Description.Width != (uint)cursorWidth || CursorStagingTexture.Description.Height != (uint)cursorHeight)
         {
             //In order to change the size of the texture, I need to instantiate it again with the new size.
             CursorStagingTexture?.Dispose();
-            CursorStagingTexture = new Texture2D(Device, new Texture2DDescription
-            {
-                ArraySize = 1,
-                BindFlags = BindFlags.None,
-                CpuAccessFlags = CpuAccessFlags.Write,
-                Height = cursorHeight,
-                Format = Format.B8G8R8A8_UNorm,
-                Width = cursorWidth,
-                MipLevels = 1,
-                OptionFlags = ResourceOptionFlags.None,
-                SampleDescription = new SampleDescription(1, 0),
-                Usage = ResourceUsage.Staging
-            });
+            CursorStagingTexture = CreateTexture(cursorWidth, cursorHeight, BindFlags.None, ResourceUsage.Staging, CpuAccessFlags.Write);
         }
 
         //The region where the cursor is located is copied to the staging texture to act as the background when dealing with masks and transparency.
         //The cutout must be the exact region needed and it can't overflow. It's not allowed to try to cut outside of the screenTexture region.
-        var region = new ResourceRegion
-        {
-            Left = cursorLeft,
-            Top = cursorTop,
-            Front = 0,
-            Right = cursorLeft + cursorWidth,
-            Bottom = cursorTop + cursorHeight,
-            Back = 1
-        };
+        var region = new Box(cursorLeft, cursorTop, 0, cursorLeft + cursorWidth, cursorTop + cursorHeight, 1);
 
         //Copy from the screen the region in which the cursor is located.
-        Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, region, CursorStagingTexture, 0);
+        Device.ImmediateContext.CopySubresourceRegion(CursorStagingTexture, 0, 0, 0, 0, screenTexture, 0, region);
 
         //Get cursor details and draw it to the staging texture.
         DrawCursorShape(CursorStagingTexture, CursorShapeInfo, CursorShapeBuffer, leftCut < 0 ? leftCut * -1 : 0, topCut < 0 ? topCut * -1 : 0, cursorWidth, cursorHeight);
 
         //Copy back the cursor texture to the screen texture.
-        Device.ImmediateContext.CopySubresourceRegion(CursorStagingTexture, 0, null, screenTexture, 0, cursorLeft, cursorTop);
+        Device.ImmediateContext.CopySubresourceRegion(screenTexture, 0, (uint)cursorLeft, (uint)cursorTop, 0, CursorStagingTexture, 0, null);
 
         return true;
     }
 
-    private void DrawCursorShape(Texture2D texture, OutputDuplicatePointerShapeInformation info, byte[] buffer, int leftCut, int topCut, int cursorWidth, int cursorHeight)
+    private void DrawCursorShape(ID3D11Texture2D texture, OutduplPointerShapeInfo info, byte[] buffer, int leftCut, int topCut, int cursorWidth, int cursorHeight)
     {
-        using (var surface = texture.QueryInterface<Surface>())
+        using (var surface = texture.QueryInterface<IDXGISurface>())
         {
             //Maps the surface, indicating that the CPU needs access to the data.
-            var rect = surface.Map(SharpDX.DXGI.MapFlags.Write);
+            var rect = surface.Map(Vortice.DXGI.MapFlags.Write);
 
             //Cursors can be divided into 3 types:
             switch (info.Type)
             {
                 //Masked monochrome, a cursor which reacts with the background.
-                case (int)OutputDuplicatePointerShapeType.Monochrome:
-                    DrawMonochromeCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, info.Pitch, buffer, info.Height);
+                case (uint)PointerShapeType.Monochrome:
+                    DrawMonochromeCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, (int)info.Pitch, buffer, (int)info.Height);
                     break;
 
                 //Color, a colored cursor which supports transparency.
-                case (int)OutputDuplicatePointerShapeType.Color:
-                    DrawColorCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, info.Pitch, buffer);
+                case (uint)PointerShapeType.Color:
+                    DrawColorCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, (int)info.Pitch, buffer);
                     break;
 
                 //Masked color, a mix of both previous types.
-                case (int)OutputDuplicatePointerShapeType.MaskedColor:
-                    DrawMaskedColorCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, info.Pitch, buffer);
+                case (uint)PointerShapeType.MaskedColor:
+                    DrawMaskedColorCursor(leftCut, topCut, cursorWidth, cursorHeight, rect, (int)info.Pitch, buffer);
                     break;
             }
 
@@ -901,6 +896,8 @@ internal class DirectImageCapture : BaseCapture
 
     private void DrawMonochromeCursor(int offsetX, int offsetY, int width, int height, DataRectangle rect, int pitch, byte[] buffer, int actualHeight)
     {
+        var surfacePitch = (int)rect.Pitch;
+
         for (var row = offsetY; row < height; row++)
         {
             //128 in binary.
@@ -917,7 +914,7 @@ internal class DirectImageCapture : BaseCapture
 
             for (var col = offsetX; col < width; col++)
             {
-                var pos = (row - offsetY) * rect.Pitch + (col - offsetX) * 4;
+                var pos = (row - offsetY) * surfacePitch + (col - offsetX) * 4;
                 var and = (buffer[row * pitch + col / 8] & mask) == mask; //Mask is take from the first half of the cursor image.
                 var xor = (buffer[row * pitch + col / 8 + actualHeight * pitch] & mask) == mask; //Mask is taken from the second half of the cursor image, hence the "+ height * pitch".
 
@@ -938,11 +935,13 @@ internal class DirectImageCapture : BaseCapture
 
     private void DrawColorCursor(int offsetX, int offsetY, int width, int height, DataRectangle rect, int pitch, byte[] buffer)
     {
+        var surfacePitch = (int)rect.Pitch;
+
         for (var row = offsetY; row < height; row++)
         {
             for (var col = offsetX; col < width; col++)
             {
-                var surfaceIndex = (row - offsetY) * rect.Pitch + (col - offsetX) * 4;
+                var surfaceIndex = (row - offsetY) * surfacePitch + (col - offsetX) * 4;
                 var bufferIndex = row * pitch + col * 4;
                 var alpha = buffer[bufferIndex + 3] + 1;
 
@@ -962,13 +961,15 @@ internal class DirectImageCapture : BaseCapture
 
     private void DrawMaskedColorCursor(int offsetX, int offsetY, int width, int height, DataRectangle rect, int pitch, byte[] buffer)
     {
+        var surfacePitch = (int)rect.Pitch;
+
         //ImageUtil.ImageMethods.SavePixelArrayToFile(buffer, width, height, 4, System.IO.Path.GetFullPath(".\\MaskedColor.png"));
 
         for (var row = offsetY; row < height; row++)
         {
             for (var col = offsetX; col < width; col++)
             {
-                var surfaceIndex = (row - offsetY) * rect.Pitch + (col - offsetX) * 4;
+                var surfaceIndex = (row - offsetY) * surfacePitch + (col - offsetX) * 4;
                 var bufferIndex = row * pitch + col * 4;
                 var maskFlag = buffer[bufferIndex + 3];
 
@@ -1082,8 +1083,8 @@ internal class DirectImageCapture : BaseCapture
 
                             Gdi32.GetDIBits(windowDeviceContext, compatibleBitmap, 0, (uint)infoHeader.biHeight, CursorShapeBuffer, ref infoHeader, DibColorModes.RgbColors);
 
-                            //CursorShapeInfo = new OutputDuplicatePointerShapeInformation();
-                            //CursorShapeInfo.Type = (int)OutputDuplicatePointerShapeType.Color;
+                            //CursorShapeInfo = new OutduplPointerShapeInfo();
+                            //CursorShapeInfo.Type = (int)PointerShapeType.Color;
                             //CursorShapeInfo.Width = bitmap.bmWidth;
                             //CursorShapeInfo.Height = bitmap.bmHeight;
                             //CursorShapeInfo.Pitch = w;
