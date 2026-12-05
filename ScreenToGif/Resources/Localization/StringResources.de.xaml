@@ -620,7 +620,6 @@
     <s:String x:Key="S.Options.Extras.GifskiLocation.Invalid">Programmpfad beinhaltet mindestens ein ungültiges Zeichen. Bitte wählen Sie korrekte Adresse aus.</s:String>
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">FFmpeg-Lizenz</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Gifski-Lizenz</s:String>
-    <s:String x:Key="S.Options.Extras.License.SharpDx">SharpDx-Lizenz</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Header">Ordner ist schreibgeschützt</s:String>
     <s:String x:Key="S.Options.Extras.Permission.Observation">Es ist nicht möglich, die heruntergeladenen Daten in dem Ordner zu speichern, da keine Schreibrechte vorhanden sind.&#10;&#10;Möchten Sie das Herunterladen mit Administratorrechten starten, um den Download zu beenden?</s:String>
     
