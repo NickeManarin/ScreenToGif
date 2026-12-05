@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0-windows7.0</TargetFramework>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>True</UseWPF>
     <DebugType>embedded</DebugType>
@@ -11,7 +11,6 @@
   <ItemGroup>
     <PackageReference Include="KGySoft.CoreLibraries" />
     <PackageReference Include="SharpCompress" />
-    <PackageReference Include="System.Drawing.Common" />
   </ItemGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <UseVSHostingProcess>true</UseVSHostingProcess>
