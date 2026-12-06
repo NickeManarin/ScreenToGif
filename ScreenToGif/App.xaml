@@ -5,6 +5,7 @@
              xmlns:cx="clr-namespace:ScreenToGif.Util.Converters"
              xmlns:n="clr-namespace:ScreenToGif.Controls"
              xmlns:viewModel="clr-namespace:ScreenToGif.ViewModel"
+             xmlns:cm="clr-namespace:System.ComponentModel;assembly=PresentationFramework"
              ShutdownMode="OnExplicitShutdown" Startup="App_Startup" Exit="App_Exit" 
              DispatcherUnhandledException="App_DispatcherUnhandledException">
 
@@ -82,6 +83,27 @@
             <c:ContentToVisibility x:Key="ContentToVisibility"/>
             <c:UriToBitmap x:Key="UriToBitmapConverter"/>
             
+            <!--Design time background-->
+            <!--The XAML designer renders a file's root as its base type (UserControl or Page), so these implicit styles reach it.
+                The trigger only fires inside the designer, and at runtime implicit styles don't apply to derived controls, so the app is unaffected.-->
+            <SolidColorBrush x:Key="Design.Background" Color="#F0F0F0"/>
+
+            <Style TargetType="{x:Type UserControl}">
+                <Style.Triggers>
+                    <Trigger Property="cm:DesignerProperties.IsInDesignMode" Value="True">
+                        <Setter Property="Background" Value="{StaticResource Design.Background}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="{x:Type Page}">
+                <Style.Triggers>
+                    <Trigger Property="cm:DesignerProperties.IsInDesignMode" Value="True">
+                        <Setter Property="Background" Value="{StaticResource Design.Background}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <!--Effects-->
             <DropShadowEffect x:Key="Shadow.Invariant" ShadowDepth="0" Color="Transparent" Opacity="0" BlurRadius="0" RenderingBias="Performance"/>
 

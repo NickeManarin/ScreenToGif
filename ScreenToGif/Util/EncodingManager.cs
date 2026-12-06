@@ -1702,19 +1702,37 @@ internal class EncodingManager
                     //Workaround, makes the size to be divisible by two.
                     firstPass += "-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" "; //"scale=iw+mod(iw,2):ih+mod(ih,2):flags=neighbor" OR "pad=width={W}:height={H}:x=0:y=0:color=black"
 
-                    //CRF.
-                    if (videoPreset.ConstantRateFactor > 0)
-                        firstPass += $"-crf {videoPreset.ConstantRateFactor.Value.ToString(CultureInfo.InvariantCulture)} ";
+                    if (videoPreset.VideoCodec is VideoCodecs.H264Nvenc or VideoCodecs.HevcNvenc)
+                    {
+                        //NVENC refuses to open with -q:v (global_quality) and ignores -crf.
+                        //Its equivalent is constant quality (-cq, 0 to 51, lower is better), taken from the CRF or, when empty, from the variable bitrate quality level.
+                        var constantQuality = videoPreset.ConstantRateFactor > 0 ? videoPreset.ConstantRateFactor.Value : videoPreset.IsVariableBitRate ? videoPreset.QualityLevel : 0;
 
-                    //Bitrate.
-                    if (videoPreset.IsVariableBitRate)
-                        firstPass += $"-q:v {videoPreset.QualityLevel.ToString(CultureInfo.InvariantCulture)} ";
+                        if (constantQuality > 0)
+                            firstPass += $"-rc vbr -cq {constantQuality.ToString(CultureInfo.InvariantCulture)} ";
+
+                        //Bitrate. Without a bitrate target, NVENC would cap the constant quality mode at its default bitrate.
+                        if (!videoPreset.IsVariableBitRate && videoPreset.BitRate > 0)
+                            firstPass += $"-b:v {videoPreset.BitRate.ToString(CultureInfo.InvariantCulture)}{videoPreset.BitRateUnit.GetDescription()} ";
+                        else if (constantQuality > 0)
+                            firstPass += "-b:v 0 ";
+                    }
                     else
                     {
-                        if (videoPreset.BitRate > 0)
-                            firstPass += $"-b:v {videoPreset.BitRate.ToString(CultureInfo.InvariantCulture)}{videoPreset.BitRateUnit.GetDescription()} ";
-                        else if (videoPreset.BitRate == 0 && (videoPreset.VideoCodec == VideoCodecs.Vp8 || videoPreset.VideoCodec == VideoCodecs.Vp9))
-                            firstPass += "-b:v 0 ";
+                        //CRF.
+                        if (videoPreset.ConstantRateFactor > 0)
+                            firstPass += $"-crf {videoPreset.ConstantRateFactor.Value.ToString(CultureInfo.InvariantCulture)} ";
+
+                        //Bitrate.
+                        if (videoPreset.IsVariableBitRate)
+                            firstPass += $"-q:v {videoPreset.QualityLevel.ToString(CultureInfo.InvariantCulture)} ";
+                        else
+                        {
+                            if (videoPreset.BitRate > 0)
+                                firstPass += $"-b:v {videoPreset.BitRate.ToString(CultureInfo.InvariantCulture)}{videoPreset.BitRateUnit.GetDescription()} ";
+                            else if (videoPreset.BitRate == 0 && (videoPreset.VideoCodec == VideoCodecs.Vp8 || videoPreset.VideoCodec == VideoCodecs.Vp9))
+                                firstPass += "-b:v 0 ";
+                        }
                     }
 
                     //Minimum bitrate.

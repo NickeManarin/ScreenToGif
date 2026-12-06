@@ -19,3 +19,5 @@ obj
 bin
 /log.txt
 *.user
+
+ScreenToGif/Logs/
