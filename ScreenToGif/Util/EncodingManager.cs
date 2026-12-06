@@ -1397,6 +1397,40 @@ internal class EncodingManager
             await stream.FlushAsync(cancellationToken);
     }
 
+    /// <summary>
+    /// Replaces the -vsync option, which FFmpeg 6 deprecated and newer builds reject, with -fps_mode.
+    /// -vsync is a global option and works anywhere, but -fps_mode is an output option, so it's moved to just before the output.
+    /// </summary>
+    private static string ReplaceVsyncWithFpsMode(string arguments)
+    {
+        if (string.IsNullOrEmpty(arguments) || !arguments.Contains("-vsync", StringComparison.Ordinal))
+            return arguments;
+
+        string mode = null;
+
+        arguments = System.Text.RegularExpressions.Regex.Replace(arguments, @"(?<=^|\s)-vsync\s+(\S+)\s*", match =>
+        {
+            //-vsync also accepted the numeric values.
+            mode = match.Groups[1].Value switch
+            {
+                "0" => "passthrough",
+                "1" => "cfr",
+                "2" => "vfr",
+                "-1" => "auto",
+                var value => value
+            };
+
+            return "";
+        });
+
+        if (mode == null || arguments.Contains("-fps_mode", StringComparison.Ordinal))
+            return arguments;
+
+        var output = arguments.LastIndexOf("{O}", StringComparison.Ordinal);
+
+        return output >= 0 ? arguments.Insert(output, $"-fps_mode {mode} ") : $"{arguments.TrimEnd()} -fps_mode {mode}";
+    }
+
     private static async Task EncodeWithFfmpeg(ExportPreset preset, List<IFrame> listFrames, int id, CancellationTokenSource tokenSource, string processing)
     {
         Update(id, EncodingStatus.Processing, null, true);
@@ -1416,7 +1450,7 @@ internal class EncodingManager
             concat.AppendLine("duration " + (frame.Delay / 1000d).ToString(CultureInfo.InvariantCulture));
         }
 
-        if (preset.Type is not ExportFormats.Gif or ExportFormats.Apng or ExportFormats.Webp or ExportFormats.Avif)
+        if (preset.Type is not (ExportFormats.Gif or ExportFormats.Apng or ExportFormats.Webp or ExportFormats.Avif))
         {
             //Fix for last frame.
             concat.AppendLine("file '" + listFrames.LastOrDefault()?.Path + "'");
@@ -1549,10 +1583,6 @@ internal class EncodingManager
                     firstPass = webpPreset.Parameters.Replace("\n", " ").Replace("\r", "");
                 else
                 {
-                    //Vsync
-                    if (webpPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {webpPreset.Vsync.ToString().ToLower()} ";
-
                     //Input, encoder and loop.
                     firstPass += "{I} -c:v libwebp_anim ";
                     firstPass += $"-loop {(webpPreset.Looped ? webpPreset.RepeatForever ? 0 : webpPreset.RepeatCount : -1)} ";
@@ -1606,10 +1636,6 @@ internal class EncodingManager
                     firstPass = avifPreset.Parameters.Replace("\n", " ").Replace("\r", "");
                 else
                 {
-                    //Vsync
-                    if (avifPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {avifPreset.Vsync.ToString().ToLower()} ";
-
                     //Input, encoder and loop.
                     firstPass += $"{{I}} -c:v {avifPreset.VideoCodec.GetLowerDescription()} ";
                     firstPass += $"-loop {(avifPreset.Looped ? avifPreset.RepeatForever ? 0 : avifPreset.RepeatCount : -1)} ";
@@ -1785,6 +1811,13 @@ internal class EncodingManager
 
                 #endregion
             }
+        }
+
+        //FFmpeg 6 and later use -fps_mode instead of -vsync, which newer builds no longer accept. Advanced parameters (and the default ones) still use it.
+        if (!UserSettings.All.HasOlderFfmpegVersion)
+        {
+            firstPass = ReplaceVsyncWithFpsMode(firstPass);
+            secondPass = ReplaceVsyncWithFpsMode(secondPass);
         }
 
         //Replace special params.

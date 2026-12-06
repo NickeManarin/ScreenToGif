@@ -1,3 +1,5 @@
+#nullable enable annotations
+
 using System.Runtime.InteropServices;
 using ScreenToGif.Native.External;
 
