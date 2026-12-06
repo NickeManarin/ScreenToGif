@@ -239,7 +239,7 @@ public static class LocalizationHelper
     private static async Task<DateTime?> GetWhenResourceWasUpdatedAsync(string culture)
     {
         //Gets the latest commit that changed the translation resource.
-        var url = $"https://api.github.com/repos/NickeManarin/ScreenToGif/commits?path=ScreenToGif/Resources/Localization/StringResources.{culture}.xaml&page=1&per_page=1";
+        var url = $"https://api.github.com/repos/{Fork.Repository}/commits?path=ScreenToGif/Resources/Localization/StringResources.{culture}.xaml&page=1&per_page=1";
 
         var proxy = WebHelper.GetProxy();
 
@@ -280,7 +280,7 @@ public static class LocalizationHelper
     /// <param name="culture">The culture of the resource to be downloaded.</param>
     private static async Task DownloadLatestAsync(string file, string culture)
     {
-        var url = $"https://api.github.com/repos/NickeManarin/ScreenToGif/contents/ScreenToGif/Resources/Localization/StringResources.{culture}.xaml";
+        var url = $"https://api.github.com/repos/{Fork.Repository}/contents/ScreenToGif/Resources/Localization/StringResources.{culture}.xaml";
         var proxy = WebHelper.GetProxy();
 
         using var handler = new HttpClientHandler();

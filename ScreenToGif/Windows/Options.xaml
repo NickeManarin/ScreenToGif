@@ -42,11 +42,11 @@
                 <c:ExListViewItem Content="{DynamicResource S.Options.Editor}" Icon="{StaticResource Vector.Editor}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.Tasks}" Icon="{StaticResource Vector.Encoder}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.Shortcuts}" Icon="{StaticResource Vector.Keyboard}"/>
-                <c:ExListViewItem Content="{DynamicResource S.Options.Language}" Icon="{StaticResource Vector.Translate}"/>
+                <c:ExListViewItem Visibility="Collapsed" Content="{DynamicResource S.Options.Language}" Icon="{StaticResource Vector.Translate}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.Storage}" Icon="{StaticResource Vector.Temporary}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.Upload}" Icon="{StaticResource Vector.Web}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.Extras}" Icon="{StaticResource Vector.Extras}"/>
-                <c:ExListViewItem Content="{DynamicResource S.Options.Donate}" Icon="{StaticResource Vector.Money}"/>
+                <c:ExListViewItem Visibility="Collapsed" Content="{DynamicResource S.Options.Donate}" Icon="{StaticResource Vector.Money}"/>
                 <c:ExListViewItem Content="{DynamicResource S.Options.About}" Icon="{StaticResource Vector.Info}"/>
             </ListView>
 

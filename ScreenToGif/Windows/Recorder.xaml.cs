@@ -653,7 +653,7 @@ public partial class Recorder
         }
 
         _preStartTimer.Stop();
-        Title = "ScreenToGif";
+        Title = Fork.AppName;
         IsRecording = true;
 
         StartCapture();
@@ -920,7 +920,7 @@ public partial class Recorder
                     #region To record again
 
                     Stage = RecorderStages.Recording;
-                    Title = "ScreenToGif";
+                    Title = Fork.AppName;
 
                     SetTaskbarButtonOverlay();
                     await PrepareCapture(false);
@@ -1037,7 +1037,7 @@ public partial class Recorder
                 return;
 
             Stage = RecorderStages.Paused;
-            Title = "ScreenToGif";
+            Title = Fork.AppName;
 
             PauseCapture();
             _limitTimer.Stop();
@@ -1107,13 +1107,13 @@ public partial class Recorder
         {
             LogWriter.Log(ex, "Error on the Stop function");
 
-            ErrorDialog.Ok("ScreenToGif", "Error while stopping", ex.Message, ex);
+            ErrorDialog.Ok(Fork.AppName, "Error while stopping", ex.Message, ex);
         }
         finally
         {
             if (IsLoaded)
             {
-                Title = "ScreenToGif";
+                Title = Fork.AppName;
                 Cursor = Cursors.Arrow;
                 ControlStackPanel.IsEnabled = true;
             }
@@ -1184,7 +1184,7 @@ public partial class Recorder
         WidthIntegerBox.IsEnabled = true;
         OutterGrid.IsEnabled = true;
 
-        Title = "ScreenToGif";
+        Title = Fork.AppName;
         Cursor = Cursors.Arrow;
         IsRecording = false;
 
@@ -1549,7 +1549,7 @@ public partial class Recorder
                 if (exception is GraphicsConfigurationException)
                     GraphicsConfigurationDialog.Ok(exception, _viewModel.CurrentMonitor);
                 else
-                    ErrorDialog.Ok("ScreenToGif", LocalizationHelper.Get("S.Recorder.Warning.CaptureNotPossible"), exception.Message, exception);
+                    ErrorDialog.Ok(Fork.AppName, LocalizationHelper.Get("S.Recorder.Warning.CaptureNotPossible"), exception.Message, exception);
 
                 Capture.Dispose();
                 Capture = null;
@@ -1611,7 +1611,7 @@ public partial class Recorder
     private void AdjustToManual()
     {
         Stage = RecorderStages.Recording;
-        Title = "ScreenToGif";
+        Title = Fork.AppName;
         FrameRate.Start(HasFixedDelay(), GetFixedDelay());
 
         AutoFitButtons();
@@ -1621,7 +1621,7 @@ public partial class Recorder
     private void AdjustToInteraction()
     {
         Stage = Project?.Frames?.Count > 0 ? RecorderStages.Paused : RecorderStages.Stopped;
-        Title = "ScreenToGif";
+        Title = Fork.AppName;
         FrameRate.Start(HasFixedDelay(), GetFixedDelay());
 
         AutoFitButtons();
@@ -1631,7 +1631,7 @@ public partial class Recorder
     private void AdjustToAutomatic()
     {
         Stage = Project?.Frames?.Count > 0 ? RecorderStages.Paused : RecorderStages.Stopped;
-        Title = "ScreenToGif";
+        Title = Fork.AppName;
         FrameRate.Stop();
 
         AutoFitButtons();

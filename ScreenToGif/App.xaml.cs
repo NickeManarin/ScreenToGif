@@ -435,9 +435,9 @@ public partial class App : IDisposable
             Current.Dispatcher.Invoke(() =>
             {
                 if (Global.IsHotFix4055002Installed && exception is XamlParseException && exception.InnerException is TargetInvocationException)
-                    ExceptionDialog.Ok(exception, "ScreenToGif", "Error while rendering visuals", exception.Message);
+                    ExceptionDialog.Ok(exception, Fork.AppName, "Error while rendering visuals", exception.Message);
                 else
-                    ExceptionDialog.Ok(exception, "ScreenToGif", "Unhandled exception", exception.Message);
+                    ExceptionDialog.Ok(exception, Fork.AppName, "Unhandled exception", exception.Message);
             });
 
             //By removing the exception, the same exception can be displayed later.

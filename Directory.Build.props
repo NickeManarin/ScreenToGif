@@ -8,7 +8,7 @@
     <Copyright>Copyright © N-Tech + Nicke Manarin 2026</Copyright>
     <PackageProjectUrl>https://nicke.tech/screentogif</PackageProjectUrl>
     <PackageReadmeFile>Readme.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/nickemanarin/screentogif</RepositoryUrl>
+    <RepositoryUrl>https://github.com/BlackMael/ScreenToGif</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>gif; recorder; editor; screen-recorder; gif-editor</PackageTags>
     <PackageLicenseExpression>MS-PL</PackageLicenseExpression>

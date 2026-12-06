@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">Gostaria de tentar guardar novamente?</s:String>
     <s:String x:Key="S.SavingSettings.Message">Parece que o ScreenToGif não tem privilégios suficientes para guardar as configurações do disco.&#10;&#10;Gostaria de tentar novamente, mas desta vez com privilégios de administrador?</s:String>
 
-    <s:String x:Key="S.Exiting.Title">A fechar o ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">A fechar o MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">Tem certeza que quer fechar?</s:String>
     <s:String x:Key="S.Exiting.Message">Todas as janela do ScreenToGif serão fechadas e o ícone da área de notificação será removido.</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">Ver a história</s:String>
 
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - Início</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - Início</s:String>
     <s:String x:Key="S.StartUp.Recorder">Gravador</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Abrir o gravador de ecrã.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Câmara</s:String>
@@ -161,7 +161,7 @@
     <s:String x:Key="S.StartUp.NewRelease.Tooltip">Mostra o ecrã de download da versão mais recente do ScreenToGif.</s:String>
 
     <!--Updater-->
-    <s:String x:Key="S.Updater.Title">ScreenToGif - Atualizador</s:String>
+    <s:String x:Key="S.Updater.Title">MyScreenToGif - Atualizador</s:String>
     <s:String x:Key="S.Updater.Header">Uma nova atualização está disponível</s:String>
     <s:String x:Key="S.Updater.NewRelease">Nova versão!</s:String>
     <s:String x:Key="S.Updater.NewRelease.Info">Nova versão disponível, Versão {0}!&#x0d;Clique aqui para mais detalhes.</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">É necessário esperar até que todas as codificações finalizem para atualizar a aplicação.</s:String>
 
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - Descarregar</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - Descarregar</s:String>
     <s:String x:Key="S.Downloader.Header">Descarregar</s:String>
     <s:String x:Key="S.Downloader.Size">{0} de {1}</s:String>
 
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Opções</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Opções</s:String>
     <s:String x:Key="S.Options.App">Geral</s:String>
     <s:String x:Key="S.Options.Recorder">Gravador</s:String>
     <s:String x:Key="S.Options.Editor">Editor</s:String>
@@ -473,7 +473,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(em dias, qualquer projeto mais antigo e que esteja fechado será apagado/descartado após abrir a aplicação)</s:String>
 
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Limpar Cache</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Limpar Cache</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Gostaria de limpar a pasta de cache?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">Quando é feita uma gravação ou é aberta alguma coisa para editar, um projeto é criado e armazenado dentro da pasta de cache.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Gostaria de remover esses projetos da pasta de cache?</s:String>
@@ -676,7 +676,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Clique ou pressione teclas para capturar</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Enquadre na Janela (Arraste e solte para enquadrar)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Contagem Regressiva</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (Pausado)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (Pausado)</s:String>
     <s:String x:Key="S.Recorder.Stopping">A parar...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">A pré-iniciar...</s:String>
 
@@ -722,14 +722,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">Esta ação irá descartar a gravação, removendo todos os quadros.&#x0d;Não pode desfazer esta operação.</s:String>
 
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Gravador de Câmara</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Gravador de Câmara</s:String>
     <s:String x:Key="S.Webcam.NoVideo">Nenhum dispositivo de vídeo encontrado :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Verificar dispositivos de vídeo.</s:String>
     <s:String x:Key="S.Webcam.Scale">Escala: x{0:0.##}</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Trocar a escala do vídeo.</s:String>
 
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Gravador de Quadro</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Gravador de Quadro</s:String>
     <s:String x:Key="S.Board.AutoRecord">Auto Gravar</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Habilita a gravação automática enquanto desenha.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [Pressione]</s:String>
@@ -903,7 +903,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Copiar link</s:String>
 
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Resultado do comando</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Resultado do comando</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Resultado do comando</s:String>
 
     <!--Notifications-->
@@ -911,7 +911,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Limpar todas as notificações</s:String>
 
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Editor</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Editor</s:String>
     <s:String x:Key="S.Editor.File">Ficheiro</s:String>
     <s:String x:Key="S.Editor.Home">Início</s:String>
     <s:String x:Key="S.Editor.Playback">Reprodução</s:String>
@@ -1346,7 +1346,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Mostrar o pressionamento de tecla mais cedo:</s:String>
     <s:String x:Key="S.KeyStrokes.By">Por (ms):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">Não existem pressionamentos de tecla na sua gravação.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Editor de Pressionamento de Teclas</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Editor de Pressionamento de Teclas</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Nº do quadro</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Teclas pressionadas</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Remover o comando de tecla</s:String>

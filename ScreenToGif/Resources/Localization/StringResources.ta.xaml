@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">அதை மீண்டும் சேமிக்க முயற்சிக்க விரும்புகிறீர்களா?</s:String>
     <s:String x:Key="S.SavingSettings.Message">திரையைவபவக்கு அமைப்புகளை வட்டில் சேமிக்க போதுமான சலுகைகள் இல்லாதது போல் தெரிகிறது.&#10;&#10;நீங்கள் மீண்டும் முயற்சிக்க விரும்புகிறீர்களா, ஆனால் இந்த முறை நிர்வாக சலுகைகளைப் பயன்படுத்துகிறீர்களா?</s:String>
     
-    <s:String x:Key="S.Exiting.Title">திரையைவபவக்கு ஐ வெளியேற்றுகிறது</s:String>
+    <s:String x:Key="S.Exiting.Title">MyScreenToGif ஐ வெளியேற்றுகிறது</s:String>
     <s:String x:Key="S.Exiting.Instruction">நீங்கள் வெளியேற விரும்புகிறீர்களா?</s:String>
     <s:String x:Key="S.Exiting.Message">அனைத்து சாளரங்களும் மூடப்படும் மற்றும் தட்டு சின்னம் அகற்றப்படும்.</s:String>  
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">வரலாற்றைக் காண்க</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">திரையைவபவக்கு - தொடக்கம்</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - தொடக்கம்</s:String>
     <s:String x:Key="S.StartUp.Recorder">பதிபான்</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">திரை பதிபானைத் திறக்கிறது,&#10;அங்கு நீங்கள் உங்கள் திரையை எளிதாகப் பதிவு செய்யத் தொடங்கலாம்.</s:String>
     <s:String x:Key="S.StartUp.Webcam">வலைநிழற்படக் கருவி</s:String>
@@ -161,7 +161,7 @@
     <s:String x:Key="S.StartUp.NewRelease.Tooltip">திரையைவபவக்கு இன் அண்மைக் கால பதிப்பைப் பதிவிறக்குகிறது.</s:String>
 
     <!--Updater-->
-    <s:String x:Key="S.Updater.Title">திரையைவபவக்கு - புதுப்பிப்பான்</s:String>
+    <s:String x:Key="S.Updater.Title">MyScreenToGif - புதுப்பிப்பான்</s:String>
     <s:String x:Key="S.Updater.Header">புதிய புதுப்பிப்பு கிடைக்கிறது</s:String>
     <s:String x:Key="S.Updater.NewRelease">புதிய வெளியீடு!</s:String>
     <s:String x:Key="S.Updater.NewRelease.Info">புதிய வெளியீடு கிடைக்கிறது, பதிப்பு {0}!&#x0d;மேலும் விவரங்களுக்கு இங்கே சொடுக்கு.</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">எல்லா குறியாக்கங்களும் முடிவடையும் வரை நீங்கள் காத்திருக்க வேண்டும் புதுப்பிக்கிறது.</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">திரையைவபவக்கு - பதிவிறக்கி</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - பதிவிறக்கி</s:String>
     <s:String x:Key="S.Downloader.Header">பதிவிறக்கி</s:String>
     <s:String x:Key="S.Downloader.Size">{0}/{1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">திரையைவபவக்கு - விருப்பங்கள்</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - விருப்பங்கள்</s:String>
     <s:String x:Key="S.Options.App">பயன்பாடு</s:String>
     <s:String x:Key="S.Options.Recorder">பதிபான்</s:String>
     <s:String x:Key="S.Options.Editor">திருத்தி</s:String>
@@ -476,7 +476,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(நாட்களில், இதை விட பழைய எந்த மூடிய திட்டப்பணியும் பயன்பாட்டைத் திறந்த பிறகு அழிக்கப்படும்/புறக்கணிக்கப்படும்)</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">திரையைவபவக்கு - தற்காலிக சேமிப்பை அழி</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - தற்காலிக சேமிப்பை அழி</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">தற்காலிக சேமிப்பை அழிக்க விரும்புகிறீர்களா?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">நீங்கள் ஒரு பதிவை உருவாக்கும்போதோ அல்லது திருத்துவதற்கு ஏதாவது ஒன்றைத் திறக்கும்போதோ, ஒரு திட்டம் உருவாக்கப்பட்டு, தற்காலிக சேமிப்பில் சேமிக்கப்படும்.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">இந்தத் திட்டங்களை தற்காலிக சேமிப்பிலிருந்து அகற்ற விரும்புகிறீர்களா?</s:String>
@@ -680,7 +680,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">பிடிக்க விசைகளைக் சொடுக்கு அல்லது அழுத்தவும்</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">சாளரத்திற்கு விற்பூட்டு செய்யவும் (விற்பூட்டு செய்ய இழுத்து விடுங்கள்)</s:String>
     <s:String x:Key="S.Recorder.PreStart">முன் தொடக்கம்:</s:String>
-    <s:String x:Key="S.Recorder.Paused">திரையைவபவக்கு (இடைநிறுத்தப்பட்டது)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (இடைநிறுத்தப்பட்டது)</s:String>
     <s:String x:Key="S.Recorder.Stopping">நிறுத்துகிறது...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">முன் தொடக்கம்...</s:String>
     
@@ -726,14 +726,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">இந்தச் செயல் பதிவை நிராகரிக்கும், அனைத்து காட்சிகளையும் நீக்கும்.&#x0d;இந்தச் செயல்பாட்டை நீங்கள் செயல்தவிர்க்க முடியாது.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">திரையைவபவக்கு - வலைநிழற்படக்கருவி பதிபான்</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - வலைநிழற்படக்கருவி பதிபான்</s:String>
     <s:String x:Key="S.Webcam.NoVideo">எந்த காணொளி சாதனமும் கண்டறியப்படவில்லை :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">காணொளி சாதனங்களைச் சரிபார்.</s:String>
     <s:String x:Key="S.Webcam.Scale">அளவிடல்: {0:0.##}x</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">காணொளியின் அளவை மாற்று.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">திரையைவபவக்கு - பலகை பதிபான்</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - பலகை பதிபான்</s:String>
     <s:String x:Key="S.Board.AutoRecord">தானியங்கு பதிவு</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">வரையும்போது பதிவை இயக்குகிறது.</s:String>
     <s:String x:Key="S.Board.CtrlHold">கட்டு [பிடி]</s:String>
@@ -909,7 +909,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">இணைப்பு நகலெடு</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">திரையைவபவக்கு - கட்டளை வெளியீடு</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - கட்டளை வெளியீடு</s:String>
     <s:String x:Key="S.Encoder.Command.Header">கட்டளை வெளியீடு</s:String>
     
     <!--Notifications-->
@@ -917,7 +917,7 @@
     <s:String x:Key="S.Notifications.Dismiss">எல்லா அறிவிப்புகளையும் நிராகரி</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">திரையைவபவக்கு - திருத்தி</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - திருத்தி</s:String>
     <s:String x:Key="S.Editor.File">கோப்பு</s:String>
     <s:String x:Key="S.Editor.Home">முகப்பு</s:String>
     <s:String x:Key="S.Editor.Playback">மீண்டும் இயக்கு</s:String>
@@ -1353,7 +1353,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">விசை அழுத்தங்களின் கண்காட்சியை சீக்கிரமாகத் தொடங்குங்கள்.</s:String>
     <s:String x:Key="S.KeyStrokes.By">இதால் (ms):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">உங்கள் பதிவில் எந்த விசை அழுத்தங்களும் இல்லை.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">திரையைவபவக்கு - விசை அழுத்தங்கள் திருத்தி</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - விசை அழுத்தங்கள் திருத்தி</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">சட்டக எண்</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">கண்டறியப்பட்ட விசை அழுத்தங்கள்</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">விசை அழுத்தங்களை அகற்று</s:String>

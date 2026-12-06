@@ -48,7 +48,7 @@
     <!--<s:String x:Key="S.SavingSettings.Instruction">Would you like to try to save it again?</s:String>-->
     <!--<s:String x:Key="S.SavingSettings.Message">Looks like ScreenToGif does not have enough privileges to save the settings to the disk.&#10;&#10;Would you like to try again, but this time using administrative privileges?</s:String>-->
     
-    <s:String x:Key="S.Exiting.Title">Zamykanie ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">Zamykanie MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">Czy jesteś pewien, że chcesz zakończyć?</s:String>
     <s:String x:Key="S.Exiting.Message">Wszystkie okna zostaną zamknięte i ikonka programu zniknie z zasobnika.</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">Pokaż historię</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - uruchomienie</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - uruchomienie</s:String>
     <s:String x:Key="S.StartUp.Recorder">Nagrywanie</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Otwiera nagrywanie ekranu, gdzie łatwo możesz rozpocząć przechwytywanie swojego monitora.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Kamera</s:String>
@@ -182,12 +182,12 @@
     <!--<s:String x:Key="S.Updater.Warning.Encoding">You need to wait for all encodings to finish before updating.</s:String>-->
     
     <!--Downloader-->
-    <!--<s:String x:Key="S.Downloader.Title">ScreenToGif - Downloader</s:String>-->
+    <!--<s:String x:Key="S.Downloader.Title">MyScreenToGif - Downloader</s:String>-->
     <!--<s:String x:Key="S.Downloader.Header">Downloader</s:String>-->
     <s:String x:Key="S.Downloader.Size">{0} z {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Opcje</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Opcje</s:String>
     <s:String x:Key="S.Options.App">Aplikacja</s:String>
     <s:String x:Key="S.Options.Recorder">Rejestrator</s:String>
     <s:String x:Key="S.Options.Editor">Edytor</s:String>
@@ -473,7 +473,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(w dniach, każdy projekt starszy niż to będzie usunięty po otwarciu edytora)</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <!--<s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Clear Cache</s:String>-->
+    <!--<s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Clear Cache</s:String>-->
     <s:String x:Key="S.Options.Storage.Cache.Header">Czy chcesz upróżnić katalog pamięci podręcznej?</s:String>
     <!--<s:String x:Key="S.Options.Storage.Cache.Info">When you create a recording or open something to edit, a project is created and stored inside the cache folder.</s:String>-->
     <!--<s:String x:Key="S.Options.Storage.Cache.Question">Would you like to remove these projects from the cache folder?</s:String>-->
@@ -677,7 +677,7 @@
     <!--<s:String x:Key="S.Recorder.ClickOrPress">Click or press keys to capture</s:String>-->
     <s:String x:Key="S.Recorder.SnapToWindow">Zrzut selektywny (Przeciągnij i upuść, by zrobić zrzut)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Przed startem</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (Zapauzowane)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (Zapauzowane)</s:String>
     <!--<s:String x:Key="S.Recorder.Stopping">Stopping...</s:String>-->
     <!--<s:String x:Key="S.Recorder.PreStarting">Pre-starting...</s:String>-->
     
@@ -723,14 +723,14 @@
     <!--<s:String x:Key="S.Recorder.Discard.Message">This action will discard the recording, removing all frames.&#x0d;You can't undo this operation.</s:String>-->
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Nagrywanie z kamery</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Nagrywanie z kamery</s:String>
     <s:String x:Key="S.Webcam.NoVideo">Nie znaleziono urządzeń wideo :c</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Sprawdzanie urządzeń wideo.</s:String>
     <s:String x:Key="S.Webcam.Scale">Skala: x{0:0.##}</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Zmień skalę wideo.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Nagrywanie tablicy</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Nagrywanie tablicy</s:String>
     <s:String x:Key="S.Board.AutoRecord">Automatyczne nagrywanie</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Włącz nagrywanie podczas rysowania.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [Przytrzymaj]</s:String>
@@ -904,7 +904,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Kopiuj link</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Wyjście Polecenia</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Wyjście Polecenia</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Wyjście Polecenia</s:String>
     
     <!--Notifications-->
@@ -912,7 +912,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Anuluj wszystkie powiadomienia</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Edytor</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Edytor</s:String>
     <s:String x:Key="S.Editor.File">Plik</s:String>
     <s:String x:Key="S.Editor.Home">Strona główna</s:String>
     <s:String x:Key="S.Editor.Playback">Odtwarzanie</s:String>
@@ -1347,7 +1347,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Pokaż wciśnięcia klawiszy wcześniej.</s:String>
     <s:String x:Key="S.KeyStrokes.By">O tyle milisekund:</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">Nie ma żadnych wciśnięć klawiszy na twoim nagraniu.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Edytor wciśnięć klawiszy</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Edytor wciśnięć klawiszy</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Numer klatki</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Wykryte wciśnięcia klawiszy</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Usuń wciśnięcie klawisza</s:String>

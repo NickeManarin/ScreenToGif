@@ -1005,7 +1005,7 @@ namespace ScreenToGif.Windows
             }
             catch (Exception ex)
             {
-                ErrorDialog.Ok("ScreenToGif", "Error while trying to load", ex.Message, ex);
+                ErrorDialog.Ok(Fork.AppName, "Error while trying to load", ex.Message, ex);
                 return;
             }
 
@@ -3595,7 +3595,7 @@ namespace ScreenToGif.Windows
                             catch (Exception e)
                             {
                                 LogWriter.Log(e, "Error while applying automatic task");
-                                Dispatcher.Invoke(() => { ExceptionDialog.Ok(e, "ScreenToGif", "Error while executing a task", e.Message); });
+                                Dispatcher.Invoke(() => { ExceptionDialog.Ok(e, Fork.AppName, "Error while executing a task", e.Message); });
                             }
                         }
 
@@ -4133,7 +4133,7 @@ namespace ScreenToGif.Windows
             catch (Exception ex)
             {
                 LogWriter.Log(ex, "Importing project");
-                Dispatcher.Invoke(() => Dialog.Ok("ScreenToGif", "Impossible to load project", ex.Message));
+                Dispatcher.Invoke(() => Dialog.Ok(Fork.AppName, "Impossible to load project", ex.Message));
 
                 return [];
             }
@@ -5208,7 +5208,7 @@ namespace ScreenToGif.Windows
             {
                 LogWriter.Log(ex, "Loading list of recent");
 
-                Dispatcher.Invoke(() => ErrorDialog.Ok("ScreenToGif", "Error while enumerating recent projects", ex.Message, ex));
+                Dispatcher.Invoke(() => ErrorDialog.Ok(Fork.AppName, "Error while enumerating recent projects", ex.Message, ex));
             }
 
             #endregion

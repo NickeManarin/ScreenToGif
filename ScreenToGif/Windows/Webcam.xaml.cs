@@ -404,7 +404,7 @@ public partial class Webcam
             #region To Record Again
 
             Stage = RecorderStages.Recording;
-            Title = "ScreenToGif";
+            Title = Fork.AppName;
 
             _timer.Start();
 
@@ -472,7 +472,7 @@ public partial class Webcam
         //if (!UserSettings.All.SnapshotMode)
         {
             //Only display the Record text when not in snapshot mode.
-            Title = "ScreenToGif";
+            Title = Fork.AppName;
             Stage = RecorderStages.Stopped;
         }
         //else
@@ -515,7 +515,7 @@ public partial class Webcam
                 VideoDevicesComboBox.IsEnabled = true;
                 Topmost = true;
 
-                Title = "ScreenToGif";
+                Title = Fork.AppName;
 
                 #endregion
             }
@@ -524,13 +524,13 @@ public partial class Webcam
         {
             LogWriter.Log(nll, "NullPointer in the Stop function");
 
-            ErrorDialog.Ok("ScreenToGif", "Error while stopping", nll.Message, nll);
+            ErrorDialog.Ok(Fork.AppName, "Error while stopping", nll.Message, nll);
         }
         catch (Exception ex)
         {
             LogWriter.Log(ex, "Error in the Stop function");
 
-            ErrorDialog.Ok("ScreenToGif", "Error while stopping", ex.Message, ex);
+            ErrorDialog.Ok(Fork.AppName, "Error while stopping", ex.Message, ex);
         }
     }
 

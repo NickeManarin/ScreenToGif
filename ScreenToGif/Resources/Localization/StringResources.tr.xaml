@@ -42,7 +42,7 @@
     <s:String x:Key="S.Warning.Single.Title">Yalnız bir kez çalıştırılabilir</s:String>
     <s:String x:Key="S.Warning.Single.Header">Uygulama zaten çalışıyor</s:String>
     <s:String x:Key="S.Warning.Single.Message">ScreenToGif zaten çalışıyor, fakat görünüşe göre hiç bir pencere açık değil. Sistem tepsisini kontol et, ScreenToGif ikonu orda olmalı.</s:String>
-    <s:String x:Key="S.Exiting.Title">ScreenToGif'ten Çıkılıyor</s:String>
+    <s:String x:Key="S.Exiting.Title">MyScreenToGif'ten Çıkılıyor</s:String>
     <s:String x:Key="S.Exiting.Instruction">Çıkmak istediğinize emin misiniz?</s:String>
     <s:String x:Key="S.Exiting.Message">Tüm pencereler kapatılacak ve tepsi ikonu kaldırılacak.</s:String>
     
@@ -123,7 +123,7 @@
     <s:String x:Key="S.Command.Remove">Seçili parçayı kaldır</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - Başlangıç</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - Başlangıç</s:String>
     <s:String x:Key="S.StartUp.Recorder">Kaydedici</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Ekran kaydediciyi açar, kolayca ekranınızı kaydetmeye başlayabilirsiniz.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Web kamerası</s:String>
@@ -155,7 +155,7 @@
     <s:String x:Key="S.Updater.Warning.Download">Güncellemeyi indirmek mümkün olmadı.</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Ayarlar</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Ayarlar</s:String>
     <s:String x:Key="S.Options.App">Uygulama</s:String>
     <s:String x:Key="S.Options.Recorder">Kaydedici</s:String>
     <s:String x:Key="S.Options.Editor">Editör</s:String>
@@ -444,7 +444,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(Bundan daha eski tüm kapalı projeler uygulamayı açtıktan sonra, gün içinde silinecek/çıkartılacak).</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Önbelleği temizle</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Önbelleği temizle</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Önbellek klasörünü temizlemek ister misiniz?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">Bir kayıt oluşturduğunuzda veya düzenlemek için bir şey açıldığında bir proje oluşturularak önbellek klasöründe saklanır.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Bu projeleri önbellek klasöründen kaldırmak ister misiniz?</s:String>
@@ -662,7 +662,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Yakalamak için tıklayın veya tuşlara basın</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Pencereye Tuttur(Tutturmak için sürükleyip bırakın)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Ön Başlangıç</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (Duraklatıldı)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (Duraklatıldı)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Durduruluyor...</s:String>
     
     <s:String x:Key="S.Recorder.Warning.CaptureNotPossible">Ekran yakalanamadı</s:String>
@@ -702,14 +702,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">Bu işlem, tüm kareleri kaldırarak kaydı atacaktır.&#x0d;Bu işlemi geri alamazsınız.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Web kamerası Kaydedicisi</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Web kamerası Kaydedicisi</s:String>
     <s:String x:Key="S.Webcam.NoVideo">Video aygıtı bulunamadı :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Video aygıtlarını kontrol et.</s:String>
     <s:String x:Key="S.Webcam.Scale">Ölçek: x{0:0.##}</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Video ölçeğini değiştir.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Pano kaydedici</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Pano kaydedici</s:String>
     <s:String x:Key="S.Board.AutoRecord">Otomatik Kayıt</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Çizim esnasında kayt.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [Kilit]</s:String>
@@ -831,7 +831,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Linki kopyala</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Komut Çıktısı</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Komut Çıktısı</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Komut çıktısı</s:String>
     
     <!--Notifications-->
@@ -839,7 +839,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Tüm bildirimleri kapat</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Editör</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Editör</s:String>
     <s:String x:Key="S.Editor.File">Dosya</s:String>
     <s:String x:Key="S.Editor.Home">Editör Ekranı</s:String>
     <s:String x:Key="S.Editor.Playback">Yürütme</s:String>
@@ -1241,7 +1241,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Tuş vuruşlarının görüntülenmesini daha erken başlatın.</s:String>
     <s:String x:Key="S.KeyStrokes.By">(ms) olarak:</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">Kaydınızda tuş vuruşu yok.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Tuş Vuruşları Editörü</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Tuş Vuruşları Editörü</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Kare numarası</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Algılanan tuş vuruşları</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Tuş vuruşunu kaldır</s:String>

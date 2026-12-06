@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">Хочете спробувати зберегти їх ще раз?</s:String>
     <s:String x:Key="S.SavingSettings.Message">Схоже, що ScreenToGif не має достатніх привілеїв для збереження налаштувань на диску.&#10;&#10;Бажаєте спробувати ще раз, але цього разу з адміністративними привілеями?</s:String>
     
-    <s:String x:Key="S.Exiting.Title">Вихід з ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">Вихід з MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">Ви впевнені, що хочете вийти?</s:String>
     <s:String x:Key="S.Exiting.Message">Всі вікна буде закрито, а піктограму трею буде вилучено.</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">Переглянути історію</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - Запуск</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - Запуск</s:String>
     <s:String x:Key="S.StartUp.Recorder">Запис</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Відкрити вікно, де ви можете легко почати запис з вашого екрану.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Веб-камера</s:String>
@@ -161,7 +161,7 @@
     <s:String x:Key="S.StartUp.NewRelease.Tooltip">Завантажує останню версію ScreenToGif.</s:String>
 
     <!--Updater-->
-    <s:String x:Key="S.Updater.Title">ScreenToGif - Оновлювач</s:String>
+    <s:String x:Key="S.Updater.Title">MyScreenToGif - Оновлювач</s:String>
     <s:String x:Key="S.Updater.Header">Доступна нова версія</s:String>
     <s:String x:Key="S.Updater.NewRelease">Новий реліз!</s:String>
     <s:String x:Key="S.Updater.NewRelease.Info">Доступний новий реліз, версія {0}!&#x0d;Натисніть тут для детальної інформації.</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">Перед оновленням потрібно дочекатися завершення всіх кодувань.</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - Завантажувальник</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - Завантажувальник</s:String>
     <s:String x:Key="S.Downloader.Header">Завантажувальник</s:String>
     <s:String x:Key="S.Downloader.Size">{0} з {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Налаштування</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Налаштування</s:String>
     <s:String x:Key="S.Options.App">Програма</s:String>
     <s:String x:Key="S.Options.Recorder">Запис</s:String>
     <s:String x:Key="S.Options.Editor">Редактор</s:String>
@@ -473,7 +473,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(у днях, будь-який закритий проект, старший за цей час, буде видалено після відкриття програми)</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Очистити кеш</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Очистити кеш</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Ви хочете очистити папку кешу?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">Коли ви створюєте запис або відкриваєте щось для редагування, створюється проект, який зберігається у папці кешу.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Ви бажаєте видалити ці проекти з папки кешу?</s:String>
@@ -676,7 +676,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Клацніть або натисніть клавіші, щоб захопити</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Захоплення вікна (Потягніть і відпустіть для захоплення)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Підготовка</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (призупинено)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (призупинено)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Зупинка...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">Передстартова підготовка...</s:String>
     
@@ -722,14 +722,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">Ця дія призведе до видалення запису, вилучивши всі кадри.&#x0d;Ви не можете скасувати цю операцію.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Запис Веб-камери</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Запис Веб-камери</s:String>
     <s:String x:Key="S.Webcam.NoVideo">Не знайдено відеопристрою :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Пошук відеопристроїв.</s:String>
     <s:String x:Key="S.Webcam.Scale">Масштаб: {0:0.##}x</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Змінити масштаб відео.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Запис дошки</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Запис дошки</s:String>
     <s:String x:Key="S.Board.AutoRecord">Авто Запис</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Активує запис під час малювання</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [тримати]</s:String>
@@ -903,7 +903,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Скопіювати посилання</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Вивід Команди</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Вивід Команди</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Вивід команди</s:String>
     
     <!--Notifications-->
@@ -911,7 +911,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Відхилити всі сповіщення</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Редактор</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Редактор</s:String>
     <s:String x:Key="S.Editor.File">Файл</s:String>
     <s:String x:Key="S.Editor.Home">Головна</s:String>
     <s:String x:Key="S.Editor.Playback">Відтворення</s:String>
@@ -1346,7 +1346,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Почати відображення натиснутих клавіш раніше.</s:String>
     <s:String x:Key="S.KeyStrokes.By">На (мс):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">У вашому записі немає натискань клавіш.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Редактор Натискання Клавіш</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Редактор Натискання Клавіш</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Номер кадру</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Виявлені натискання клавіш</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Видалити натискання клавіші</s:String>

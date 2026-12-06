@@ -45,7 +45,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">您想再次嘗試儲存它嗎？</s:String>
     <s:String x:Key="S.SavingSettings.Message">ScreenToGif 似乎沒有足夠的權限來儲存至磁碟。&#10;&#10;您想以管理員權限再試一次嗎？</s:String>
 
-    <s:String x:Key="S.Exiting.Title">正在離開 ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">正在離開 MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">您確定要離開嗎？</s:String>
     <s:String x:Key="S.Exiting.Message">所有視窗及通知區域圖示將被關閉</s:String>
 
@@ -177,7 +177,7 @@
     <s:String x:Key="S.Command.ViewHistory">查看記錄</s:String>
 
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - 啟動</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - 啟動</s:String>
     <s:String x:Key="S.StartUp.Recorder">螢幕錄影</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">啟動螢幕錄影功能，輕鬆錄製您的螢幕畫面。</s:String>
     <s:String x:Key="S.StartUp.Webcam">網路攝影機錄影</s:String>
@@ -212,12 +212,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">您需要等所有編碼完成之後才能更新</s:String>
 
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - 下載器</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - 下載器</s:String>
     <s:String x:Key="S.Downloader.Header">下載器</s:String>
     <s:String x:Key="S.Downloader.Size">{0} / {1}</s:String>
 
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - 選項</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - 選項</s:String>
     <s:String x:Key="S.Options.App">應用程式</s:String>
     <s:String x:Key="S.Options.Recorder">錄製</s:String>
     <s:String x:Key="S.Options.Editor">編輯器</s:String>
@@ -505,7 +505,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">（在幾天之內，打開編輯器後，任何舊專案都將被刪除/丟棄）</s:String>
 
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - 清除暫存</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - 清除暫存</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">您要清除暫存資料夾嗎？</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">創建錄製或打開要編輯的內容時，將創建一個專案並將其儲存在暫存資料夾中</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">您要從暫存資料夾中刪除這些專案嗎？</s:String>
@@ -709,7 +709,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">點擊或按下來開始擷取</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">貼齊視窗（拖曳後放開貼齊）</s:String>
     <s:String x:Key="S.Recorder.PreStart">啟動前</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif（已暫停）</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif（已暫停）</s:String>
     <s:String x:Key="S.Recorder.Stopping">正在停止...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">準備啟動中...</s:String>
 
@@ -755,14 +755,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">此動作會捨棄目前錄影，移除所有影格。&#x0d;您無法復原此操作。</s:String>
 
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - 網路攝影機錄影</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - 網路攝影機錄影</s:String>
     <s:String x:Key="S.Webcam.NoVideo">未偵測到視訊裝置:(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">檢查視訊裝置</s:String>
     <s:String x:Key="S.Webcam.Scale">比例: x{0:0.##}</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">變更視訊比例</s:String>
 
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - 繪圖板錄影程式</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - 繪圖板錄影程式</s:String>
     <s:String x:Key="S.Board.AutoRecord">自動錄影</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">在繪圖時啟用錄影</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [按住]</s:String>
@@ -938,7 +938,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">複製連結</s:String>
 
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGId - 指令輸出</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - 指令輸出</s:String>
     <s:String x:Key="S.Encoder.Command.Header">指令輸出</s:String>
 
     <!--Notifications-->
@@ -946,7 +946,7 @@
     <s:String x:Key="S.Notifications.Dismiss">關閉所有通知</s:String>
 
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - 編輯器</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - 編輯器</s:String>
     <s:String x:Key="S.Editor.File">檔案</s:String>
     <s:String x:Key="S.Editor.Home">首頁</s:String>
     <s:String x:Key="S.Editor.Playback">播放</s:String>
@@ -1384,7 +1384,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">提前開始展示按鍵文字。</s:String>
     <s:String x:Key="S.KeyStrokes.By">依(毫秒)：</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">您的錄影上沒有按鍵動作</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - 按鍵展示編輯器</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - 按鍵展示編輯器</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">影格數</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">偵測到按鍵展示</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">移除按鍵展示</s:String>

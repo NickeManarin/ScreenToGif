@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">Хотите попробовать сохранить его снова?</s:String>
     <s:String x:Key="S.SavingSettings.Message">Похоже, у ScreenToGif недостаточно прав для сохранения настроек на диск.&#10;&#10;Хотите попробовать еще раз, но уже с правами администратора?</s:String>
     
-    <s:String x:Key="S.Exiting.Title">Выход из ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">Выход из MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">Вы уверены, что хотите выйти?</s:String>
     <s:String x:Key="S.Exiting.Message">Все окна и значок в трее будут закрыты.</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">Просмотр истории</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - Запуск</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - Запуск</s:String>
     <s:String x:Key="S.StartUp.Recorder">Запись</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Запись с экрана, легкий старт.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Веб-камера</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">Перед обновлением нужно дождаться завершения всех обработок.</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - Загрузчик</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - Загрузчик</s:String>
     <s:String x:Key="S.Downloader.Header">Загрузчик</s:String>
     <s:String x:Key="S.Downloader.Size">{0} из {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Настройки</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Настройки</s:String>
     <s:String x:Key="S.Options.App">Программа</s:String>
     <s:String x:Key="S.Options.Recorder">Захват экрана</s:String>
     <s:String x:Key="S.Options.Editor">Редактор</s:String>
@@ -473,7 +473,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">Любой закрытый проект старше этого времени будет удален при открытии программы.</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Очистка кэша</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Очистка кэша</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Хотите очистить папку кеша?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">Когда вы делаете запись или открываете что-то для редактирования, проект создается и хранится в папке кэша.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Хотите удалить эти проекты из папки кэша?</s:String>
@@ -676,7 +676,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Щелкните или нажмите клавиши захвата</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Снимок окна (потяните и отпустите над окном)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Подготовка</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (Пауза)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (Пауза)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Остановка...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">Ожидание старта...</s:String>
     
@@ -722,14 +722,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">Это действие приведет к отмене записи и удалению всех кадров&#x0d;Вы не сможете отменить эту операцию.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - запись с веб-камеры</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - запись с веб-камеры</s:String>
     <s:String x:Key="S.Webcam.NoVideo">У вас нет веб-камеры :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Поиск видео устройств.</s:String>
     <s:String x:Key="S.Webcam.Scale">Масштаб: {0:0.##}x</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Изменить масштаб видео.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - запись с доски</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - запись с доски</s:String>
     <s:String x:Key="S.Board.AutoRecord">Автозапись</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Включать запись во время рисования.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl (удерживать)</s:String>
@@ -903,7 +903,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Скопировать ссылку</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Команды вывода</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Команды вывода</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Команды вывода</s:String>
     
     <!--Notifications-->
@@ -911,7 +911,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Отменить все</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Редактор</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Редактор</s:String>
     <s:String x:Key="S.Editor.File">Файл</s:String>
     <s:String x:Key="S.Editor.Home">Редактор</s:String>
     <s:String x:Key="S.Editor.Playback">Воспроизведение</s:String>
@@ -1346,7 +1346,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Начать показ нажатий клавиш раньше</s:String>
     <s:String x:Key="S.KeyStrokes.By">на (мс):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">На вашей записи нет нажатий клавиш</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Редактор нажатий клавиш</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Редактор нажатий клавиш</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Номера кадров</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Обнаружение нажатий клавиш</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Удаление нажатий клавиш</s:String>

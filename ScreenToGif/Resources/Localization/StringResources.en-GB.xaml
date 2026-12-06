@@ -45,7 +45,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">Would you like to try to save it again?</s:String>
     <s:String x:Key="S.SavingSettings.Message">Looks like ScreenToGif does not have enough privileges to save the settings to the disk.&#10;&#10;Would you like to try again, but this time using administrative privileges?</s:String>
     
-    <s:String x:Key="S.Exiting.Title">Exiting ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">Exiting MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">Are you sure that you want to exit?</s:String>
     <s:String x:Key="S.Exiting.Message">All windows will be closed and the tray icon will be removed.</s:String>
 
@@ -177,7 +177,7 @@
     <s:String x:Key="S.Command.ViewHistory">View history</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - StartUp</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - StartUp</s:String>
     <s:String x:Key="S.StartUp.Recorder">Recorder</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Opens the screen recorder,&#10;where you can easily start recording your screen.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Webcam</s:String>
@@ -191,7 +191,7 @@
     <s:String x:Key="S.StartUp.NewRelease.Tooltip">Downloads the latest version of ScreenToGif.</s:String>
 
     <!--Updater-->
-    <s:String x:Key="S.Updater.Title">ScreenToGif - Updater</s:String>
+    <s:String x:Key="S.Updater.Title">MyScreenToGif - Updater</s:String>
     <s:String x:Key="S.Updater.Header">A new update is available</s:String>
     <s:String x:Key="S.Updater.NewRelease">New release!</s:String>
     <s:String x:Key="S.Updater.NewRelease.Info">New release available, Version {0}!&#x0d;Click here for more details.</s:String>
@@ -212,12 +212,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">You need to wait for all encodings to finish before updating.</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - Downloader</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - Downloader</s:String>
     <s:String x:Key="S.Downloader.Header">Downloader</s:String>
     <s:String x:Key="S.Downloader.Size">{0} of {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Options</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Options</s:String>
     <s:String x:Key="S.Options.App">Application</s:String>
     <s:String x:Key="S.Options.Recorder">Recorder</s:String>
     <s:String x:Key="S.Options.Editor">Editor</s:String>
@@ -505,7 +505,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(in days, any closed project older than this will be erased/discarded after opening the app)</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Clear Cache</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Clear Cache</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Would you like to clear the cache folder?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">When you create a recording or open something to edit, a project is created and stored inside the cache folder.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Would you like to remove these projects from the cache folder?</s:String>
@@ -709,7 +709,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Click or press keys to capture</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Snap to Window (Drag and release to snap)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Pre Start:</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (Paused)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (Paused)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Stopping...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">Pre-starting...</s:String>
     
@@ -755,14 +755,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">This action will discard the recording, removing all frames.&#x0d;You can't undo this operation.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Webcam Recorder</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Webcam Recorder</s:String>
     <s:String x:Key="S.Webcam.NoVideo">No video device detected :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Check for video devices.</s:String>
     <s:String x:Key="S.Webcam.Scale">Scale: {0:0.##}x</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">Change the scale of the video.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Board Recorder</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Board Recorder</s:String>
     <s:String x:Key="S.Board.AutoRecord">Auto Record</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Enables recording while drawing.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [Hold]</s:String>
@@ -938,7 +938,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Copy link</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Command Output</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Command Output</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Command output</s:String>
     
     <!--Notifications-->
@@ -946,7 +946,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Dismiss all notifications</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Editor</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Editor</s:String>
     <s:String x:Key="S.Editor.File">File</s:String>
     <s:String x:Key="S.Editor.Home">Home</s:String>
     <s:String x:Key="S.Editor.Playback">Playback</s:String>
@@ -1384,7 +1384,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Start the exhibition of the key strokes earlier.</s:String>
     <s:String x:Key="S.KeyStrokes.By">By (ms):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">There's no keystrokes on your recording.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Key Strokes Editor</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Key Strokes Editor</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Frame number</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Detected key strokes</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Remove key stroke</s:String>

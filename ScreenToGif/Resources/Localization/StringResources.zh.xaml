@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">您想再次尝试保存它吗？</s:String>
     <s:String x:Key="S.SavingSettings.Message">ScreenToGif 似乎没有足够的特权将设置保存到磁盘。&#10;&#10;您想以管理员权限重试一次吗？</s:String>
     
-    <s:String x:Key="S.Exiting.Title">退出 ScreenToGif</s:String>
+    <s:String x:Key="S.Exiting.Title">退出 MyScreenToGif</s:String>
     <s:String x:Key="S.Exiting.Instruction">您确定要退出吗？</s:String>
     <s:String x:Key="S.Exiting.Message">所有窗口将被关闭，托盘图标将被移除。</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">查看历史</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - 启动</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - 启动</s:String>
     <s:String x:Key="S.StartUp.Recorder">录像机</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">打开屏幕录像机，您可以在其中轻松开始录制屏幕。</s:String>
     <s:String x:Key="S.StartUp.Webcam">摄像头</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">您需要等待所有编码完成才能更新。</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - 下载器</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - 下载器</s:String>
     <s:String x:Key="S.Downloader.Header">下载器</s:String>
     <s:String x:Key="S.Downloader.Size">已下载 {0}，共计 {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - 选项</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - 选项</s:String>
     <s:String x:Key="S.Options.App">应用程序</s:String>
     <s:String x:Key="S.Options.Recorder">录像机</s:String>
     <s:String x:Key="S.Options.Editor">编辑器</s:String>
@@ -475,7 +475,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">（天数，在打开应用程序后，任何超过这个时间的已关闭项目将被删除/丢弃）</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - 清除缓存</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - 清除缓存</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">您要清除缓存文件夹吗？</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">创建录制或打开要编辑的内容时，将创建一个项目并将其存储在缓存文件夹中。</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">您要从缓存文件夹中删除这些项目吗？</s:String>
@@ -679,7 +679,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">单击或按键捕获</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">对齐窗口（拖拽到目标窗口上进行捕捉）</s:String>
     <s:String x:Key="S.Recorder.PreStart">预启动</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif（已暂停）</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif（已暂停）</s:String>
     <s:String x:Key="S.Recorder.Stopping">正在停止...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">预先启动...</s:String>
     
@@ -725,14 +725,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">此操作将放弃录制并删除所有帧。&#x0d;您无法撤消此操作。</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - 摄像头录像机</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - 摄像头录像机</s:String>
     <s:String x:Key="S.Webcam.NoVideo">未检测到视频设备 :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">检测视频设备</s:String>
     <s:String x:Key="S.Webcam.Scale">缩放：{0:0.##} 倍</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">更改视频比例</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - 画板录像机</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - 画板录像机</s:String>
     <s:String x:Key="S.Board.AutoRecord">自动录制</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">在绘图时启用录制</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [按住]</s:String>
@@ -908,7 +908,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">复制链接</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - 命令输出</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - 命令输出</s:String>
     <s:String x:Key="S.Encoder.Command.Header">命令输出</s:String>
     
     <!--Notifications-->
@@ -916,7 +916,7 @@
     <s:String x:Key="S.Notifications.Dismiss">关闭所有通知</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - 编辑器</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - 编辑器</s:String>
     <s:String x:Key="S.Editor.File">文件</s:String>
     <s:String x:Key="S.Editor.Home">主页</s:String>
     <s:String x:Key="S.Editor.Playback">播放</s:String>
@@ -1351,7 +1351,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">早些时候开始展示击键。</s:String>
     <s:String x:Key="S.KeyStrokes.By">长度 (ms)</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">您在此次录制中没有按过键。</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - 键盘按键编辑器</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - 键盘按键编辑器</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">帧数</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">检测到键盘按键</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">移除键盘按键</s:String>

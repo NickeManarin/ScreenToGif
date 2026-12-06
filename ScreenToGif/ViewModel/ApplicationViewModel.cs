@@ -843,6 +843,10 @@ internal class ApplicationViewModel : ApplicationBaseViewModel
 
     internal void SendFeedback()
     {
+        //Feedback is emailed to the original author, so this fork doesn't send it (not even feedback saved earlier).
+        if (!Fork.IsFeedbackEnabled)
+            return;
+
         try
         {
             if (string.IsNullOrWhiteSpace(UserSettings.All.TemporaryFolderResolved))
@@ -887,6 +891,10 @@ internal class ApplicationViewModel : ApplicationBaseViewModel
 #if FULL_MULTI_MSIX_STORE
             return;
 #endif
+
+        //The update check looks at the original project's releases and would install them over this fork.
+        if (!Fork.IsUpdateCheckEnabled)
+            return;
 
         NetworkHelper.IsNetworkMetered();
 
@@ -1333,7 +1341,7 @@ internal class ApplicationViewModel : ApplicationBaseViewModel
         {
             LogWriter.Log(ex, "Impossible to automatically install update");
 
-            ErrorDialog.Ok("ScreenToGif", "It was not possible to install the update", ex.Message, ex);
+            ErrorDialog.Ok(Fork.AppName, "It was not possible to install the update", ex.Message, ex);
             return false;
         }
     }

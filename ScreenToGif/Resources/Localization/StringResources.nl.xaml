@@ -48,7 +48,7 @@
     <s:String x:Key="S.SavingSettings.Instruction">Wil je het opnieuw proberen op te slaan?</s:String>
     <s:String x:Key="S.SavingSettings.Message">Het lijkt erop dat ScreenToGif niet genoeg rechten heeft om de instellingen op de schijf op te slaan.&#10;&#10; Wil je het opnieuw proberen, maar deze keer met beheerdersrechten?</s:String>
     
-    <s:String x:Key="S.Exiting.Title">ScreenToGif afsluiten</s:String>
+    <s:String x:Key="S.Exiting.Title">MyScreenToGif afsluiten</s:String>
     <s:String x:Key="S.Exiting.Instruction">Weet je zeker dat je wilt afsluiten?</s:String>
     <s:String x:Key="S.Exiting.Message">Alle vensters worden gesloten en het pictogram wordt van de taakbalk verwijderd.</s:String>
 
@@ -147,7 +147,7 @@
     <s:String x:Key="S.Command.ViewHistory">Geschiedenis bekijken</s:String>
     
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif - Startscherm</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif - Startscherm</s:String>
     <s:String x:Key="S.StartUp.Recorder">Opname</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">Opent de Schermopname, waarmee in een handomdraai opnames van het scherm kunnen worden gemaakt.</s:String>
     <s:String x:Key="S.StartUp.Webcam">Webcam</s:String>
@@ -182,12 +182,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">Je moet wachten tot alle coderingen zijn voltooid voordat je kunt updaten.</s:String>
     
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - Downloader</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - Downloader</s:String>
     <s:String x:Key="S.Downloader.Header">Downloader</s:String>
     <s:String x:Key="S.Downloader.Size">{0} van {1}</s:String>
     
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - Instellingen</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - Instellingen</s:String>
     <s:String x:Key="S.Options.App">Programma</s:String>
     <s:String x:Key="S.Options.Recorder">Opname</s:String>
     <s:String x:Key="S.Options.Editor">Bewerker</s:String>
@@ -475,7 +475,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(in dagen, oudere projecten worden verwijderd bij het openen van de Editor)</s:String>
     
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - Cache wissen</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - Cache wissen</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">Wil je de cachemap wissen?</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">Wanneer u een opname maakt of iets opent om te bewerken, wordt een project gemaakt en opgeslagen in de cachemap.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">Wil je deze projecten uit de cachemap verwijderen?</s:String>
@@ -679,7 +679,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">Klik of druk een toets voor opname</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">Aanpassen aan venstergrootte (Sleep en laat los om aan te passen)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Aftellen</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif (gepauzeerd)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif (gepauzeerd)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Stoppen...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">Opstarten...</s:String>
     
@@ -725,14 +725,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">Met deze actie wordt de opname verwijderd en worden alle frames verwijderd. &#10;Je kunt deze bewerking niet ongedaan maken.</s:String>
     
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title">ScreenToGif - Webcam Recorder</s:String>
+    <s:String x:Key="S.Webcam.Title">MyScreenToGif - Webcam Recorder</s:String>
     <s:String x:Key="S.Webcam.NoVideo">Geen apparaat voor video-opname gedetecteerd :(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">Controleer op apparaten voor video-opname.</s:String>
     <s:String x:Key="S.Webcam.Scale">Schaal: {0:0.##}x</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">De schaal van de video aanpassen.</s:String>
     
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title">ScreenToGif - Whiteboard-opname</s:String>
+    <s:String x:Key="S.Board.Title">MyScreenToGif - Whiteboard-opname</s:String>
     <s:String x:Key="S.Board.AutoRecord">Automatische opname</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">Maakt opname tijdens het tekenen mogelijk.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [ingedrukt houden]</s:String>
@@ -908,7 +908,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">Snelkoppeling kopiëren</s:String>
     
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif - Opdrachtuitvoer</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif - Opdrachtuitvoer</s:String>
     <s:String x:Key="S.Encoder.Command.Header">Opdrachtuitvoer</s:String>
     
     <!--Notifications-->
@@ -916,7 +916,7 @@
     <s:String x:Key="S.Notifications.Dismiss">Alle meldingen negeren</s:String>
     
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - Editor</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - Editor</s:String>
     <s:String x:Key="S.Editor.File">Bestand</s:String>
     <s:String x:Key="S.Editor.Home">Start</s:String>
     <s:String x:Key="S.Editor.Playback">Afspelen</s:String>
@@ -1351,7 +1351,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">Weergave van de toetsaanslagen eerder starten.</s:String>
     <s:String x:Key="S.KeyStrokes.By">Per (ms):</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">Er zijn geen toetsenbordaanslagen in je opname.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - Toetsaanslag Editor</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - Toetsaanslag Editor</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">Framenummer</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">Gedetecteerde toetsaanslagen</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">Toetsaanslag verwijderen</s:String>

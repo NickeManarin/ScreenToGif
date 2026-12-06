@@ -144,7 +144,7 @@
     <s:String x:Key="S.Command.ViewHistory">عرض السجل</s:String>
 
     <!--StartUp-->
-    <s:String x:Key="S.StartUp.Title">ScreenToGif -بدء التشغيل</s:String>
+    <s:String x:Key="S.StartUp.Title">MyScreenToGif -بدء التشغيل</s:String>
     <s:String x:Key="S.StartUp.Recorder">المسجل</s:String>
     <s:String x:Key="S.StartUp.Recorder.Tooltip">يفتح مسجل الشاشة ، حيث يمكنك بسهوله بدء تسجيل الشاشة.</s:String>
     <s:String x:Key="S.StartUp.Webcam">كاميرا ويب</s:String>
@@ -158,7 +158,7 @@
     <s:String x:Key="S.StartUp.NewRelease.Tooltip"> ScreenToGif.تحميل اخر اصدار</s:String>
 
     <!--Updater-->
-    <s:String x:Key="S.Updater.Title">ScreenToGif - تحديث</s:String>
+    <s:String x:Key="S.Updater.Title">MyScreenToGif - تحديث</s:String>
     <s:String x:Key="S.Updater.Header">يتوفر تحديث جديد</s:String>
     <s:String x:Key="S.Updater.NewRelease">اصدار جديد!</s:String>
     <s:String x:Key="S.Updater.NewRelease.Info">اصدار جديد متوفر ، النسخة {0}! انقر هنا لمزيد من التفاصيل.</s:String>
@@ -179,12 +179,12 @@
     <s:String x:Key="S.Updater.Warning.Encoding">يجب عليك الانتظار حتى تنتهي جميع عمليات الترميز قبل التحديث.</s:String>
 
     <!--Downloader-->
-    <s:String x:Key="S.Downloader.Title">ScreenToGif - تنزيل</s:String>
+    <s:String x:Key="S.Downloader.Title">MyScreenToGif - تنزيل</s:String>
     <s:String x:Key="S.Downloader.Header">المحمل</s:String>
     <s:String x:Key="S.Downloader.Size">{0} من {1}</s:String>
 
     <!--Options-->
-    <s:String x:Key="S.Options.Title">ScreenToGif - خيارات</s:String>
+    <s:String x:Key="S.Options.Title">MyScreenToGif - خيارات</s:String>
     <s:String x:Key="S.Options.App">التطبيق</s:String>
     <s:String x:Key="S.Options.Recorder">المسجل</s:String>
     <s:String x:Key="S.Options.Editor">المحرر</s:String>
@@ -472,7 +472,7 @@
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(في الايام ، اي مشروع مغلق اقدم من هذا سوف تمحي/التخلص منها بعد فتح التطبيق)</s:String>
 
     <!--Options • Storage > Clear cache-->
-    <s:String x:Key="S.Options.Storage.Cache.Title">ScreenToGif - مسح ذاكرة التخزين المؤقت</s:String>
+    <s:String x:Key="S.Options.Storage.Cache.Title">MyScreenToGif - مسح ذاكرة التخزين المؤقت</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Header">هل ترغب في مسح مجلد ذاكرة التخزين المؤقت؟</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Info">عند إنشاء تسجيل أو فتح شيء ما لتحريره، يتم إنشاء مشروع وتخزينه داخل مجلد ذاكرة التخزين المؤقت.</s:String>
     <s:String x:Key="S.Options.Storage.Cache.Question">هل ترغب في إزالة هذه المشاريع من مجلد التخزين المؤقت؟</s:String>
@@ -676,7 +676,7 @@
     <s:String x:Key="S.Recorder.ClickOrPress">انقر أو اضغط على المفاتيح لالتقاط الصورة</s:String>
     <s:String x:Key="S.Recorder.SnapToWindow">(التقاط النافذة (سحب والافراج عن اللقطة</s:String>
     <s:String x:Key="S.Recorder.PreStart">قبل البدء</s:String>
-    <s:String x:Key="S.Recorder.Paused">ScreenToGif -(متوقف)</s:String>
+    <s:String x:Key="S.Recorder.Paused">MyScreenToGif -(متوقف)</s:String>
     <s:String x:Key="S.Recorder.Stopping">جارٍ الإيقاف...</s:String>
     <s:String x:Key="S.Recorder.PreStarting">جارٍ البدء المسبق...</s:String>
 
@@ -722,14 +722,14 @@
     <s:String x:Key="S.Recorder.Discard.Message">سيؤدي هذا الإجراء إلى حذف التسجيل، وإزالة جميع الإطارات. لا يمكنك التراجع عن هذه العملية.</s:String>
 
     <!--Webcam recorder-->
-    <s:String x:Key="S.Webcam.Title"> ScreenToGif - مسجل كاميرا ويب </s:String>
+    <s:String x:Key="S.Webcam.Title"> MyScreenToGif - مسجل كاميرا ويب </s:String>
     <s:String x:Key="S.Webcam.NoVideo">لم يتم الكشف عن اي جهاز فيديو:(</s:String>
     <s:String x:Key="S.Webcam.CheckVideoDevices">التحقق من وجود اجهزه الفيديو.</s:String>
     <s:String x:Key="S.Webcam.Scale"> {0:0.##} x :المقياس</s:String>
     <s:String x:Key="S.Webcam.ChangeScale">تغيير مقياس الفيديو.</s:String>
 
     <!--Board recorder-->
-    <s:String x:Key="S.Board.Title"> ScreenToGif-مسجلة لوحة</s:String>
+    <s:String x:Key="S.Board.Title"> MyScreenToGif-مسجلة لوحة</s:String>
     <s:String x:Key="S.Board.AutoRecord">تسجيل تلقائي</s:String>
     <s:String x:Key="S.Board.AutoRecordToolTip">يتيح التسجيل اثناء الرسم.</s:String>
     <s:String x:Key="S.Board.CtrlHold">Ctrl [Hold]</s:String>
@@ -905,7 +905,7 @@
     <s:String x:Key="S.Encoder.Copy.Link">انسخ الرابط</s:String>
 
     <!--Command output-->
-    <s:String x:Key="S.Encoder.Command.Title">ScreenToGif -اخراج الاوامر</s:String>
+    <s:String x:Key="S.Encoder.Command.Title">MyScreenToGif -اخراج الاوامر</s:String>
     <s:String x:Key="S.Encoder.Command.Header">اخراج الاوامر</s:String>
 
     <!--Notifications-->
@@ -913,7 +913,7 @@
     <s:String x:Key="S.Notifications.Dismiss">استبعاد كافة الإشعارات</s:String>
 
     <!--Editor-->
-    <s:String x:Key="S.Editor.Title">ScreenToGif - محرر</s:String>
+    <s:String x:Key="S.Editor.Title">MyScreenToGif - محرر</s:String>
     <s:String x:Key="S.Editor.File">ملف</s:String>
     <s:String x:Key="S.Editor.Home">الرئيسية</s:String>
     <s:String x:Key="S.Editor.Playback">الإعادة</s:String>
@@ -1349,7 +1349,7 @@
     <s:String x:Key="S.KeyStrokes.Earlier">ابدأ معرض ضربات المفاتيح في وقت سابق.</s:String>
     <s:String x:Key="S.KeyStrokes.By">(ms) بواسطة:</s:String>
     <s:String x:Key="S.KeyStrokes.Warning.None">لا يوجد ضربات المفاتيح على تسجيلك.</s:String>
-    <s:String x:Key="S.KeyStrokes.Edit.Title">ScreenToGif - محرر ضربات المفاتيح</s:String>
+    <s:String x:Key="S.KeyStrokes.Edit.Title">MyScreenToGif - محرر ضربات المفاتيح</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Number">رقم الاطار</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Keys">ضربات المفاتيح المكتشفة</s:String>
     <s:String x:Key="S.KeyStrokes.Edit.Remove">ازاله ضربات المفاتيح</s:String>
