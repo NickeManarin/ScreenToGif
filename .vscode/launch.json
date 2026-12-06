@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ScreenToGif",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build ScreenToGif",
+      "program": "${workspaceFolder}/ScreenToGif/bin/Debug/net10.0-windows7.0/ScreenToGif.exe",
+      "cwd": "${workspaceFolder}/ScreenToGif/bin/Debug/net10.0-windows7.0",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
