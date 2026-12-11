@@ -36,6 +36,15 @@
         <c:IntToBool x:Key="IntToBool"/>
         <c:BoolAndOrOrToVisibility x:Key="BoolAndOrOrToVisibility"/>
 
+        <DataTemplate x:Key="WrappingComboBoxItemTemplate">
+            <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+        </DataTemplate>
+
+        <Style x:Key="WrappingComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MinHeight" Value="25"/>
+        </Style>
+
         <Storyboard x:Key="ShowPanelStoryboard">
             <BooleanAnimationUsingKeyFrames Storyboard.TargetName="ActionGrid" Storyboard.TargetProperty="IsHitTestVisible" Duration="0:0:0">
                 <DiscreteBooleanKeyFrame Value="True" KeyTime="0:0:0"/>
@@ -4125,6 +4134,7 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -4140,15 +4150,17 @@
                                 <n:IntegerUpDown Grid.Row="1" Grid.Column="1" x:Name="ReduceCountIntegerUpDown" Minimum="1" Maximum="20" Margin="10,5" MinWidth="80" 
                                                  Value="{Binding Source={x:Static t:UserSettings.All}, Path=ReduceCount, Mode=TwoWay}"/>
 
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource S.Reduce.Delay}" VerticalAlignment="Center" Foreground="{DynamicResource Element.Foreground.Medium}"/>
-                                <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="10,5" 
+                                <TextBlock Grid.Row="2" Grid.ColumnSpan="3" x:Name="ReduceDelayLabel" Text="{DynamicResource S.Reduce.Delay}"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource Element.Foreground.Medium}"/>
+                                <ComboBox Grid.Row="3" Grid.ColumnSpan="3" Margin="0,3,10,5" Style="{StaticResource WrappingComboBoxStyle}"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=ReduceDelayLabel}"
                                           SelectedIndex="{Binding Source={x:Static t:UserSettings.All}, Path=ReduceDelay, Converter={StaticResource EnumToInt}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.NoAdjustment}"/>
-                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.Previous}"/>
-                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.Evenly}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.NoAdjustment}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.Previous}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.Reduce.Delay.Evenly}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
                                 </ComboBox>
 
-                                <n:ExtendedCheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Text="{DynamicResource S.Reduce.ApplyToAll}" Margin="0,5"
+                                <n:ExtendedCheckBox Grid.Row="4" Grid.ColumnSpan="3" Text="{DynamicResource S.Reduce.ApplyToAll}" Margin="0,5"
                                                     IsChecked="{Binding Source={x:Static t:UserSettings.All}, Path=ReduceApplyToAll, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                     ToolTip="{DynamicResource S.Reduce.ApplyToAll.Info}"/>
                             </Grid>
@@ -4186,6 +4198,8 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -4197,19 +4211,23 @@
                                 <n:DoubleUpDown Grid.Row="0" Grid.Column="1" x:Name="DuplicatesSimilarityDoubleUpDown" Minimum="0.1" Maximum="100" Margin="10,5" MinWidth="80" 
                                                 Value="{Binding Source={x:Static t:UserSettings.All}, Path=DuplicatesSimilarity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource S.RemoveDuplicates.Removal}" VerticalAlignment="Center" Foreground="{DynamicResource Element.Foreground.Medium}"/>
-                                <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="10,5" 
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" x:Name="DuplicatesRemovalLabel" Text="{DynamicResource S.RemoveDuplicates.Removal}"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource Element.Foreground.Medium}"/>
+                                <ComboBox Grid.Row="2" Grid.ColumnSpan="3" Margin="0,3,10,5" Style="{StaticResource WrappingComboBoxStyle}"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=DuplicatesRemovalLabel}"
                                           SelectedIndex="{Binding Source={x:Static t:UserSettings.All}, Path=DuplicatesRemoval, Converter={StaticResource EnumToInt}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Removal.First}"/>
-                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Removal.Last}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Removal.First}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Removal.Last}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
                                 </ComboBox>
 
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource S.RemoveDuplicates.Delay}" VerticalAlignment="Center" Foreground="{DynamicResource Element.Foreground.Medium}"/>
-                                <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="10,5" 
+                                <TextBlock Grid.Row="3" Grid.ColumnSpan="3" x:Name="DuplicatesDelayLabel" Text="{DynamicResource S.RemoveDuplicates.Delay}"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource Element.Foreground.Medium}"/>
+                                <ComboBox Grid.Row="4" Grid.ColumnSpan="3" Margin="0,3,10,5" Style="{StaticResource WrappingComboBoxStyle}"
+                                          AutomationProperties.LabeledBy="{Binding ElementName=DuplicatesDelayLabel}"
                                           SelectedIndex="{Binding Source={x:Static t:UserSettings.All}, Path=DuplicatesDelay, Converter={StaticResource EnumToInt}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.NoAdjustment}"/>
-                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.Average}"/>
-                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.Sum}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.NoAdjustment}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.Average}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
+                                    <ComboBoxItem Content="{DynamicResource S.RemoveDuplicates.Delay.Sum}" ContentTemplate="{StaticResource WrappingComboBoxItemTemplate}"/>
                                 </ComboBox>
                             </Grid>
 
