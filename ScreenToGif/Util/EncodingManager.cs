@@ -1397,6 +1397,53 @@ internal class EncodingManager
             await stream.FlushAsync(cancellationToken);
     }
 
+    internal static string BuildWebpArguments(FfmpegWebpPreset webpPreset, bool hasOlderFfmpegVersion)
+    {
+        var firstPass = "";
+        if (webpPreset.SettingsMode == VideoSettingsModes.Advanced)
+            firstPass = webpPreset.Parameters.Replace("\n", " ").Replace("\r", "");
+        else
+        {
+            //Input, encoder and loop.
+            firstPass += "{I} -c:v libwebp_anim ";
+            firstPass += $"-loop {(webpPreset.Looped ? webpPreset.RepeatForever ? 0 : webpPreset.RepeatCount : -1)} ";
+
+            //Codec preset.
+            if (webpPreset.CodecPreset != VideoCodecPresets.Default)
+                firstPass += $"-preset {webpPreset.CodecPreset.GetLowerDescription()} ";
+
+            //Lossless.
+            firstPass += $"-lossless {(webpPreset.Lossless ? "1" : "0")} ";
+
+            //Quality.
+            firstPass += $"-quality {webpPreset.Quality} ";
+
+            //Pixel format.
+            if (webpPreset.PixelFormat != VideoPixelFormats.Auto)
+                firstPass += $"-pix_fmt {webpPreset.PixelFormat.GetLowerDescription()} ";
+
+            //Framerate.
+            if (webpPreset.Framerate != Framerates.Auto)
+                firstPass += $"-r {(webpPreset.Framerate == Framerates.Custom ? webpPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : webpPreset.Framerate.GetLowerDescription())} ";
+
+            //Format and output.
+            firstPass += "-f webp ";
+
+            //Vsync
+            if (webpPreset.Vsync != Vsyncs.Off)
+            {
+                if (hasOlderFfmpegVersion)
+                    firstPass += "-vsync " + webpPreset.Vsync.GetLowerDescription();
+                else
+                    firstPass += "-fps_mode " + webpPreset.Vsync.GetLowerDescription();
+            }
+
+            firstPass += " {O}";
+        }
+
+        return firstPass;
+    }
+
     private static async Task EncodeWithFfmpeg(ExportPreset preset, List<IFrame> listFrames, int id, CancellationTokenSource tokenSource, string processing)
     {
         Update(id, EncodingStatus.Processing, null, true);
@@ -1544,51 +1591,7 @@ internal class EncodingManager
                 if (preset is not FfmpegWebpPreset webpPreset)
                     return;
 
-                //ffmpeg -vsync 0 {I} -c:v libwebp_anim -lossless 0 -quality 75 -loop 0 -f webp {O}
-                if (webpPreset.SettingsMode == VideoSettingsModes.Advanced)
-                    firstPass = webpPreset.Parameters.Replace("\n", " ").Replace("\r", "");
-                else
-                {
-                    //Vsync
-                    if (webpPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {webpPreset.Vsync.ToString().ToLower()} ";
-
-                    //Input, encoder and loop.
-                    firstPass += "{I} -c:v libwebp_anim ";
-                    firstPass += $"-loop {(webpPreset.Looped ? webpPreset.RepeatForever ? 0 : webpPreset.RepeatCount : -1)} ";
-
-                    //Codec preset.
-                    if (webpPreset.CodecPreset != VideoCodecPresets.Default)
-                        firstPass += $"-preset {webpPreset.CodecPreset.GetLowerDescription()} ";
-
-                    //Lossless.
-                    firstPass += $"-lossless {(webpPreset.Lossless ? "1" : "0")} ";
-
-                    //Quality.
-                    firstPass += $"-quality {webpPreset.Quality} ";
-
-                    //Pixel format.
-                    if (webpPreset.PixelFormat != VideoPixelFormats.Auto)
-                        firstPass += $"-pix_fmt {webpPreset.PixelFormat.GetLowerDescription()} ";
-
-                    //Framerate.
-                    if (webpPreset.Framerate != Framerates.Auto)
-                        firstPass += $"-r {(webpPreset.Framerate == Framerates.Custom ? webpPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : webpPreset.Framerate.GetLowerDescription())} ";
-
-                    //Format and output.
-                    firstPass += "-f webp ";
-
-                    //Vsync
-                    if (webpPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + webpPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + webpPreset.Vsync.GetLowerDescription();
-                    }
-
-                    firstPass += " {O}";
-                }
+                firstPass = BuildWebpArguments(webpPreset, UserSettings.All.HasOlderFfmpegVersion);
 
                 break;
 
