@@ -3145,6 +3145,7 @@ namespace ScreenToGif.Windows
 
             e.Handled = true;
         }
+
         #endregion
 
         private void PreviewLoop(int selectedIndex)
