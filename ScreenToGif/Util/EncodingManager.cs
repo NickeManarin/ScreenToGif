@@ -1444,6 +1444,50 @@ internal class EncodingManager
         return firstPass;
     }
 
+    internal static string BuildAvifArguments(FfmpegAvifPreset avifPreset, bool hasOlderFfmpegVersion)
+    {
+        var firstPass = "";
+        if (avifPreset.SettingsMode == VideoSettingsModes.Advanced)
+            firstPass = avifPreset.Parameters.Replace("\n", " ").Replace("\r", "");
+        else
+        {
+            //Input, encoder and loop.
+            firstPass += $"{{I}} -c:v {avifPreset.VideoCodec.GetLowerDescription()} ";
+            firstPass += $"-loop {(avifPreset.Looped ? avifPreset.RepeatForever ? 0 : avifPreset.RepeatCount : -1)} ";
+
+            //Codec preset.
+            if (avifPreset.CodecPreset != VideoCodecPresets.Default)
+                firstPass += $"-preset {avifPreset.CodecPreset.GetLowerDescription()} ";
+
+            //Quality.
+            firstPass += $"-quality {avifPreset.Quality} ";
+
+            //Pixel format.
+            if (avifPreset.PixelFormat != VideoPixelFormats.Auto)
+                firstPass += $"-pix_fmt {avifPreset.PixelFormat.GetLowerDescription()} ";
+
+            //Framerate.
+            if (avifPreset.Framerate != Framerates.Auto)
+                firstPass += $"-r {(avifPreset.Framerate == Framerates.Custom ? avifPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : avifPreset.Framerate.GetLowerDescription())} ";
+
+            //Format and output.
+            firstPass += "-f avif ";
+
+            //Vsync
+            if (avifPreset.Vsync != Vsyncs.Off)
+            {
+                if (hasOlderFfmpegVersion)
+                    firstPass += "-vsync " + avifPreset.Vsync.GetLowerDescription();
+                else
+                    firstPass += "-fps_mode " + avifPreset.Vsync.GetLowerDescription();
+            }
+
+            firstPass += " {O}";
+        }
+
+        return firstPass;
+    }
+
     private static async Task EncodeWithFfmpeg(ExportPreset preset, List<IFrame> listFrames, int id, CancellationTokenSource tokenSource, string processing)
     {
         Update(id, EncodingStatus.Processing, null, true);
@@ -1604,48 +1648,7 @@ internal class EncodingManager
                 if (preset is not FfmpegAvifPreset avifPreset)
                     return;
 
-                //ffmpeg -vsync 0 {I} -c:v libwebp_anim -lossless 0 -quality 75 -loop 0 -f webp {O}
-                if (avifPreset.SettingsMode == VideoSettingsModes.Advanced)
-                    firstPass = avifPreset.Parameters.Replace("\n", " ").Replace("\r", "");
-                else
-                {
-                    //Vsync
-                    if (avifPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {avifPreset.Vsync.ToString().ToLower()} ";
-
-                    //Input, encoder and loop.
-                    firstPass += $"{{I}} -c:v {avifPreset.VideoCodec.GetLowerDescription()} ";
-                    firstPass += $"-loop {(avifPreset.Looped ? avifPreset.RepeatForever ? 0 : avifPreset.RepeatCount : -1)} ";
-
-                    //Codec preset.
-                    if (avifPreset.CodecPreset != VideoCodecPresets.Default)
-                        firstPass += $"-preset {avifPreset.CodecPreset.GetLowerDescription()} ";
-
-                    //Quality.
-                    firstPass += $"-quality {avifPreset.Quality} ";
-
-                    //Pixel format.
-                    if (avifPreset.PixelFormat != VideoPixelFormats.Auto)
-                        firstPass += $"-pix_fmt {avifPreset.PixelFormat.GetLowerDescription()} ";
-
-                    //Framerate.
-                    if (avifPreset.Framerate != Framerates.Auto)
-                        firstPass += $"-r {(avifPreset.Framerate == Framerates.Custom ? avifPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : avifPreset.Framerate.GetLowerDescription())} ";
-
-                    //Format and output.
-                    firstPass += "-f avif ";
-
-                    //Vsync
-                    if (avifPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + avifPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + avifPreset.Vsync.GetLowerDescription();
-                    }
-
-                    firstPass += " {O}";
-                }
+                firstPass = BuildAvifArguments(avifPreset, UserSettings.All.HasOlderFfmpegVersion);
 
                 break;
 
