@@ -268,6 +268,8 @@
     <s:String x:Key="S.Options.App.Theme.Scheme.Example">Cores de exemplo.</s:String>
     <s:String x:Key="S.Options.App.Tray">Ícone da bandeja do sistema</s:String>
     <s:String x:Key="S.Options.App.Tray.Show">Exibir o aplicativo na bandeja do sistema (área de notificação).</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon">Ocultar os ícones do aplicativo na barra de tarefas.</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon.Info">(O ícone na bandeja do sistema ficará visível enquanto esta opção estiver ativa)</s:String>
     <s:String x:Key="S.Options.App.Tray.LeaveOpen">Manter o aplicativo aberto mesmo se todas as janelas estiverem fechadas.</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Nothing">Faça nada</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Open">Abrir uma janela</s:String>
@@ -980,6 +982,7 @@
     <s:String x:Key="S.Editor.File.Apng">Animação em Png</s:String>
     <s:String x:Key="S.Editor.File.Gif">Animação em Gif</s:String>
     <s:String x:Key="S.Editor.File.Webp">Animação em Webp</s:String>
+    <s:String x:Key="S.Editor.File.Avif">Animação em Avif</s:String>
     
     <s:String x:Key="S.Editor.File.Avi">Vídeo Avi</s:String>
     <s:String x:Key="S.Editor.File.Mkv">Vídeo Matroska</s:String>
@@ -1104,6 +1107,7 @@
     <s:String x:Key="S.Editor.Image.Overlay">Sobreposição</s:String>
     <s:String x:Key="S.Editor.Image.FreeDrawing">Desenho&#x0d;Livre</s:String>
     <s:String x:Key="S.Editor.Image.Shape">Formas&#x0d;Geométricas</s:String>
+    <s:String x:Key="S.Editor.Image.MouseEvents">Eventos&#x0d;do Mouse</s:String>
     <s:String x:Key="S.Editor.Image.Clicks">Cliques&#x0d;do Mouse</s:String>
     <s:String x:Key="S.Editor.Image.Watermark">Marca D'água</s:String>
     <s:String x:Key="S.Editor.Image.Cinemagraph">Cinemagrafia</s:String>
@@ -1424,6 +1428,7 @@
 
     <!--Editor • Mouse clicks-->
     <s:String x:Key="S.MouseEvents">Cliques do Mouse</s:String>
+    <s:String x:Key="S.MouseHighlight.Color">Cor do destaque do mouse:</s:String>
     <s:String x:Key="S.MouseClicks.Color.Left">Cor do botão esquerdo:</s:String>
     <s:String x:Key="S.MouseClicks.Color.Middle">Cor do botão do meio:</s:String>
     <s:String x:Key="S.MouseClicks.Color.Right">Cor do botão direito:</s:String>
@@ -1730,6 +1735,7 @@
     <s:String x:Key="S.SaveAs.KGySoft.Ditherer.InterleavedGradientNoiseDitherer.Info">Ruído de gradiente não aleatório gerado por uma fórmula.</s:String>
 
     <s:String x:Key="S.SaveAs.KGySoft.Preview">Visualizar</s:String>
+    <s:String x:Key="S.SaveAs.KGySoft.Preview.Info">Use Control + roda do mouse para ampliar a imagem de visualização.&#x0d;&#x0a;&#x0d;&#x0a;⚠️ Nota: O quadro final gerado pode ter uma qualidade melhor se quadros delta&#x0d;&#x0a;forem permitidos e o quantizador selecionado otimizar a paleta para cada quadro.</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.ShowCurrentFrame">Mostrar quadro atual.</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.ShowCurrentFrame.Info">Quando marcada, a visualização mostra o quadro atual em vez de um exemplo de imagem padrão.</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.Refresh">A visualização automática está desativada devido ao alto requisito de memória das configurações atuais. Clique para atualizar a visualização.</s:String>
@@ -1784,6 +1790,7 @@
     <s:String x:Key="S.SaveAs.VideoOptions.Codec.Info">O codificador de vídeo, responsável por&#10;converter os pixels para o arquivo de saída.</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset">Predefinição:</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.None">Nenhum</s:String>
+    <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Placebo">Placebo</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.VerySlow">Muito Lento</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Slower">Mais Lento</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Slow">Lento</s:String>
