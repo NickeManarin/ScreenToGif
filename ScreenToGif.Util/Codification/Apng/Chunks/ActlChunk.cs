@@ -23,7 +23,7 @@ public class ActlChunk : Chunk
             ChunkType = Encoding.ASCII.GetString(stream.ReadBytes(4)) //Chunk type, 4 bytes.
         };
 
-        //If the second chunk is not the animation control (acTL), it means that this is a normal PNG.
+        //Not an animation control chunk (acTL).
         if (chunk.ChunkType != "acTL")
             return null;
 
