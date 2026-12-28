@@ -17,7 +17,7 @@ public class FfmpegMkvPreset : MkvPreset, IFfmpegPreset
         Pass = 1;
         ConstantRateFactor = 23;
         PixelFormat = VideoPixelFormats.Yuv420p;
-        Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx264 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" \n-crf 23 \n-f matroska \n{O}";
+        Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx264 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709\" \n-colorspace bt709 \n-crf 23 \n-f matroska \n{O}";
     }
 
     public static List<FfmpegMkvPreset> Defaults => new()
@@ -37,7 +37,7 @@ public class FfmpegMkvPreset : MkvPreset, IFfmpegPreset
             Pass = 1,
             ConstantRateFactor = 23,
             PixelFormat = VideoPixelFormats.Yuv420p,
-            Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx264 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" \n-crf 23 \n-f matroska \n{O}"
+            Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx264 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709\" \n-colorspace bt709 \n-crf 23 \n-f matroska \n{O}"
         },
 
         new FfmpegMkvPreset
@@ -54,7 +54,7 @@ public class FfmpegMkvPreset : MkvPreset, IFfmpegPreset
             Pass = 1,
             ConstantRateFactor = 28,
             PixelFormat = VideoPixelFormats.Yuv420p,
-            Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx265 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" \n-crf 28 \n-f matroska \n{O}"
+            Parameters = "-vsync passthrough \n-hwaccel auto \n{I} \n-c:v libx265 \n-preset fast \n-pix_fmt yuv420p \n-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709\" \n-colorspace bt709 \n-crf 28 \n-f matroska \n{O}"
         }
     };
 }
