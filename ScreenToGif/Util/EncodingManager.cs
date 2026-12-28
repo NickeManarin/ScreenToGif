@@ -1444,6 +1444,24 @@ internal class EncodingManager
         return firstPass;
     }
 
+    internal static string BuildVideoScaleArguments(VideoCodecs codec, VideoPixelFormats pixelFormat)
+    {
+        const string scale = "scale=trunc(iw/2)*2:trunc(ih/2)*2";
+
+        //The conversion to YUV needs a color matrix. If the video doesn't say which one was used, the players have to guess it.
+        //RGB formats (which "Auto" can also result in) have no matrix and FFmpeg can't store it in MPEG-4 videos.
+        var format = pixelFormat.GetLowerDescription();
+        var isYuv = format.StartsWith("yuv") || format.StartsWith("nv") || format.StartsWith("p010");
+
+        if (!isYuv || codec == VideoCodecs.Mpeg4)
+            return $"-vf \"{scale}\" ";
+
+        //VP8 only supports BT.601.
+        var matrix = codec == VideoCodecs.Vp8 ? "smpte170m" : "bt709";
+
+        return $"-vf \"{scale}:out_color_matrix={matrix}\" -colorspace {matrix} ";
+    }
+
     internal static string BuildAvifArguments(FfmpegAvifPreset avifPreset, bool hasOlderFfmpegVersion)
     {
         var firstPass = "";
@@ -1706,7 +1724,7 @@ internal class EncodingManager
                         firstPass += $"-pix_fmt {videoPreset.PixelFormat.GetLowerDescription()} ";
 
                     //Workaround, makes the size to be divisible by two.
-                    firstPass += "-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" "; //"scale=iw+mod(iw,2):ih+mod(ih,2):flags=neighbor" OR "pad=width={W}:height={H}:x=0:y=0:color=black"
+                    firstPass += BuildVideoScaleArguments(videoPreset.VideoCodec, videoPreset.PixelFormat); //"scale=iw+mod(iw,2):ih+mod(ih,2):flags=neighbor" OR "pad=width={W}:height={H}:x=0:y=0:color=black"
 
                     //CRF.
                     if (videoPreset.ConstantRateFactor > 0)
