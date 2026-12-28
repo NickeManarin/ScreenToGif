@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ScreenToGif.ImageUtil;
 using ScreenToGif.Util.Codification.Apng;
 using ScreenToGif.Util.Extensions;
 using Xunit;
@@ -50,6 +51,26 @@ public class ApngReadingTests
         using var stream = new MemoryStream(Convert.FromBase64String(FfmpegPng));
 
         Assert.False(new Apng(stream).ReadFrames());
+    }
+
+    [Fact]
+    public void ExportReadsFrameSize()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.png");
+
+        try
+        {
+            File.WriteAllBytes(path, Convert.FromBase64String(FfmpegPng));
+
+            var size = path.SizeOf();
+
+            Assert.Equal(8, size.Width);
+            Assert.Equal(8, size.Height);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]

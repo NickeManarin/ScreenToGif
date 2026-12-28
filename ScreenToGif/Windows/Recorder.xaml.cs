@@ -874,10 +874,10 @@ public partial class Recorder
 
                     KeyList.Clear();
                     FrameCount = 0;
+                    HideGuidelines();
 
                     await Task.Factory.StartNew(UpdateScreenDpi);
                     await PrepareCapture();
-                    HideGuidelines();
 
                     HeightIntegerBox.IsEnabled = false;
                     WidthIntegerBox.IsEnabled = false;
@@ -922,9 +922,9 @@ public partial class Recorder
                     Stage = RecorderStages.Recording;
                     Title = "ScreenToGif";
 
+                    HideGuidelines();
                     SetTaskbarButtonOverlay();
                     await PrepareCapture(false);
-                    HideGuidelines();
                     AutoFitButtons();
 
                     //If it's interaction mode, the capture is done via Snap().
@@ -965,12 +965,17 @@ public partial class Recorder
     /// </summary>
     private async Task Snap()
     {
+        HideGuidelines();
+
         var snapTriggerDelay = GetTriggerDelay();
 
         if (snapTriggerDelay != 0)
             await Task.Delay(snapTriggerDelay);
 
-        HideGuidelines();
+        await WaitForGuidelinesToHide();
+
+        if (Stage != RecorderStages.Recording)
+            return;
 
         if (Project == null || Project.Frames.Count == 0)
         {
@@ -1729,8 +1734,12 @@ public partial class Recorder
 
     private void HideGuidelines()
     {
+        var wasVisible = GuidelinesGrid.Visibility == Visibility.Visible;
         GuidelinesGrid.Visibility = Visibility.Collapsed;
         Dispatcher.Invoke(new Action(() => { }), DispatcherPriority.ContextIdle, null);
+
+        if (wasVisible)
+            DelayCaptureForGuidelines();
     }
 
     #endregion

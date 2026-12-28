@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0-windows7.0</TargetFramework>
+    <TargetFramework>net11.0-windows7.0</TargetFramework>
     <RollForward>major</RollForward>
     <OutputType>WinExe</OutputType>
     <IsWebBootstrapper>false</IsWebBootstrapper>
@@ -159,7 +159,6 @@
     <SignAssembly>False</SignAssembly>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
-    <Version>2.43.2</Version>
     <Copyright>Copyright© N-Tech + Nicke Manarin 2026</Copyright>
     <PackageProjectUrl>https://nicke.tech/screentogif</PackageProjectUrl>
   </PropertyGroup>

@@ -327,10 +327,12 @@ public partial class RegionSelection : Window
         GuidelinesGrid.Visibility = Visibility.Visible;
     }
 
-    public void HideGuidelines()
+    public bool HideGuidelines()
     {
+        var wasVisible = GuidelinesGrid.Visibility == Visibility.Visible;
         GuidelinesGrid.Visibility = Visibility.Collapsed;
         Dispatcher.Invoke(new Action(() => { }), DispatcherPriority.ContextIdle, null);
+        return wasVisible;
     }
 
     public void ClearSelection()

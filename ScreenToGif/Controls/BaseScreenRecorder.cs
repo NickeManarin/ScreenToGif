@@ -22,6 +22,8 @@ public class BaseScreenRecorder : BaseRecorder
     /// </summary>
     private CancellationTokenSource _captureToken;
 
+    private Task _guidelinesHidden = Task.CompletedTask;
+
     /// <summary>
     /// Indicates when the user is mouse-clicking.
     /// </summary>
@@ -117,6 +119,14 @@ public class BaseScreenRecorder : BaseRecorder
     }
 
 
+    internal void DelayCaptureForGuidelines()
+    {
+        if (UserSettings.All.DisplayThirdsGuideline || UserSettings.All.DisplayCrosshairGuideline)
+            _guidelinesHidden = Task.Delay(100);
+    }
+
+    internal Task WaitForGuidelinesToHide() => _guidelinesHidden;
+
     internal virtual void StartCapture()
     {
         FrameRate.Start(HasFixedDelay(), GetFixedDelay());
@@ -127,10 +137,18 @@ public class BaseScreenRecorder : BaseRecorder
 
         lock (UserSettings.Lock)
         {
-            //Starts the capture.
+            //Starts the capture after the hidden guidelines have had time to disappear from the desktop.
             _captureToken = new CancellationTokenSource();
+            var token = _captureToken.Token;
+            var guidelinesHidden = _guidelinesHidden;
 
-            Task.Run(() => PrepareCaptureLoop(GetCaptureInterval()), _captureToken.Token);
+            Task.Run(async () =>
+            {
+                await guidelinesHidden;
+
+                if (!token.IsCancellationRequested)
+                    PrepareCaptureLoop(GetCaptureInterval(), token);
+            }, token);
         }
     }
 
@@ -163,7 +181,7 @@ public class BaseScreenRecorder : BaseRecorder
         _captureToken = null;
     }
 
-    private void PrepareCaptureLoop(int interval)
+    private void PrepareCaptureLoop(int interval, CancellationToken token)
     {
         using (var resolution = new TimerResolution(1))
         {
@@ -174,19 +192,19 @@ public class BaseScreenRecorder : BaseRecorder
             }
 
             if (UserSettings.All.ShowCursor)
-                CaptureWithCursor(interval);
+                CaptureWithCursor(interval, token);
             else
-                CaptureWithoutCursor(interval);
+                CaptureWithoutCursor(interval, token);
 
             Dispatcher.Invoke(() => HasImpreciseCapture = false);
         }
     }
 
-    private void CaptureWithCursor(int interval)
+    private void CaptureWithCursor(int interval, CancellationToken token)
     {
         var sw = new Stopwatch();
 
-        while (_captureToken != null && !_captureToken.IsCancellationRequested)
+        while (!token.IsCancellationRequested)
         {
             sw.Restart();
 
@@ -210,11 +228,11 @@ public class BaseScreenRecorder : BaseRecorder
         sw.Stop();
     }
 
-    private void CaptureWithoutCursor(int interval)
+    private void CaptureWithoutCursor(int interval, CancellationToken token)
     {
         var sw = new Stopwatch();
 
-        while (_captureToken != null && !_captureToken.IsCancellationRequested)
+        while (!token.IsCancellationRequested)
         {
             sw.Restart();
 
