@@ -1430,13 +1430,7 @@ internal class EncodingManager
             firstPass += "-f webp ";
 
             //Vsync
-            if (webpPreset.Vsync != Vsyncs.Off)
-            {
-                if (hasOlderFfmpegVersion)
-                    firstPass += "-vsync " + webpPreset.Vsync.GetLowerDescription();
-                else
-                    firstPass += "-fps_mode " + webpPreset.Vsync.GetLowerDescription();
-            }
+            firstPass += BuildVsyncArguments(webpPreset.Vsync, webpPreset.Framerate, hasOlderFfmpegVersion);
 
             firstPass += " {O}";
         }
@@ -1460,6 +1454,21 @@ internal class EncodingManager
         var matrix = codec == VideoCodecs.Vp8 ? "smpte170m" : "bt709";
 
         return $"-vf \"{scale}:out_color_matrix={matrix}\" -colorspace {matrix} ";
+    }
+
+    internal static string BuildVsyncArguments(Vsyncs vsync, Framerates framerate, bool hasOlderFfmpegVersion)
+    {
+        if (vsync == Vsyncs.Off)
+            return "";
+
+        if (hasOlderFfmpegVersion)
+            return "-vsync " + vsync.GetLowerDescription();
+
+        //Since version 6, FFmpeg only accepts a fixed framerate together with a constant sync (auto does the same in this case).
+        if (framerate != Framerates.Auto && vsync != Vsyncs.Auto)
+            vsync = Vsyncs.Cfr;
+
+        return "-fps_mode " + vsync.GetLowerDescription();
     }
 
     internal static string BuildAvifArguments(FfmpegAvifPreset avifPreset, bool hasOlderFfmpegVersion)
@@ -1492,13 +1501,7 @@ internal class EncodingManager
             firstPass += "-f avif ";
 
             //Vsync
-            if (avifPreset.Vsync != Vsyncs.Off)
-            {
-                if (hasOlderFfmpegVersion)
-                    firstPass += "-vsync " + avifPreset.Vsync.GetLowerDescription();
-                else
-                    firstPass += "-fps_mode " + avifPreset.Vsync.GetLowerDescription();
-            }
+            firstPass += BuildVsyncArguments(avifPreset.Vsync, avifPreset.Framerate, hasOlderFfmpegVersion);
 
             firstPass += " {O}";
         }
@@ -1584,13 +1587,7 @@ internal class EncodingManager
                     firstPass += "-f gif ";
 
                     //Vsync
-                    if (gifPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + gifPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + gifPreset.Vsync.GetLowerDescription();
-                    }
+                    firstPass += BuildVsyncArguments(gifPreset.Vsync, gifPreset.Framerate, UserSettings.All.HasOlderFfmpegVersion);
 
                     firstPass += " {O}";
                 }
@@ -1631,13 +1628,7 @@ internal class EncodingManager
                     firstPass += "-f apng ";
 
                     //Vsync
-                    if (apngPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + apngPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + apngPreset.Vsync.GetLowerDescription();
-                    }
+                    firstPass += BuildVsyncArguments(apngPreset.Vsync, apngPreset.Framerate, UserSettings.All.HasOlderFfmpegVersion);
 
                     firstPass += " {O}";
                 }
@@ -1772,13 +1763,7 @@ internal class EncodingManager
                     firstPass += $"-f {preset.Type.ToString().ToLower().Replace("mkv", "matroska")} ";
 
                     //Vsync
-                    if (videoPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + videoPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + videoPreset.Vsync.GetLowerDescription();
-                    }
+                    firstPass += BuildVsyncArguments(videoPreset.Vsync, videoPreset.Framerate, UserSettings.All.HasOlderFfmpegVersion);
 
                     firstPass += " {O}";
 
