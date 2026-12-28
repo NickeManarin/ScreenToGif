@@ -1034,12 +1034,12 @@ public partial class NewRecorder
 
                     KeyList.Clear();
                     FrameCount = 0;
+                    HideGuidelines();
 
                     await PrepareCapture();
 
                     FrequencyIntegerUpDown.IsEnabled = false;
 
-                    _regionSelection.HideGuidelines();
                     IsRecording = true;
                     Topmost = true;
 
@@ -1093,7 +1093,7 @@ public partial class NewRecorder
 
                     Stage = RecorderStages.Recording;
                     Title = "ScreenToGif";
-                    _regionSelection.HideGuidelines();
+                    HideGuidelines();
                     SetTaskbarButtonOverlay();
 
                     //Tries to move the command panel away from the recording area.
@@ -1160,7 +1160,11 @@ public partial class NewRecorder
 
         #endregion
 
-        _regionSelection.HideGuidelines();
+        HideGuidelines();
+        await WaitForGuidelinesToHide();
+
+        if (Stage != RecorderStages.Recording)
+            return;
 
         if (Project == null || Project.Frames.Count == 0)
         {
@@ -1390,6 +1394,12 @@ public partial class NewRecorder
 
         CommandManager.InvalidateRequerySuggested();
         MoveCommandPanel(true);
+    }
+
+    private void HideGuidelines()
+    {
+        if (_regionSelection.HideGuidelines())
+            DelayCaptureForGuidelines();
     }
 
     private async Task PrepareCapture(bool isNew = true)

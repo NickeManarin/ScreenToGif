@@ -243,7 +243,9 @@ public static class Arguments
                     }
                     catch (Exception ex)
                     {
-                        LogWriter.Log(ex, "Not possible to parse the capture rectangle from arguments", args[i++]);
+                        //The index already points to the value that failed to be parsed (pre-increment above), so it must not be advanced again.
+                        //Otherwise, the next argument would be silently skipped (e.g. "-region invalid -capture" would ignore "-capture").
+                        LogWriter.Log(ex, "Not possible to parse the capture rectangle from arguments", args[i]);
                     }
 
                     break;

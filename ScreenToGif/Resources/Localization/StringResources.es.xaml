@@ -237,10 +237,13 @@
     <s:String x:Key="S.Options.App.Theme.Scheme.Medium">Medio</s:String>
     <s:String x:Key="S.Options.App.Theme.Scheme.Dark">Oscuro</s:String>
     <s:String x:Key="S.Options.App.Theme.Scheme.VeryDark">Muy Oscuro</s:String>
+    <s:String x:Key="S.Options.App.Theme.Scheme.FollowSystem">Usar el del sistema</s:String>
     <s:String x:Key="S.Options.App.Theme.Scheme.Custom">Personalizar</s:String>
     <!--<s:String x:Key="S.Options.App.Theme.Scheme.Example">Example colors.</s:String>-->
     <s:String x:Key="S.Options.App.Tray">Icono de la bandeja del sistema</s:String>
     <s:String x:Key="S.Options.App.Tray.Show">Visualice la aplicación en la bandeja del sistema (área de notificación).</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon">Ocultar los iconos de la aplicación en la barra de tareas.</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon.Info">(El icono de la bandeja del sistema seguirá visible mientras esta opción esté activa)</s:String>
     <s:String x:Key="S.Options.App.Tray.LeaveOpen">Mantenga la aplicación abierta incluso si todas las ventanas están cerradas.</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Nothing">No hagas nada</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Open">Abrir una ventana</s:String>
@@ -263,8 +266,12 @@
     <s:String x:Key="S.Options.App.General.CheckForTranslationUpdates.Info">(Las traducciones actualizadas se descargarán e instalarán automáticamente)</s:String>
     <s:String x:Key="S.Options.App.General.CheckForUpdates">Buscar actualizaciones automaticamente.</s:String>
     <s:String x:Key="S.Options.App.General.UpdateOnClose">Instale automáticamente las actualizaciones después de cerrar la aplicación.</s:String>
+    <s:String x:Key="S.Options.App.General.PortableUpdate">Forzar la descarga de la versión portable.</s:String>
+    <s:String x:Key="S.Options.App.General.PortableUpdate.Info">(Requiere una instalación manual: descomprimir y reemplazar el ejecutable)</s:String>
     <s:String x:Key="S.Options.App.General.ForceUpdateAsAdmin">Forzar la ejecución de la actualización con privilegios elevados.</s:String>
     <s:String x:Key="S.Options.App.General.PromptToInstall">Pídeme antes de que se inicie la instalación.</s:String>
+    <s:String x:Key="S.Options.App.General.DownloadWithMeteredNetwork">Descargar actualizaciones en redes de uso medido.</s:String>
+    <s:String x:Key="S.Options.App.General.DownloadWithMeteredNetwork.Info">(Permite descargar actualizaciones en redes de uso medido)</s:String>
 
     <!--Options • Recorder-->
     <s:String x:Key="S.Options.Recorder.Interface">Interfaz</s:String>
@@ -274,6 +281,8 @@
     <!--<s:String x:Key="S.Options.Recorder.Frequency">Capture frequency</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Manual">Manual</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Manual.Info">Each frame will be manually captured by you, by pressing the capture button or equivalent keyboard shortcut.</s:String>-->
+    <s:String x:Key="S.Options.Recorder.Frequency.Interaction">Interacción del usuario</s:String>
+    <s:String x:Key="S.Options.Recorder.Frequency.Interaction.Info">Se capturará un fotograma cada vez que hagas clic o escribas algo.</s:String>
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Second">Per second</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Second.Info">Frames will be captured in a 'per second' basis,&#10;given the framerate denominator set on the recorder screen.</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Minute">Per minute</s:String>-->
@@ -282,6 +291,8 @@
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Hour.Info">Frames will be captured in a 'per hour' basis (timelapse),&#10;given the framerate denominator set on the recorder screen.</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Playback">Playback delay:</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Playback.Info">(In ms, each captured frame will be set to this delay)</s:String>-->
+    <s:String x:Key="S.Options.Recorder.Frequency.Trigger">Retardo de disparo:</s:String>
+    <s:String x:Key="S.Options.Recorder.Frequency.Trigger.Info">(En ms, cada captura de fotograma esperará este tiempo antes de empezar)</s:String>
     <!--<s:String x:Key="S.Options.Recorder.Frequency.Interval">Each frame will be captured in interval of {0}.</s:String>-->
     
     <s:String x:Key="S.Options.Recorder.Mode">Modo de captura</s:String>
@@ -300,23 +311,48 @@
     <s:String x:Key="S.Options.Recorder.Compression.NoCompression.Info">(No se debe realizar ninguna compresión durante la captura de fotogramas)</s:String>
     <s:String x:Key="S.Options.Recorder.CacheSize">Tamaño de caché:</s:String>
     <s:String x:Key="S.Options.Recorder.CacheSize.Info">(En MB. Después de alcanzar este tamaño, los datos se escribirán/vaciarán en el disco)</s:String>
+    <s:String x:Key="S.Options.Recorder.PreventBlackFrames">Evitar la captura de fotogramas completamente negros.</s:String>
+    <s:String x:Key="S.Options.Recorder.PreventBlackFrames.Info">(Evita que BitBlt con caché de memoria genere por error fotogramas con todos los píxeles en negro)</s:String>
     <s:String x:Key="S.Options.Recorder.RecordMouse">Mostrar el cursor en la grabación.</s:String>
     <s:String x:Key="S.Options.Recorder.SelectCursorColor">Seleccionar un color para el cursor</s:String>
     <s:String x:Key="S.Options.Recorder.PreStart">Usar una cuenta regresiva para iniciar la grabación.</s:String>
     <s:String x:Key="S.Options.Recorder.PreStart.Info">(En segundos, espera antes de iniciar la captura)</s:String>
     <s:String x:Key="S.Options.Recorder.FixedFramerate">Arreglar la velocidad de los fotogramas.</s:String>
     <s:String x:Key="S.Options.Recorder.FixedFramerate.Info">(Retraso constante que no cambia con el lag de la grabación)</s:String>
+    <s:String x:Key="S.Options.Recorder.CaptureChanges">Capturar solo cuando algo cambie.</s:String>
+    <s:String x:Key="S.Options.Recorder.CaptureChanges.Info">(Solo se capturará un fotograma cuando algo cambie dentro de la región de captura)</s:String>
     <!--<s:String x:Key="S.Options.Recorder.RemoteImprovement">Improve the capture performance on a remote desktop connection.</s:String>-->
     <!--<s:String x:Key="S.Options.Recorder.RemoteImprovement.Info">(Disables layered window capture)</s:String>-->
+    <s:String x:Key="S.Options.Recorder.ForceGarbageCollection">Forzar la limpieza de memoria durante la captura.</s:String>
+    <s:String x:Key="S.Options.Recorder.ForceGarbageCollection.Info">(Reduce el uso de memoria durante la captura, pero disminuye el rendimiento)</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines">Guías</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines.RuleOfThirds">Regla de tercios</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines.RuleOfThirds.Info">Haz clic para mostrar u ocultar&#10;la guía de la regla de tercios.</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines.Crosshair">Cruz central</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines.Crosshair.Info">Haz clic para mostrar u ocultar&#10;la guía en cruz.</s:String>
+    <s:String x:Key="S.Options.Recorder.Guidelines.Info">Las guías solo se mostrarán mientras la grabadora esté en pausa o detenida.</s:String>
     <s:String x:Key="S.Options.Recorder.AsyncRecording">Activar la grabación asincronica.</s:String>
     <s:String x:Key="S.Options.Recorder.AsyncRecording.Info">(Esto ayuda a reducir el lag de la interfaz mientras grabas)</s:String>
     <s:String x:Key="S.Options.Recorder.HideTitleBar">Ocultar la barra de titulo (modo delgado).</s:String>
     <s:String x:Key="S.Options.Recorder.Magnifier">Activar el zoom de pantalla.</s:String>
     <s:String x:Key="S.Options.Recorder.Magnifier.Info">(Esto activa un zoom en una zona que selecciones de la grabación)</s:String>
+    <s:String x:Key="S.Options.Recorder.AnimateBorder">Animar el borde de la región de pantalla durante la selección.</s:String>
+    <s:String x:Key="S.Options.Recorder.AnimateBorder.Info">(Anima el borde con el estilo de 'hormigas en marcha')</s:String>
+    <s:String x:Key="S.Options.Recorder.SelectionPanning">Permitir mover la selección.</s:String>
+    <s:String x:Key="S.Options.Recorder.SelectionPanning.Info">(Muestra un control cerca de la esquina de la selección que permite mover el área de grabación)</s:String>
+    <s:String x:Key="S.Options.Recorder.Compact">Modo compacto.</s:String>
+    <s:String x:Key="S.Options.Recorder.Compact.Info">(Muestra una versión más pequeña del panel de comandos de la grabadora)</s:String>
+    <s:String x:Key="S.Options.Recorder.DisplayDiscard">Mostrar el botón de descartar también mientras se graba.</s:String>
+    <s:String x:Key="S.Options.Recorder.DisplayDiscard.Info">(Normalmente solo es visible en pausa)</s:String>
+    <s:String x:Key="S.Options.Recorder.SelectionImprovement">Mejorar el rendimiento de la selección de pantalla.</s:String>
+    <s:String x:Key="S.Options.Recorder.SelectionImprovement.Info">(Reduce el retraso al seleccionar la pantalla mostrando una vista estática de la misma)</s:String>
+    <s:String x:Key="S.Options.Recorder.RememberSize">Recordar el tamaño anterior del área de grabación.</s:String>
+    <s:String x:Key="S.Options.Recorder.RememberPosition">Recordar la ubicación anterior del área de grabación.</s:String>
     <s:String x:Key="S.Options.Recorder.CursorFollowing">Habilite el seguimiento de cursor.</s:String>
     <s:String x:Key="S.Options.Recorder.CursorFollowing.Info">(El área de grabación se reposicionará en función de la ubicación del cursor)</s:String>
     <s:String x:Key="S.Options.Recorder.FollowMargin.Info">(Margen de búfer en píxeles, donde el área de grabación comienza a cambiarse de posición)</s:String>
     <s:String x:Key="S.Options.Recorder.FollowMarginInvisible.Info">(Margen de búfer adicional en píxeles, donde la interfaz de usuario comienza a ocultarse)</s:String>
+    <s:String x:Key="S.Options.Recorder.NotifyRecordingDiscard">Preguntar antes de descartar la grabación.</s:String>
 
     <!--Options • Editor-->
     <s:String x:Key="S.Options.Editor.Previewer">Fondo del Editor</s:String>
@@ -344,9 +380,18 @@
     <s:String x:Key="S.Options.Editor.General.NotifyWhileClosingEditor">Preguntar antes de cerrar el editor (Si tienes un proyecto abierto).</s:String>
     <s:String x:Key="S.Options.Editor.General.TripleClickSelection">Activar triple-click en el texto seleccionado.</s:String>
     <s:String x:Key="S.Options.Editor.General.DrawOutlineOutside">Dibujar el contorno de las leyendas por fuera de las letras.</s:String>
+    <s:String x:Key="S.Options.Editor.General.DropFramesDuringPreviewIfBehind">Omitir fotogramas cuando sea necesario.</s:String>
+    <s:String x:Key="S.Options.Editor.General.DropFramesDuringPreviewIfBehind.Info">(Omite un fotograma si la vista previa no logra mostrarlo a tiempo)</s:String>
+    <s:String x:Key="S.Options.Editor.General.DropFramesDuringPreviewIfBehind.Tooltip">Omite un fotograma si la vista previa no logra mostrarlo a tiempo.</s:String>
     <s:String x:Key="S.Options.Editor.General.LimitHistory">Imponer un límite al historial de deshacer/rehacer.</s:String>
     <s:String x:Key="S.Options.Editor.General.LimitHistory.Info">(Las acciones más antiguas se eliminarán cuando se alcance el límite)</s:String>
     <s:String x:Key="S.Options.Editor.General.LimitHistory.Maximum">(Número máximo de acciones almacenadas)</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.Folder">Sincronizar la carpeta de salida entre perfiles.</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.Folder.Info">(Los perfiles usarán la misma ruta de salida)</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.Filename">Sincronizar también el nombre del archivo.</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.Filename.Info">(Los perfiles también usarán el mismo nombre de archivo)</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.SameType">Sincronizar solo entre perfiles del mismo tipo de archivo.</s:String>
+    <s:String x:Key="S.Options.Editor.General.SyncPath.SameType.Info">(Solo se sincronizarán los perfiles del mismo tipo de archivo)</s:String>
     
     <!--Options • Tasks-->
     <s:String x:Key="S.Options.Tasks.Title">Tarea automatizada</s:String>
@@ -356,6 +401,7 @@
     <!--<s:String x:Key="S.Options.Tasks.List.Enabled">Enabled</s:String>-->
     <!--<s:String x:Key="S.Options.Tasks.Enable">Enable this task.</s:String>-->
     <s:String x:Key="S.Options.Tasks.SelectType">(Elija una tarea)</s:String>
+    <s:String x:Key="S.Options.Tasks.SelectType.Info">Selecciona una tarea arriba</s:String>
     <s:String x:Key="S.Options.Tasks.Info">Estas tareas se ejecutan secuencialmente desde la parte superior de la lista hasta la parte inferior.&#10;Sucede cuando se abre un proyecto por primera vez con el editor.</s:String>
   
     <!--Options • Shortcuts-->
@@ -430,6 +476,8 @@
     <s:String x:Key="S.Options.Storage.RemoveSettings">Remover el archivo de ajustes</s:String>
     <s:String x:Key="S.Options.Storage.OpenSettingsFolder">Abra la carpeta donde se encuentra el archivo de configuración.&#x0d;Mantenga presionada la tecla Ctrl mientras hace clic para abrir el archivo, si es posible.</s:String>
     <s:String x:Key="S.Options.Storage.SettingsInfo">• Patrón de carga de configuraciones: Valor predeterminado ◄ AppData ◄ Local.&#x0d;• Si no hay un archivo de configuración presente en la carpeta Local, la aplicación busca dentro de la carpeta AppData, Predeterminado se utiliza si no hay ningún archivo de configuración presente. No hay configuraciones locales, todas las configuraciones se guardan en el archivo de configuración de AppData.</s:String>
+    <s:String x:Key="S.Options.Storage.DeleteEverything">Eliminar todos los archivos de la caché al cerrar la aplicación.</s:String>
+    <s:String x:Key="S.Options.Storage.AskDeleteEverything">Preguntar antes de eliminar todos los archivos de la caché.</s:String>
     <s:String x:Key="S.Options.Storage.AutomaticRemoval">Automaticamente remover viejos proyectos.</s:String>
     <s:String x:Key="S.Options.Storage.AutomaticRemoval.Info">Al abrir el Editor, una tarea en segundo plano borrará los proyectos con más de 5 días de antigüedad.</s:String>
     <s:String x:Key="S.Options.Storage.AutomaticRemovalDays.Info">(en días, cualquier proyecto cerrado anterior a este será borrado/descartado después de abrir la aplicación)</s:String>
@@ -454,19 +502,53 @@
     <s:String x:Key="S.Options.Upload.Proxy.Port">Puerto:</s:String>
     <s:String x:Key="S.Options.Upload.Proxy.User">Nombre usuario:</s:String>
     <s:String x:Key="S.Options.Upload.Proxy.Password">Contraseña:</s:String>
+    <s:String x:Key="S.Options.Upload.Presets">Perfiles de subida</s:String>
+    <s:String x:Key="S.Options.Upload.Presets.Service">Servicio</s:String>
+    <s:String x:Key="S.Options.Upload.Presets.Title">Título</s:String>
+    <s:String x:Key="S.Options.Upload.Presets.Description">Descripción</s:String>
+    <s:String x:Key="S.Options.Upload.Presets.Enabled">Activado</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Title">Servicio de subida</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Select">Selecciona un servicio</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Select.Info">Selecciona un servicio de subida arriba</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Custom">Personalizado</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Enable">Activar este perfil.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Details">Detalles</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Name">Nombre:</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Description">Descripción:</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Mode">Modo:</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Mode.Anonymous">Anónimo</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Mode.Authenticated">Autenticado</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Authorization">Autorización</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.GetToken">Obtener token</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Token">Pega aquí el token OAuth</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Username">Usuario:</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Password">Contraseña:</s:String>
     <s:String x:Key="S.Options.Upload.Get">Obtener token de OAuth</s:String>
     <s:String x:Key="S.Options.Upload.PasteToken">Pegue el token de autorización aquí</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Authorize">Autorizar</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.NotStored">El usuario y la contraseña no se guardarán.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Options">Opciones</s:String>
     <s:String x:Key="S.Options.Upload.Refresh">Actualizar</s:String>
     <s:String x:Key="S.Options.Upload.Clear">Limpiar</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Anonymous">Imgur (Anónimo)</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Direct">Utilice enlaces directos.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Album">Álbum</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.Title">Debes darle a este perfil un nombre único.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.Repeated">El nombre ya lo usa otro perfil de subida.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.Authenticate">En el modo autenticado debes completar el proceso de autenticación.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.Credentials">Debes indicar tu usuario y contraseña para autorizar esta aplicación.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.GetToken">No fue posible obtener el token de autorización.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Gifv">Obtén enlaces con la extensión Gifv en lugar de Gif.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.ToAlbum">Sube gifs a un álbum seleccionado.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Album">Álbum:</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.AskMe">Pregúntame antes de subir</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Imgur.Reload">Recargar la lista de álbumes.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Gfycat.Defaults">Valores predeterminados</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Gfycat.AskMe">Pedirme que complete los detalles de la subida.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Gfycat.UrlType">Tipo de URL:</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Auth.NotPossible">No fue posible abrir la página para obtener el token de autorización de Imgur.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Warning.Token">Para autorizar esta aplicación, debe proporcionar el token de autorización.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Warning.AuthError">La autorización falló. Revisa que todo esté correcto e inténtalo de nuevo en unos segundos.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Auth.Completed">Autorización Imgur completada.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Imgur.Auth.Error">Error en la autorización de Imgur. Inténtelo de nuevo en unos segundos u obtenga un nuevo token.</s:String>
     <!--<s:String x:Key="S.Options.Upload.Preset.Imgur.Auth.Failed.Header">It was not possible to authorize the app</s:String>-->
@@ -477,11 +559,29 @@
     <s:String x:Key="S.Options.Upload.Preset.Info.Valid">Autorización válida hasta {0}.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Info.Removed">Autorización imgur eliminada.</s:String>
     <s:String x:Key="S.Options.Upload.Preset.Warning.AlbumLoad">No fue posible cargar la lista de álbumes.</s:String>
+    <s:String x:Key="S.Options.Upload.Preset.Info.Authorized">Autorización completada.</s:String>
     <s:String x:Key="S.Options.Upload.Gfycat.Anonymous">Gfycat (Anónimo)</s:String>
     <s:String x:Key="S.Options.Upload.Yandex.Token">Token de OAuth:</s:String>
     <s:String x:Key="S.Options.Upload.Pick.Destination">Elegir un destino</s:String>
     <s:String x:Key="S.Options.Upload.Pick.Album">Elegir un álbum (opcional)</s:String>
     <s:String x:Key="S.Options.Upload.Pick.Album.Info">Si lo desea, puede seleccionar el álbum de destino:</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details">Detalles de la subida (opcional)</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Info">Detalles de la subida</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Title">Título:</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Description">Descripción:</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Tags">Etiquetas:</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Tags.Info">Separa las etiquetas con punto y coma ( ; )</s:String>
+    <s:String x:Key="S.Options.Upload.Pick.Details.Private">Mostrar solo a quienes accedan mediante el enlace directo.</s:String>
+    <s:String x:Key="S.Options.Upload.History.Title">Historial de subidas</s:String>
+    <s:String x:Key="S.Options.Upload.History.Date">Fecha</s:String>
+    <s:String x:Key="S.Options.Upload.History.Preset">Perfil</s:String>
+    <s:String x:Key="S.Options.Upload.History.Successful">¿Exitosa?</s:String>
+    <s:String x:Key="S.Options.Upload.History.Remove">Eliminar la entrada del historial.</s:String>
+    <s:String x:Key="S.Options.Upload.History.Detail.Link">Enlace:</s:String>
+    <s:String x:Key="S.Options.Upload.History.Detail.LowerQuality">Menor calidad:</s:String>
+    <s:String x:Key="S.Options.Upload.History.Detail.DeleteLink">Enlace de eliminación:</s:String>
+    <s:String x:Key="S.Options.Upload.History.Delete.Instruction">¿Seguro que quieres eliminar la entrada del historial?</s:String>
+    <s:String x:Key="S.Options.Upload.History.Delete.Message">Esta acción no se puede deshacer.&#10;&#10;¿Quieres eliminar la entrada del historial seleccionada?</s:String>
     
     <!--Options • Extras-->
     <s:String x:Key="S.Options.Extras.External">Herramientas externas disponibles</s:String>
@@ -494,6 +594,7 @@
     <s:String x:Key="S.Options.Extras.FfmpegLocation.Select">Seleccionar la ubicación del ejecutable FFmpeg</s:String>
     <!--<s:String x:Key="S.Options.Extras.FfmpegLocation.File">FFmpeg executable</s:String>-->
     <s:String x:Key="S.Options.Extras.FfmpegLocation.Invalid">La ruta del ejecutable FFmpeg contiene uno o más caracteres no válidos. Por favor, seleccione una ubicación válida para ese ejecutable.</s:String>
+    <s:String x:Key="S.Options.Extras.FfmpegVersion">Versión de FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.GifskiLocation">Ubicación de Gifski</s:String>
     <s:String x:Key="S.Options.Extras.GifskiLocation.Select">Seleccionar la ubicación de la biblioteca Gifski</s:String>
     <!--<s:String x:Key="S.Options.Extras.GifskiLocation.File">Gifski library</s:String>-->
@@ -504,6 +605,8 @@
     <s:String x:Key="S.Options.Extras.License.Ffmpeg">Licencia FFmpeg</s:String>
     <s:String x:Key="S.Options.Extras.License.Gifski">Licencia Gifski</s:String>
     <s:String x:Key="S.Options.Extras.License.SharpDx">Licencia SharpDx</s:String>
+    <s:String x:Key="S.Options.Extras.Permission.Header">Falta permiso de escritura en la carpeta</s:String>
+    <s:String x:Key="S.Options.Extras.Permission.Observation">No es posible guardar la descarga en la carpeta por falta de permiso de escritura.&#10;&#10;¿Quieres iniciar el descargador con permisos de administrador para terminar la descarga?</s:String>
 
     <!--Options • Donations-->
     <s:String x:Key="S.Options.Donate.Donate">Donar</s:String>
@@ -514,6 +617,7 @@
     <s:String x:Key="S.Options.Donate.Paypal.OwnCurrency">Abrir PayPal: Seleccionar otra moneda.</s:String>
     <s:String x:Key="S.Options.Donate.Subscribe">Subscribir</s:String>
     <s:String x:Key="S.Options.Donate.Subscribe.Patreon">Dona mensualmente a través de Patreon.</s:String>
+    <s:String x:Key="S.Options.Donate.Stripe">Donar mediante Stripe.</s:String>
     <s:String x:Key="S.Options.Donate.Subscribe.Flattr">Dona mensualmente a través de Flattr.</s:String>
     <s:String x:Key="S.Options.Donate.Gift">Juegos de regalo</s:String>
     <s:String x:Key="S.Options.Donate.Gift.Steam">Juegos de regalo a través de Steam.</s:String>
@@ -526,6 +630,8 @@
     
     <!--Options • About-->
     <s:String x:Key="S.Options.About.Version">Versión:</s:String>
+    <s:String x:Key="S.Options.About.UpdateCheck">Buscar actualizaciones</s:String>
+    <s:String x:Key="S.Options.About.UpdateCheck.Nothing">Ya tienes la versión más reciente.</s:String>
     <s:String x:Key="S.Options.About.Author">Creador: Nicke Manarin</s:String>
     <s:String x:Key="S.Options.About.StoreVersion">Versión de Microsoft Store. Algunas características están deshabilitadas debido a las directivas aplicadas.</s:String>
     <s:String x:Key="S.Options.About.Contact">Contacto</s:String>
@@ -571,9 +677,11 @@
     <s:String x:Key="S.Recorder.Snap">Instantaneo</s:String>
     <s:String x:Key="S.Recorder.Height">Altura</s:String>
     <s:String x:Key="S.Recorder.Width">Anchura</s:String>
+    <s:String x:Key="S.Recorder.CursorFollowing">El seguimiento del cursor está activado.</s:String>
 
     <!--<s:String x:Key="S.Recorder.SwitchFrequency">Click to switch among capture frequency modes.</s:String>-->
     <!--<s:String x:Key="S.Recorder.Manual.Short">manual</s:String>-->
+    <s:String x:Key="S.Recorder.Interaction.Short">interacciones</s:String>
     <s:String x:Key="S.Recorder.Fps">Maximos fotogramas por segundo</s:String>
     <s:String x:Key="S.Recorder.Fps.Short">fps</s:String>
     <!--<s:String x:Key="S.Recorder.Fps.Range">Ranges from 1 to 60 fps, with higher values meaning more frames will be captured.&#10;Each increment represents 16 milliseconds of difference.</s:String>-->
@@ -583,11 +691,18 @@
     <!--<s:String x:Key="S.Recorder.Fph">Maximum frames per hour</s:String>-->
     <!--<s:String x:Key="S.Recorder.Fph.Short">fph</s:String>-->
     <!--<s:String x:Key="S.Recorder.Fph.Range">Ranges from 1 to 60 fph, with higher values meaning more frames will be captured.&#10;Each increment represents 1 minute of difference.</s:String>-->
+    <s:String x:Key="S.Recorder.ClickOrPress">Haz clic o presiona teclas para capturar</s:String>
     
     <s:String x:Key="S.Recorder.SnapToWindow">Ajustar a la ventana (Arrastrar y soltar para ajustar)</s:String>
     <s:String x:Key="S.Recorder.PreStart">Pre-Inicio</s:String>
     <s:String x:Key="S.Recorder.Paused">ScreenToGif (Pausado)</s:String>
     <s:String x:Key="S.Recorder.Stopping">Parando...</s:String>
+    <s:String x:Key="S.Recorder.PreStarting">Preparando...</s:String>
+    <s:String x:Key="S.Recorder.Timer.Elapsed">Tiempo de captura transcurrido.</s:String>
+    <s:String x:Key="S.Recorder.Timer.Total">Total de fotogramas:</s:String>
+    <s:String x:Key="S.Recorder.Timer.Manual">Capturados manualmente:</s:String>
+    <s:String x:Key="S.Recorder.Timer.Paused">La captura está en pausa.</s:String>
+    <s:String x:Key="S.Recorder.Timer.Imprecise">Tu equipo no admite un modo de captura preciso,&#10;por lo que es posible que nunca se alcance la tasa de fotogramas objetivo.</s:String>
     
     <s:String x:Key="S.Recorder.Warning.CaptureNotPossible">No fue posible capturar la pantalla</s:String>
     <s:String x:Key="S.Recorder.Warning.CaptureNotPossible.Info">No fue posible capturar la pantalla. El método de captura no devolvió ningún fotograma después de 5 intentos.</s:String>
@@ -597,8 +712,18 @@
     
     <!--New recorder-->
     <s:String x:Key="S.Recorder.Area">Area</s:String>
+    <s:String x:Key="S.Recorder.Area.Select">Selecciona un área</s:String>
     <s:String x:Key="S.Recorder.Window">Ventana</s:String>
+    <s:String x:Key="S.Recorder.Window.Select">Selecciona una ventana</s:String>
     <s:String x:Key="S.Recorder.Screen">Pantalla</s:String>
+    <s:String x:Key="S.Recorder.Screen.Select">Selecciona una pantalla</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Internal">Pantalla interna</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Generic">Pantalla genérica</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Info1">Adaptador gráfico: {0}</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Info2">Resolución: {0} x {1}</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Info3">Resolución nativa: {0} x {1}</s:String>
+    <s:String x:Key="S.Recorder.Screen.Name.Info4">PPP: {0} ({1:0.##}%)</s:String>
+    <s:String x:Key="S.Recorder.Move">Arrastra para mover&#10;la selección.</s:String>
     <s:String x:Key="S.Recorder.Accept">Aceptar</s:String>
     <s:String x:Key="S.Recorder.Retry">Reintentar</s:String>
     <!--<s:String x:Key="S.Recorder.Retry.Shortcut">Right-Click</s:String>-->
@@ -608,6 +733,11 @@
     <s:String x:Key="S.Recorder.SelectWindow">Click aquí para seleccionar esta ventana</s:String>
     <s:String x:Key="S.Recorder.SelectScreen">Click aquí para seleccionar esta pantalla</s:String>
     <s:String x:Key="S.Recorder.EscToCancel">Presiona Esc para cancelar</s:String>
+    <s:String x:Key="S.Recorder.Splash.Title">Presiona {0} para detener la grabación</s:String>
+    <s:String x:Key="S.Recorder.Splash.Subtitle">La ventana de la grabadora se minimizará,&#10;restáurala o presiona {0} para pausar la captura</s:String>
+    <s:String x:Key="S.Recorder.Discard.Title">Descartar grabación</s:String>
+    <s:String x:Key="S.Recorder.Discard.Instruction">¿Seguro que quieres descartar la grabación?</s:String>
+    <s:String x:Key="S.Recorder.Discard.Message">Esta acción descartará la grabación y eliminará todos los fotogramas.&#x0d;No podrás deshacer esta operación.</s:String>
     
     <!--Webcam recorder-->
     <s:String x:Key="S.Webcam.Title">ScreenToGif - Grabadora Webcam</s:String>
@@ -775,11 +905,16 @@
     <!--<s:String x:Key="S.Editor.File.Video">Video</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Project">ScreenToGif project</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Gif">Gif animation</s:String>-->
+    <s:String x:Key="S.Editor.File.Webp">Animación WebP</s:String>
+    <s:String x:Key="S.Editor.File.Avif">Animación AVIF</s:String>
     <!--<s:String x:Key="S.Editor.File.Apng">Animated Png</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Avi">Avi video</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Mkv">Matroska video</s:String>-->
+    <s:String x:Key="S.Editor.File.Mov">Video MOV</s:String>
     <!--<s:String x:Key="S.Editor.File.Mp4">Mp4 video</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Webm">Webm video</s:String>-->
+    <s:String x:Key="S.Editor.File.Image.Bmp">Imagen BMP</s:String>
+    <s:String x:Key="S.Editor.File.Image.Jpeg">Imagen JPEG</s:String>
     <!--<s:String x:Key="S.Editor.File.Wmv">Windows media video</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Image.Zip">Zip file, all selected images</s:String>-->
     <!--<s:String x:Key="S.Editor.File.Image.Png">Png image, all selected images</s:String>-->
@@ -860,6 +995,7 @@
     <s:String x:Key="S.Editor.Edit.Delete">Borrar</s:String>
     <s:String x:Key="S.Editor.Edit.Frames.Duplicates">Eliminar&#x0d;duplicados</s:String>
     <s:String x:Key="S.Editor.Edit.Frames.Reduce">Reducir&#x0d;Conteo de Fotogramas</s:String>
+    <s:String x:Key="S.Editor.Edit.Frames.SmoothLoop">Bucle&#x0d;suave</s:String>
     <s:String x:Key="S.Editor.Edit.DeletePrevious">Borrar todo lo anterior</s:String>
     <s:String x:Key="S.Editor.Edit.DeleteNext">Borrar todo lo siguiente</s:String>
     
@@ -893,6 +1029,7 @@
     <s:String x:Key="S.Editor.Image.Overlay">Superposición</s:String>
     <s:String x:Key="S.Editor.Image.FreeDrawing">Dibujo&#x0d;Libre</s:String>
     <s:String x:Key="S.Editor.Image.Shape">Formas</s:String>
+    <s:String x:Key="S.Editor.Image.MouseEvents">Eventos&#x0d;del ratón</s:String>
     <s:String x:Key="S.Editor.Image.Clicks">Clicks de&#x0d;Raton</s:String>
     <s:String x:Key="S.Editor.Image.Watermark">Marca de Agua</s:String>
     <s:String x:Key="S.Editor.Image.Cinemagraph">Cinematografia</s:String>
@@ -970,6 +1107,7 @@
     <s:String x:Key="S.Editor.Warning.Gifski">Gifski no está presente. Añádalo a las rutas en variables de entorno o haga clic aquí para abrir Opciones > Extras para establecer la ubicación.</s:String>
     <s:String x:Key="S.Editor.Warning.LowSpace">No queda suficiente espacio en la unidad donde esta aplicación almacena su caché ({0}% queda). Haga clic aquí para abrir Opciones > Archivos temporales para liberar espacio.</s:String>
     <s:String x:Key="S.Editor.Warning.DifferentDpi">Has intentado importar varias imágenes con diferentes DPIs, que no se admiten. Algunos de ellos se importaron, los otros necesitan ser importados por separado.</s:String>
+    <s:String x:Key="S.Editor.Warning.DifferentSize">Intentaste importar varias imágenes de distintos tamaños, lo cual no está soportado. Algunas se importaron y las demás deben importarse por separado.</s:String>
     
     <!--Editor • Status-->
     <s:String x:Key="S.Editor.RetrievingFromCache">Recuperación de fotogramas de la memoria caché</s:String>
@@ -989,6 +1127,9 @@
     <s:String x:Key="S.Editor.ChangingDelay">Cambiar el retraso</s:String>
     <s:String x:Key="S.Editor.ApplyingTransition">Aplicar Efecto de Transcisión</s:String>
     <s:String x:Key="S.Editor.PreparingSaving">Preparando para salvar</s:String>
+    <s:String x:Key="S.Editor.CancelDiscard">Cancelar la carga y descartar el proyecto.</s:String>
+    <s:String x:Key="S.Editor.FindingLoop">Buscando el bucle perfecto</s:String>
+    <s:String x:Key="S.Editor.DiscardingLoop">Descartando los fotogramas que no se usan en el bucle</s:String>
 
     <!--Editor • Frame list-->
     <s:String x:Key="S.Editor.List.Frame">Fotograma:</s:String>

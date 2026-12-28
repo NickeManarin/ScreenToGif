@@ -74,12 +74,14 @@ public class GifskiInterop : IDisposable
 
     public GifskiErrorCodes AddFrame(IntPtr handle, uint index, string path, int delay, double lastDelay = 0, bool isLast = false)
     {
+        //Gifski uses the timestamp of the first frame as the delay of the last one, and subtracts it from all timestamps.
+        //It ignores values up to 10ms, and the shortest delay that it writes is 20ms.
+        if (index == 0)
+            _timeStamp = Math.Max(lastDelay, 0.02);
+
         if (_addPngFrame != null)
         {
-            var result2 = _addPngFrame(handle, index, path, index == 0 ? lastDelay : _timeStamp);
-
-            if (index == 0)
-                result2 = _addPngFrame(handle, index, path, 0);
+            var result2 = _addPngFrame(handle, index, path, _timeStamp);
 
             _timeStamp += delay / 1000D;
             return result2;
@@ -99,12 +101,7 @@ public class GifskiInterop : IDisposable
         var pinnedBuffer = GCHandle.Alloc(util.Pixels, GCHandleType.Pinned);
         var address = pinnedBuffer.AddrOfPinnedObject();
 
-        //First frame receives the delay set of the last frame.
-        var result = AddFramePixels(handle, index, (uint)util.Width, (uint)bytesPerRow, (uint)util.Height, address, index == 0 ? lastDelay : _timeStamp);
-
-        //Bug in gifski, the first frame delay has a weird value if we don't have the next frame as zero. 
-        if (index == 0)
-            result = AddFramePixels(handle, index, (uint)util.Width, (uint)bytesPerRow, (uint)util.Height, address, 0);
+        var result = AddFramePixels(handle, index, (uint)util.Width, (uint)bytesPerRow, (uint)util.Height, address, _timeStamp);
 
         _timeStamp += delay / 1000D;
         

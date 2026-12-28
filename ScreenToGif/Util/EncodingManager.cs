@@ -1397,6 +1397,115 @@ internal class EncodingManager
             await stream.FlushAsync(cancellationToken);
     }
 
+    internal static string BuildWebpArguments(FfmpegWebpPreset webpPreset, bool hasOlderFfmpegVersion)
+    {
+        var firstPass = "";
+        if (webpPreset.SettingsMode == VideoSettingsModes.Advanced)
+            firstPass = webpPreset.Parameters.Replace("\n", " ").Replace("\r", "");
+        else
+        {
+            //Input, encoder and loop.
+            firstPass += "{I} -c:v libwebp_anim ";
+            firstPass += $"-loop {(webpPreset.Looped ? webpPreset.RepeatForever ? 0 : webpPreset.RepeatCount : -1)} ";
+
+            //Codec preset.
+            if (webpPreset.CodecPreset != VideoCodecPresets.Default)
+                firstPass += $"-preset {webpPreset.CodecPreset.GetLowerDescription()} ";
+
+            //Lossless.
+            firstPass += $"-lossless {(webpPreset.Lossless ? "1" : "0")} ";
+
+            //Quality.
+            firstPass += $"-quality {webpPreset.Quality} ";
+
+            //Pixel format.
+            if (webpPreset.PixelFormat != VideoPixelFormats.Auto)
+                firstPass += $"-pix_fmt {webpPreset.PixelFormat.GetLowerDescription()} ";
+
+            //Framerate.
+            if (webpPreset.Framerate != Framerates.Auto)
+                firstPass += $"-r {(webpPreset.Framerate == Framerates.Custom ? webpPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : webpPreset.Framerate.GetLowerDescription())} ";
+
+            //Format and output.
+            firstPass += "-f webp ";
+
+            //Vsync
+            if (webpPreset.Vsync != Vsyncs.Off)
+            {
+                if (hasOlderFfmpegVersion)
+                    firstPass += "-vsync " + webpPreset.Vsync.GetLowerDescription();
+                else
+                    firstPass += "-fps_mode " + webpPreset.Vsync.GetLowerDescription();
+            }
+
+            firstPass += " {O}";
+        }
+
+        return firstPass;
+    }
+
+    internal static string BuildVideoScaleArguments(VideoCodecs codec, VideoPixelFormats pixelFormat)
+    {
+        const string scale = "scale=trunc(iw/2)*2:trunc(ih/2)*2";
+
+        //The conversion to YUV needs a color matrix. If the video doesn't say which one was used, the players have to guess it.
+        //RGB formats (which "Auto" can also result in) have no matrix and FFmpeg can't store it in MPEG-4 videos.
+        var format = pixelFormat.GetLowerDescription();
+        var isYuv = format.StartsWith("yuv") || format.StartsWith("nv") || format.StartsWith("p010");
+
+        if (!isYuv || codec == VideoCodecs.Mpeg4)
+            return $"-vf \"{scale}\" ";
+
+        //VP8 only supports BT.601.
+        var matrix = codec == VideoCodecs.Vp8 ? "smpte170m" : "bt709";
+
+        return $"-vf \"{scale}:out_color_matrix={matrix}\" -colorspace {matrix} ";
+    }
+
+    internal static string BuildAvifArguments(FfmpegAvifPreset avifPreset, bool hasOlderFfmpegVersion)
+    {
+        var firstPass = "";
+        if (avifPreset.SettingsMode == VideoSettingsModes.Advanced)
+            firstPass = avifPreset.Parameters.Replace("\n", " ").Replace("\r", "");
+        else
+        {
+            //Input, encoder and loop.
+            firstPass += $"{{I}} -c:v {avifPreset.VideoCodec.GetLowerDescription()} ";
+            firstPass += $"-loop {(avifPreset.Looped ? avifPreset.RepeatForever ? 0 : avifPreset.RepeatCount : -1)} ";
+
+            //Codec preset.
+            if (avifPreset.CodecPreset != VideoCodecPresets.Default)
+                firstPass += $"-preset {avifPreset.CodecPreset.GetLowerDescription()} ";
+
+            //Quality.
+            firstPass += $"-quality {avifPreset.Quality} ";
+
+            //Pixel format.
+            if (avifPreset.PixelFormat != VideoPixelFormats.Auto)
+                firstPass += $"-pix_fmt {avifPreset.PixelFormat.GetLowerDescription()} ";
+
+            //Framerate.
+            if (avifPreset.Framerate != Framerates.Auto)
+                firstPass += $"-r {(avifPreset.Framerate == Framerates.Custom ? avifPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : avifPreset.Framerate.GetLowerDescription())} ";
+
+            //Format and output.
+            firstPass += "-f avif ";
+
+            //Vsync
+            if (avifPreset.Vsync != Vsyncs.Off)
+            {
+                if (hasOlderFfmpegVersion)
+                    firstPass += "-vsync " + avifPreset.Vsync.GetLowerDescription();
+                else
+                    firstPass += "-fps_mode " + avifPreset.Vsync.GetLowerDescription();
+            }
+
+            firstPass += " {O}";
+        }
+
+        return firstPass;
+    }
+
     private static async Task EncodeWithFfmpeg(ExportPreset preset, List<IFrame> listFrames, int id, CancellationTokenSource tokenSource, string processing)
     {
         Update(id, EncodingStatus.Processing, null, true);
@@ -1544,51 +1653,7 @@ internal class EncodingManager
                 if (preset is not FfmpegWebpPreset webpPreset)
                     return;
 
-                //ffmpeg -vsync 0 {I} -c:v libwebp_anim -lossless 0 -quality 75 -loop 0 -f webp {O}
-                if (webpPreset.SettingsMode == VideoSettingsModes.Advanced)
-                    firstPass = webpPreset.Parameters.Replace("\n", " ").Replace("\r", "");
-                else
-                {
-                    //Vsync
-                    if (webpPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {webpPreset.Vsync.ToString().ToLower()} ";
-
-                    //Input, encoder and loop.
-                    firstPass += "{I} -c:v libwebp_anim ";
-                    firstPass += $"-loop {(webpPreset.Looped ? webpPreset.RepeatForever ? 0 : webpPreset.RepeatCount : -1)} ";
-
-                    //Codec preset.
-                    if (webpPreset.CodecPreset != VideoCodecPresets.Default)
-                        firstPass += $"-preset {webpPreset.CodecPreset.GetLowerDescription()} ";
-
-                    //Lossless.
-                    firstPass += $"-lossless {(webpPreset.Lossless ? "1" : "0")} ";
-
-                    //Quality.
-                    firstPass += $"-quality {webpPreset.Quality} ";
-
-                    //Pixel format.
-                    if (webpPreset.PixelFormat != VideoPixelFormats.Auto)
-                        firstPass += $"-pix_fmt {webpPreset.PixelFormat.GetLowerDescription()} ";
-
-                    //Framerate.
-                    if (webpPreset.Framerate != Framerates.Auto)
-                        firstPass += $"-r {(webpPreset.Framerate == Framerates.Custom ? webpPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : webpPreset.Framerate.GetLowerDescription())} ";
-
-                    //Format and output.
-                    firstPass += "-f webp ";
-
-                    //Vsync
-                    if (webpPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + webpPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + webpPreset.Vsync.GetLowerDescription();
-                    }
-
-                    firstPass += " {O}";
-                }
+                firstPass = BuildWebpArguments(webpPreset, UserSettings.All.HasOlderFfmpegVersion);
 
                 break;
 
@@ -1601,48 +1666,7 @@ internal class EncodingManager
                 if (preset is not FfmpegAvifPreset avifPreset)
                     return;
 
-                //ffmpeg -vsync 0 {I} -c:v libwebp_anim -lossless 0 -quality 75 -loop 0 -f webp {O}
-                if (avifPreset.SettingsMode == VideoSettingsModes.Advanced)
-                    firstPass = avifPreset.Parameters.Replace("\n", " ").Replace("\r", "");
-                else
-                {
-                    //Vsync
-                    if (avifPreset.Vsync != Vsyncs.Off)
-                        firstPass += $"-vsync {avifPreset.Vsync.ToString().ToLower()} ";
-
-                    //Input, encoder and loop.
-                    firstPass += $"{{I}} -c:v {avifPreset.VideoCodec.GetLowerDescription()} ";
-                    firstPass += $"-loop {(avifPreset.Looped ? avifPreset.RepeatForever ? 0 : avifPreset.RepeatCount : -1)} ";
-
-                    //Codec preset.
-                    if (avifPreset.CodecPreset != VideoCodecPresets.Default)
-                        firstPass += $"-preset {avifPreset.CodecPreset.GetLowerDescription()} ";
-
-                    //Quality.
-                    firstPass += $"-quality {avifPreset.Quality} ";
-
-                    //Pixel format.
-                    if (avifPreset.PixelFormat != VideoPixelFormats.Auto)
-                        firstPass += $"-pix_fmt {avifPreset.PixelFormat.GetLowerDescription()} ";
-
-                    //Framerate.
-                    if (avifPreset.Framerate != Framerates.Auto)
-                        firstPass += $"-r {(avifPreset.Framerate == Framerates.Custom ? avifPreset.CustomFramerate.ToString(CultureInfo.InvariantCulture) : avifPreset.Framerate.GetLowerDescription())} ";
-
-                    //Format and output.
-                    firstPass += "-f avif ";
-
-                    //Vsync
-                    if (avifPreset.Vsync != Vsyncs.Off)
-                    {
-                        if (UserSettings.All.HasOlderFfmpegVersion)
-                            firstPass += "-vsync " + avifPreset.Vsync.GetLowerDescription();
-                        else
-                            firstPass += "-fps_mode " + avifPreset.Vsync.GetLowerDescription();
-                    }
-
-                    firstPass += " {O}";
-                }
+                firstPass = BuildAvifArguments(avifPreset, UserSettings.All.HasOlderFfmpegVersion);
 
                 break;
 
@@ -1700,7 +1724,7 @@ internal class EncodingManager
                         firstPass += $"-pix_fmt {videoPreset.PixelFormat.GetLowerDescription()} ";
 
                     //Workaround, makes the size to be divisible by two.
-                    firstPass += "-vf \"scale=trunc(iw/2)*2:trunc(ih/2)*2\" "; //"scale=iw+mod(iw,2):ih+mod(ih,2):flags=neighbor" OR "pad=width={W}:height={H}:x=0:y=0:color=black"
+                    firstPass += BuildVideoScaleArguments(videoPreset.VideoCodec, videoPreset.PixelFormat); //"scale=iw+mod(iw,2):ih+mod(ih,2):flags=neighbor" OR "pad=width={W}:height={H}:x=0:y=0:color=black"
 
                     //CRF.
                     if (videoPreset.ConstantRateFactor > 0)

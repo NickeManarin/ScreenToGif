@@ -194,19 +194,29 @@ public class Apng : IDisposable
         //IHDR chunk, 25 bytes.
         Ihdr = IhdrChunk.Read(InternalStream);
 
-        //aCTl chunk, 16 bytes.
-        Actl = ActlChunk.Read(InternalStream);
-
-        //If there's no animation control chunk, it's a normal Png.
-        if (Actl == null)
-            return false;
-
         var masterSequence = 0;
         var frameGroupId = -1;
 
         //Read frames.
         while (InternalStream.CanRead)
         {
+            //The acTL chunk can come after other chunks (pHYs, iCCP, sRGB, etc), but always before the image data.
+            if (Actl == null)
+            {
+                var chunkType = Encoding.ASCII.GetString(InternalStream.PeekBytes(InternalStream.Position + 4, 4));
+
+                //If there's no animation control chunk, it's a normal Png.
+                if (chunkType is "IDAT" or "IEND")
+                    return false;
+
+                if (chunkType == "acTL")
+                {
+                    //aCTl chunk, 16 bytes.
+                    Actl = ActlChunk.Read(InternalStream);
+                    continue;
+                }
+            }
+
             //Tries to read any chunk, except IEND.
             var chunk = Chunk.Read(InternalStream, masterSequence++);
 
@@ -360,7 +370,8 @@ public class Apng : IDisposable
             context.DrawImage(rawFrame, rect);
         }
 
-        var bitmap = new RenderTargetBitmap(fullSize.Width, fullSize.Height, rawFrame.DpiX, rawFrame.DpiY, PixelFormats.Pbgra32);
+        //The sizes above are in pixels, so the DPI of the image (pHYs chunk) can't be used, or else the frame would be scaled.
+        var bitmap = new RenderTargetBitmap(fullSize.Width, fullSize.Height, 96D, 96D, PixelFormats.Pbgra32);
         bitmap.Render(visual);
 
         if (bitmap.CanFreeze && !bitmap.IsFrozen)
