@@ -9,14 +9,14 @@ Detailed behavior and limits are documented for the [Recorder](docs/recorder.md)
 To build from source, install:
 
 - a 64-bit Linux desktop session (X11 or Wayland);
-- the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or newer;
+- the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) or newer;
 - [FFmpeg](https://ffmpeg.org/), including both `ffmpeg` and `ffprobe` on `PATH`.
 
 On Ubuntu, once the Microsoft .NET package feed is configured, the usual development dependencies are:
 
 ```bash
 sudo apt update
-sudo apt install dotnet-sdk-9.0 ffmpeg
+sudo apt install dotnet-sdk-11.0 ffmpeg
 # Additional runtime packages for Wayland screen recording:
 sudo apt install pipewire xdg-desktop-portal gstreamer1.0-pipewire gstreamer1.0-gl gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-0
 ```
@@ -121,7 +121,7 @@ This copies the icon and launcher to `~/.local/share`, so no root access is need
 
 ## Build, test and install a Debian package
 
-The package supports amd64 machines running Ubuntu 22.04+ or Debian 12+. It bundles the .NET runtime, so people installing it need no .NET SDK or runtime. A package build requires the .NET 9 SDK, `dpkg-deb` (from `dpkg`), `strip` (from `binutils`), and network access for NuGet restore. Testing also requires Docker installed and running, permission to access its daemon, and network access to pull images and install packages inside them.
+The package supports amd64 machines running Ubuntu 22.04+ or Debian 12+. It bundles the .NET runtime, so people installing it need no .NET SDK or runtime. A package build requires the .NET 11 SDK, `dpkg-deb` (from `dpkg`), `strip` (from `binutils`), and network access for NuGet restore. Testing also requires Docker installed and running, permission to access its daemon, and network access to pull images and install packages inside them.
 
 From the repository root:
 

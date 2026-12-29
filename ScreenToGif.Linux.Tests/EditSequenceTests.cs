@@ -178,7 +178,7 @@ public sealed class EditSequenceTests : IDisposable
             new FrameState(different, 70), new FrameState(sameC, 80)
         };
 
-        Assert.False((await File.ReadAllBytesAsync(sameA)).SequenceEqual(await File.ReadAllBytesAsync(sameB)));
+        Assert.NotEqual(await File.ReadAllBytesAsync(sameA), await File.ReadAllBytesAsync(sameB));
         var duplicates = await FrameSequenceOperations.FindConsecutiveDuplicatesAsync(states, [0, 1, 2, 3], _ffmpeg);
         Assert.Equal([1], duplicates);
         AssertReversible("Remove duplicates", states, [0, 1, 2, 3],

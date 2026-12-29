@@ -79,7 +79,7 @@ Launching the Linux application opens a Windows-like StartUp shortcut window. Re
 
 The Recorder captures a rectangle of the screen and hands the result to the Editor; see [its guide](ScreenToGif.Linux/docs/recorder.md) for what it does and does not do. Webcam discovers the machine's cameras, previews the selected one, and records it into the Editor; see [the webcam recorder guide](ScreenToGif.Linux/docs/webcam.md). Board remains a navigable interface preview: it shows the intended control arrangement but does not accept drawing, record frames, create projects, or hand work to the Editor. Unavailable controls remain disabled and explain the missing capability in tooltips.
 
-On Ubuntu, install the .NET 9 SDK and FFmpeg (`ffmpeg` and `ffprobe` must be on `PATH`). No additional .NET workload is required.
+On Ubuntu, install the .NET 11 SDK and FFmpeg (`ffmpeg` and `ffprobe` must be on `PATH`). No additional .NET workload is required.
 
 ```bash
 dotnet build ScreenToGif.Linux.sln

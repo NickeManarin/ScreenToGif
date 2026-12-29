@@ -27,7 +27,7 @@ dotnet test ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj --no-restore 
     --logger 'trx;LogFileName=desktop.trx' --results-directory "$evidence"
 
 python3 ScreenToGif.Linux/scripts/check-desktop-entrypoints.py \
-    "$project_root/ScreenToGif.Linux/bin/Debug/net9.0/ScreenToGif.Linux" "$evidence"
+    "$project_root/ScreenToGif.Linux/bin/Debug/net11.0/ScreenToGif.Linux" "$evidence"
 
 mkdir -p "$scratch/webcam-config" "$evidence/webcam-controlled"
 XDG_CONFIG_HOME="$scratch/webcam-config" \

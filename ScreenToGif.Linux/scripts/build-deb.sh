@@ -11,7 +11,7 @@ trap 'echo "Package build failed at $step. Check the output above, fix the prere
 dotnet=${DOTNET:-dotnet}
 for tool in "$dotnet" dpkg-deb strip; do
     if ! command -v "$tool" >/dev/null 2>&1; then
-        echo "Package build prerequisites: $tool is missing. Install the .NET 9 SDK, dpkg and binutils tools, then rerun make deb." >&2
+        echo "Package build prerequisites: $tool is missing. Install the .NET 11 SDK, dpkg and binutils tools, then rerun make deb." >&2
         exit 69
     fi
 done
