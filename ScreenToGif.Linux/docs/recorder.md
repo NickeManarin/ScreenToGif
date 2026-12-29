@@ -85,6 +85,8 @@ This uses the portal's [persistent-session contract](https://flatpak.github.io/x
 
 ## X11 window and pointer controls
 
+The transparent recording frame needs an X11 compositor. If the recording is black, enable desktop compositing before starting a new capture.
+
 The crosshair starts `xwininfo` (in `x11-utils` on Ubuntu). Click the window you want to fit. This positions the recorder once. Keep the selected window visible, as X11 records the desktop pixels in that rectangle. The window manager and the recorder minimum size can limit the fit.
 
 Choose On click and press Record to capture mouse button presses inside the region. Options → Recorder → Follow the cursor moves the region when the pointer leaves it, except over the command bar. The recorder samples the pointer roughly every 16 ms during active capture. Very short clicks can be missed. It does not monitor typed keys.
