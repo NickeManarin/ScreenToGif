@@ -27,7 +27,6 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
     private RecordingStatus _status;
     private PixelRect _region = new(0, 0, RecorderRegion.MinimumSide, RecorderRegion.MinimumSide);
     private bool _inputRegionUpdateQueued;
-    private Task _settingsWrites = Task.CompletedTask;
     private bool _suppressFieldSync;
     private bool _suppressRegionSync;
     private bool _regionFieldBeingTyped;
@@ -754,24 +753,11 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         });
     }
 
-    /// <summary>
-    /// Applies a change to the stored settings on a single chain, so two edits arriving close
-    /// together cannot each copy the store before the other's write lands and drop a field. The
-    /// copy is taken inside the chain for the same reason.
-    /// </summary>
-    private void PersistField(Action<LinuxApplicationSettings> change) =>
-        _settingsWrites = _settingsWrites.ContinueWith(_ =>
-        {
-            var updated = LinuxSettings.Current.Copy();
-            change(updated);
-            return PersistSettingsAsync(updated);
-        }, TaskScheduler.Default).Unwrap();
-
-    private static async Task PersistSettingsAsync(LinuxApplicationSettings settings)
+    private static async void PersistField(Action<LinuxApplicationSettings> change)
     {
         try
         {
-            await LinuxSettings.SaveAsync(settings);
+            await LinuxSettings.UpdateAsync(change);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
