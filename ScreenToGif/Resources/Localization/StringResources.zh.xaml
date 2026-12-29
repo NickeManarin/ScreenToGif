@@ -61,11 +61,44 @@
     <s:String x:Key="S.Warning.Graphics.Switch">打开 Windows 设置</s:String>
     
     <!--Keys-->
+    <s:String x:Key="S.Keys.Backspace">退格键</s:String>
+    <s:String x:Key="S.Keys.Tab">Tab 键</s:String>
     <s:String x:Key="S.Keys.Enter">回车键</s:String>
+    <s:String x:Key="S.Keys.PauseBreak">Pause/Break 键</s:String>
+    <s:String x:Key="S.Keys.CapsLock">大写锁定键</s:String>
     <s:String x:Key="S.Keys.Esc">Esc 键</s:String>
     <s:String x:Key="S.Keys.Space">空格键</s:String>
 
     <!--Mouse-->
+    <s:String x:Key="S.Keys.PageUp">Page Up 键</s:String>
+    <s:String x:Key="S.Keys.PageDown">Page Down 键</s:String>
+    <s:String x:Key="S.Keys.Home">Home 键</s:String>
+    <s:String x:Key="S.Keys.End">End 键</s:String>
+    <s:String x:Key="S.Keys.Left">左方向键</s:String>
+    <s:String x:Key="S.Keys.Up">上方向键</s:String>
+    <s:String x:Key="S.Keys.Right">右方向键</s:String>
+    <s:String x:Key="S.Keys.Down">下方向键</s:String>
+    <s:String x:Key="S.Keys.PrintScreen">Print Screen 键</s:String>
+    <s:String x:Key="S.Keys.Insert">Insert 键</s:String>
+    <s:String x:Key="S.Keys.Delete">Delete 键</s:String>
+    <s:String x:Key="S.Keys.NumLock">Num Lock 键</s:String>
+    <s:String x:Key="S.Keys.ScrollLock">Scroll Lock 键</s:String>
+    <s:String x:Key="S.Keys.Shift">Shift 键</s:String>
+    <s:String x:Key="S.Keys.LeftShift">左 Shift 键</s:String>
+    <s:String x:Key="S.Keys.RightShift">右 Shift 键</s:String>
+    <s:String x:Key="S.Keys.Alt">Alt 键</s:String>
+    <s:String x:Key="S.Keys.LeftAlt">左 Alt 键</s:String>
+    <s:String x:Key="S.Keys.RightAlt">右 Alt 键</s:String>
+    <s:String x:Key="S.Keys.Ctrl">Ctrl 键</s:String>
+    <s:String x:Key="S.Keys.LeftCtrl">左 Ctrl 键</s:String>
+    <s:String x:Key="S.Keys.RightCtrl">右 Ctrl 键</s:String>
+    <s:String x:Key="S.Keys.Windows">Windows 键</s:String>
+    <s:String x:Key="S.Keys.LeftWindows">左 Windows 键</s:String>
+    <s:String x:Key="S.Keys.RightWindows">右 Windows 键</s:String>
+    <s:String x:Key="S.Keys.NextTrack">下一曲</s:String>
+    <s:String x:Key="S.Keys.PreviousTrack">上一曲</s:String>
+    <s:String x:Key="S.Keys.PlayPause">播放/暂停</s:String>
+    <s:String x:Key="S.Keys.Stop">停止</s:String>
     <s:String x:Key="S.Mouse.Right">右键单击</s:String>
     
     <!--Tray icon-->
@@ -235,6 +268,8 @@
     <s:String x:Key="S.Options.App.Theme.Scheme.Example">示例颜色</s:String>
     <s:String x:Key="S.Options.App.Tray">系统托盘图标</s:String>
     <s:String x:Key="S.Options.App.Tray.Show">在系统托盘（通知区域）上显示应用程序</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon">隐藏应用的任务栏图标。</s:String>
+    <s:String x:Key="S.Options.App.Tray.HideTaskbarIcon.Info">（启用此选项时，系统托盘图标仍会显示）</s:String>
     <s:String x:Key="S.Options.App.Tray.LeaveOpen">即使所有窗口关闭仍保持应用程序的打开状态</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Nothing">什么都不做</s:String>
     <s:String x:Key="S.Options.App.Tray.Interactions.Open">打开一个窗口</s:String>
@@ -948,6 +983,7 @@
     <s:String x:Key="S.Editor.File.Gif">GIF 动画</s:String>
     <s:String x:Key="S.Editor.File.Webp">WebP 动画</s:String>
     
+    <s:String x:Key="S.Editor.File.Avif">Avif 动画</s:String>
     <s:String x:Key="S.Editor.File.Avi">AVI 视频</s:String>
     <s:String x:Key="S.Editor.File.Mkv">Matroska 视频</s:String>
     <s:String x:Key="S.Editor.File.Mov">MOV 视频</s:String>
@@ -1348,6 +1384,8 @@
     <s:String x:Key="S.KeyStrokes.IgnoreModifiers.Info">它将忽略诸如“Control”这样单独的按键, 但它不会忽略“Control + C”。</s:String>
     <s:String x:Key="S.KeyStrokes.IgnoreInjected">忽略软件模拟的按键。</s:String>
     <s:String x:Key="S.KeyStrokes.IgnoreInjected.Info">仅记录用户实际输入的按键。</s:String>
+    <s:String x:Key="S.KeyStrokes.Translate">翻译特殊按键。</s:String>
+    <s:String x:Key="S.KeyStrokes.Translate.Info">当语言不是英语时很有用。</s:String>
     <s:String x:Key="S.KeyStrokes.Extend">延长按键显示时间</s:String>
     <s:String x:Key="S.KeyStrokes.Earlier">早些时候开始展示击键。</s:String>
     <s:String x:Key="S.KeyStrokes.By">长度 (ms)</s:String>
@@ -1695,6 +1733,7 @@
     <s:String x:Key="S.SaveAs.KGySoft.Ditherer.InterleavedGradientNoiseDitherer.Info">公式生成的非随机梯度噪声。</s:String>
 
     <s:String x:Key="S.SaveAs.KGySoft.Preview">预览</s:String>
+    <s:String x:Key="S.SaveAs.KGySoft.Preview.Info">使用 Ctrl + 鼠标滚轮缩放预览图。&#x0d;&#x0a;&#x0d;&#x0a;⚠️ 注意：如果允许使用增量帧，且所选量化器为每一帧优化调色板，&#x0d;&#x0a;实际生成的最终帧质量可能会更好。</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.ShowCurrentFrame">显示当前帧。</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.ShowCurrentFrame.Info">选中后，预览将显示当前帧，而不是标准图像示例。</s:String>
     <s:String x:Key="S.SaveAs.KGySoft.Preview.Refresh">由于当前设置对内存的要求较高，自动预览被禁用。单击以刷新预览。</s:String>
@@ -1749,6 +1788,7 @@
     <s:String x:Key="S.SaveAs.VideoOptions.Codec.Info">视频编码器，负责将原始像素转换为输出文件。</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset">预设：</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.None">无</s:String>
+    <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Placebo">安慰剂（Placebo）</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.VerySlow">非常慢</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Slower">缓慢</s:String>
     <s:String x:Key="S.SaveAs.VideoOptions.CodecPreset.Slow">慢</s:String>
