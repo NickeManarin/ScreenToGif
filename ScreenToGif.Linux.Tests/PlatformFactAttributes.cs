@@ -21,3 +21,12 @@ public sealed class LinuxTheoryAttribute : TheoryAttribute
             Skip = "Needs Linux.";
     }
 }
+
+public sealed class MacFactAttribute : FactAttribute
+{
+    public MacFactAttribute()
+    {
+        if (!OperatingSystem.IsMacOS())
+            Skip = "Needs macOS.";
+    }
+}

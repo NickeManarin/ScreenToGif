@@ -100,7 +100,7 @@ public partial class OptionsWindow : Window
         StopKey.Text = settings.Shortcuts.Stop;
         DiscardKey.Text = settings.Shortcuts.Discard;
         FollowCursorCheck.IsChecked = settings.FollowCursor;
-        FollowCursorCheck.IsEnabled = InteractionRadio.IsEnabled = !WaylandScreenSource.IsWaylandSession(
+        FollowCursorCheck.IsEnabled = InteractionRadio.IsEnabled = !OperatingSystem.IsMacOS() && !WaylandScreenSource.IsWaylandSession(
             Environment.GetEnvironmentVariable("XDG_SESSION_TYPE"), TryGetPlatformHandle()?.HandleDescriptor);
         _seededCaptureMode = settings.RecorderCaptureMode;
         InteractionRadio.IsChecked = settings.RecorderCaptureMode == RecorderCaptureMode.Interaction;

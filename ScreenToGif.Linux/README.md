@@ -60,6 +60,10 @@ dotnet run --project ScreenToGif.Linux/ScreenToGif.Linux.csproj --no-build -- --
 dotnet run --project ScreenToGif.Linux/ScreenToGif.Linux.csproj --no-build -- --board
 ```
 
+### macOS
+
+The same project runs on macOS 14 or later with the .NET SDK and FFmpeg installed (`brew install ffmpeg`). The editor, screen recorder and Board work; the webcam recorder and starting at sign-in do not yet. The first recording asks for Screen Recording permission, and macOS may then ask again to let the app record without its window picker. The X11, Wayland and D-Bus tests need Linux and are skipped on macOS.
+
 ### Make shortcuts
 
 From this directory, the included Makefile provides the same workflow:
