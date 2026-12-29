@@ -5,9 +5,9 @@
         x:Class="ScreenToGif.Linux.RecorderWindow"
         Classes="capture-shell"
         Title="ScreenToGif - Recorder"
-        Width="684"
+        Width="690"
         Height="278"
-        MinWidth="684"
+        MinWidth="216"
         MinHeight="120"
         CanResize="True"
         Topmost="True"
@@ -15,6 +15,21 @@
         TransparencyLevelHint="Transparent"
         WindowStartupLocation="CenterScreen"
         Icon="/Resources/Logo.ico">
+    <Window.Styles>
+        <!-- The bar gives up its least needed controls as the window narrows, leaving room for Discard and Stop. -->
+        <ContainerQuery Query="max-width:689">
+            <Style Selector="TextBlock#StatusLabel"><Setter Property="IsVisible" Value="False" /></Style>
+        </ContainerQuery>
+        <ContainerQuery Query="max-width:599">
+            <Style Selector="StackPanel#SizeGroup"><Setter Property="IsVisible" Value="False" /></Style>
+        </ContainerQuery>
+        <ContainerQuery Query="max-width:449">
+            <Style Selector="Panel#RateGroup"><Setter Property="IsVisible" Value="False" /></Style>
+        </ContainerQuery>
+        <ContainerQuery Query="max-width:339">
+            <Style Selector="StackPanel#ModeGroup"><Setter Property="IsVisible" Value="False" /></Style>
+        </ContainerQuery>
+    </Window.Styles>
     <Grid RowDefinitions="*,31">
         <Border x:Name="CaptureViewport"
                 Grid.Row="0"
@@ -31,7 +46,7 @@
             </StackPanel>
         </Border>
 
-        <Border x:Name="CommandBar" Grid.Row="1" Background="#25272A" BorderBrush="#555A60" BorderThickness="1,1,1,0">
+        <Border x:Name="CommandBar" Grid.Row="1" Container.Sizing="Width" Background="#25272A" BorderBrush="#555A60" BorderThickness="1,1,1,0">
             <Grid Height="31" Margin="6,0" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                     <Button x:Name="SnapWindowButton" Classes="capture-tool" IsEnabled="False"
@@ -44,24 +59,26 @@
                     </Button>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <StackPanel x:Name="ModeGroup" Grid.Column="1" Orientation="Horizontal">
                     <Border Classes="capture-separator" />
                     <ComboBox x:Name="ModeSelector" Width="108" Margin="1,3"
                               SelectionChanged="ModeChanged"
                               ToolTip.Tip="How often a frame is captured." />
                 </StackPanel>
 
-                <StackPanel x:Name="FrequencyGroup" Grid.Column="2" Orientation="Horizontal">
-                    <Border Classes="capture-separator" />
-                    <controls:FrequencyIndicator Margin="1" />
-                    <NumericUpDown x:Name="FrequencyInput" Width="46" Margin="1,3"
-                                   Minimum="1" Maximum="60" Increment="1" FormatString="0"
-                                   ShowButtonSpinner="False" ClipValueToMinMax="True"
-                                   ValueChanged="FrequencyChanged" />
-                    <TextBlock x:Name="FrequencyUnit" Text="fps" FontSize="12" Margin="2,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
-                </StackPanel>
+                <Panel x:Name="RateGroup" Grid.Column="2">
+                    <StackPanel x:Name="FrequencyGroup" Orientation="Horizontal">
+                        <Border Classes="capture-separator" />
+                        <controls:FrequencyIndicator Margin="1" />
+                        <NumericUpDown x:Name="FrequencyInput" Width="46" Margin="1,3"
+                                       Minimum="1" Maximum="60" Increment="1" FormatString="0"
+                                       ShowButtonSpinner="False" ClipValueToMinMax="True"
+                                       ValueChanged="FrequencyChanged" />
+                        <TextBlock x:Name="FrequencyUnit" Text="fps" FontSize="12" Margin="2,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
+                    </StackPanel>
+                </Panel>
 
-                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <StackPanel x:Name="SizeGroup" Grid.Column="3" Orientation="Horizontal">
                     <Border Classes="capture-separator" />
                     <NumericUpDown x:Name="CaptureWidthInput" Width="54" Margin="1,3"
                                    Minimum="16" Maximum="8192" Increment="1" FormatString="0"
