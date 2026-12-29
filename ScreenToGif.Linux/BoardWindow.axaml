@@ -150,7 +150,7 @@
                                    ShowButtonSpinner="False" ClipValueToMinMax="True"
                                    ValueChanged="FrequencyChanged"
                                    ToolTip.Tip="Frames captured per second, 1 to 60." />
-                    <TextBlock Text="fps" FontSize="12" Margin="2,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
+                    <TextBlock Text="{icons:Translate S.Recorder.Fps.Short}" FontSize="12" Margin="2,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="5" Orientation="Horizontal">
@@ -174,7 +174,7 @@
                             ToolTip.Tip="Discard the recorded frames. Available once a recording has frames.">
                         <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                             <icons:WindowsIcon Kind="Cancel" Width="16" Height="16" />
-                            <TextBlock Text="Discard" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                            <TextBlock Text="{icons:Translate S.Recorder.Discard}" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
                         </StackPanel>
                     </Button>
                     <ToggleButton x:Name="RecordButton" Classes="capture-tool" IsEnabled="False"
@@ -187,7 +187,7 @@
                                   ToolTip.Tip="Start recording when you press the pointer on the canvas. Hold Ctrl to invert this while held.">
                         <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                             <icons:WindowsIcon Kind="Record" Width="16" Height="16" />
-                            <TextBlock Text="Auto Record" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                            <TextBlock Text="{icons:Translate S.Board.AutoRecord}" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
                         </StackPanel>
                     </ToggleButton>
                     <Button x:Name="StopButton" Classes="capture-command" Width="64"
@@ -195,7 +195,7 @@
                             ToolTip.Tip="Stop recording and hand the frames to the editor (F8).">
                         <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                             <icons:WindowsIcon Kind="Stop" Width="16" Height="16" />
-                            <TextBlock Text="Stop" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                            <TextBlock Text="{icons:Translate S.Recorder.Stop}" FontSize="11" VerticalAlignment="Center" TextWrapping="NoWrap" />
                         </StackPanel>
                     </Button>
                 </StackPanel>

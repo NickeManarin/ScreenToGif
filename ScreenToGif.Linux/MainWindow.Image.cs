@@ -152,40 +152,102 @@ public partial class MainWindow
         await ApplyTransformAsync(selected, new FrameTransformRequest(FrameTransformKind.Shadow), "Add shadow");
     }
 
+    private async void AnnotationClick(object? sender, RoutedEventArgs e)
+    {
+        StopPreview();
+        var selected = SelectedIndices().Select(index => _frames[index]).ToArray();
+        if (selected.Length == 0)
+        {
+            SetStatus("Select at least one frame first.");
+            return;
+        }
+
+        try
+        {
+            var kind = Enum.Parse<AnnotationKind>(((Controls.RibbonButton)sender!).IconKind);
+            string? image = null;
+            if (kind == AnnotationKind.Watermark)
+            {
+                var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Choose a PNG watermark",
+                    FileTypeFilter = [new FilePickerFileType("PNG image") { Patterns = ["*.png"] }]
+                });
+                image = files.FirstOrDefault()?.TryGetLocalPath();
+                if (image is null) return;
+            }
+            if (kind == AnnotationKind.Cinemagraph)
+            {
+                if (selected.Length < 2 || selected.Any(f => f.SourcePixelSize != selected[0].SourcePixelSize))
+                {
+                    SetStatus("Select at least two frames of the same size.");
+                    return;
+                }
+                image = selected[0].FilePath;
+            }
+
+            var dialog = new Controls.AnnotationDialog(kind, selected[0].FilePath, image);
+            var annotation = await dialog.ShowDialog<FrameAnnotation?>(this);
+            if (annotation is null) return;
+            var request = new FrameTransformRequest(FrameTransformKind.Annotation, Annotation: annotation);
+            if (kind != AnnotationKind.TitleFrame)
+            {
+                await ApplyTransformAsync(selected, request, dialog.Title!);
+                return;
+            }
+
+            await RunOperationAsync("Insert title", async token =>
+            {
+                var before = CaptureSnapshot();
+                var title = await _transformer.TransformAsync([selected[0]], _workspace, request, token);
+                await AddFramesAsync([new EditorFrame(title[0].FilePath, annotation.DelayMs)],
+                    "Insert title", token, _frames.IndexOf(selected[0]));
+                CommitEditorMutation("Insert title", before, "Inserted a title frame.");
+            });
+        }
+        catch (Exception error)
+        {
+            SetError(error);
+        }
+    }
+
     private async Task ApplyTransformAsync(EditorFrame[] selected, FrameTransformRequest request, string description)
     {
-        await RunOperationAsync(description, async cancellationToken =>
+        await RunOperationAsync(description, token => TransformSelectionAsync(selected, request, description, token));
+    }
+
+    private async Task TransformSelectionAsync(EditorFrame[] selected, FrameTransformRequest request,
+        string description, CancellationToken cancellationToken)
+    {
+        StopPreview();
+        SetStatus($"{description}... Use Stop to cancel.");
+        var before = CaptureSnapshot();
+        var transformed = await _transformer.TransformAsync(selected, _workspace, request, cancellationToken);
+        var replacements = transformed.ToDictionary(item => item.Source, item => item.FilePath);
+        await EditorProjectBudget.EnsureTimelineBudgetAsync(
+            _frames.Select(frame => replacements.GetValueOrDefault(frame, frame.FilePath)),
+            description,
+            cancellationToken);
+        var bitmaps = await PrepareBitmapsAsync(
+            transformed.Select(item => item.FilePath), cancellationToken);
+        try
         {
-            StopPreview();
-            SetStatus($"{description}... Use Stop to cancel.");
-            var before = CaptureSnapshot();
-            var transformed = await _transformer.TransformAsync(selected, _workspace, request, cancellationToken);
-            var replacements = transformed.ToDictionary(item => item.Source, item => item.FilePath);
-            await EditorProjectBudget.EnsureTimelineBudgetAsync(
-                _frames.Select(frame => replacements.GetValueOrDefault(frame, frame.FilePath)),
-                description,
-                cancellationToken);
-            var bitmaps = await PrepareBitmapsAsync(
-                transformed.Select(item => item.FilePath), cancellationToken);
-            try
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-            }
-            catch
-            {
-                foreach (var bitmap in bitmaps)
-                    bitmap.Thumbnail.Dispose();
-                throw;
-            }
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        catch
+        {
+            foreach (var bitmap in bitmaps)
+                bitmap.Thumbnail.Dispose();
+            throw;
+        }
 
-            for (var index = 0; index < transformed.Count; index++)
-            {
-                transformed[index].Source.FilePath = transformed[index].FilePath;
-                transformed[index].Source.SourcePixelSize = bitmaps[index].SourcePixelSize;
-                transformed[index].Source.Thumbnail = bitmaps[index].Thumbnail;
-            }
+        for (var index = 0; index < transformed.Count; index++)
+        {
+            transformed[index].Source.FilePath = transformed[index].FilePath;
+            transformed[index].Source.SourcePixelSize = bitmaps[index].SourcePixelSize;
+            transformed[index].Source.Thumbnail = bitmaps[index].Thumbnail;
+        }
 
-            CommitEditorMutation(description, before, $"{description} completed for {transformed.Count} frame(s).");
-        });
+        CommitEditorMutation(description, before, $"{description} completed for {transformed.Count} frame(s).");
     }
 }

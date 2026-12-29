@@ -36,7 +36,7 @@ public static class ProjectArchive
 {
     private const int CurrentSchemaVersion = 1;
     private const int MaximumArchiveEntries = EditorResourceLimits.MaximumProjectFrames + 2;
-    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+    private static readonly JsonSerializerOptions JsonOptions = new() { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull };
 
     public static async Task SaveAsync(string archivePath, IEnumerable<EditorFrame> sourceFrames, CancellationToken cancellationToken = default)
     {
@@ -52,7 +52,7 @@ public static class ProjectArchive
 
         try
         {
-            await SaveCoreAsync(temporaryPath, frames, cancellationToken);
+            await SaveCoreAsync(temporaryPath, frames, IsWindowsProject(archivePath), cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             File.Move(temporaryPath, fullPath, overwrite: true);
         }
@@ -63,7 +63,7 @@ public static class ProjectArchive
         }
     }
 
-    private static async Task SaveCoreAsync(string archivePath, IReadOnlyList<EditorFrame> frames, CancellationToken cancellationToken)
+    private static async Task SaveCoreAsync(string archivePath, IReadOnlyList<EditorFrame> frames, bool windows, CancellationToken cancellationToken)
     {
         await using var stream = new FileStream(
             archivePath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920,
@@ -71,9 +71,15 @@ public static class ProjectArchive
         using var archive = new ZipArchive(stream, ZipArchiveMode.Create);
         var archiveFrames = frames.Select((frame, index) => (
             Frame: frame,
-            Path: $"frames/{index:000000}.png")).ToArray();
+            Path: windows ? $"{index}.png" : $"frames/{index:000000}.png")).ToArray();
 
-        var manifest = new LinuxProjectManifest
+        var size = EditorProjectBudget.ReadPngDimensions(frames[0].FilePath);
+        object manifest = windows ? new
+        {
+            Relative = "",
+            Frames = archiveFrames.Select(entry => new { entry.Path, Delay = entry.Frame.DelayMs }),
+            size.Width, size.Height, Dpi = 96, BitDepth = 32
+        } : new LinuxProjectManifest
         {
             Frames = archiveFrames.Select(entry => (LinuxProjectFrame?)new LinuxProjectFrame
             {
@@ -82,9 +88,12 @@ public static class ProjectArchive
             }).ToList()
         };
 
-        var manifestEntry = archive.CreateEntry("project.json", CompressionLevel.Fastest);
+        var json = JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
+        if (json.Length > EditorResourceLimits.MaximumProjectManifestBytes)
+            throw new InvalidDataException("The project manifest exceeds the supported size limit.");
+        var manifestEntry = archive.CreateEntry(ManifestName(windows), CompressionLevel.Fastest);
         await using (var manifestStream = manifestEntry.Open())
-            await JsonSerializer.SerializeAsync(manifestStream, manifest, JsonOptions, cancellationToken);
+            await manifestStream.WriteAsync(json, cancellationToken);
 
         foreach (var entry in archiveFrames)
         {
@@ -118,11 +127,12 @@ public static class ProjectArchive
 
         try
         {
-            await ExtractAsync(archivePath, workspace.RootPath, cancellationToken);
+            var windows = IsWindowsProject(archivePath);
+            await ExtractAsync(archivePath, workspace.RootPath, windows, cancellationToken);
 
-            var manifestPath = Path.Combine(workspace.RootPath, "project.json");
+            var manifestPath = Path.Combine(workspace.RootPath, ManifestName(windows));
             if (!File.Exists(manifestPath))
-                throw new InvalidDataException("The project archive is missing project.json.");
+                throw new InvalidDataException($"The project archive is missing {ManifestName(windows)}.");
             LinuxProjectManifest manifest;
             try
             {
@@ -147,6 +157,14 @@ public static class ProjectArchive
             {
                 if (frame is null || string.IsNullOrWhiteSpace(frame.Path))
                     throw new InvalidDataException("The project contains an invalid frame entry.");
+                if (windows)
+                {
+                    // Windows stores absolute drive paths. Only the leaf names a member of this ZIP.
+                    frame.Path = Path.GetFileName(frame.Path.Replace('\\', '/'));
+                    frame.DelayMs = frame.Delay ?? 0;
+                }
+                if (!string.Equals(Path.GetExtension(frame.Path), ".png", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("The frame path must name a PNG.");
                 if (frame.DelayMs <= 0)
                     throw new InvalidDataException("The project contains a frame with an invalid delay.");
                 var path = SafePath(workspace.RootPath, frame.Path);
@@ -280,7 +298,12 @@ public static class ProjectArchive
         }
     }
 
-    private static async Task ExtractAsync(string archivePath, string workspacePath, CancellationToken cancellationToken)
+    private static bool IsWindowsProject(string path) =>
+        string.Equals(Path.GetExtension(path), ".stg", StringComparison.OrdinalIgnoreCase);
+
+    private static string ManifestName(bool windows) => windows ? "Project.json" : "project.json";
+
+    private static async Task ExtractAsync(string archivePath, string workspacePath, bool windows, CancellationToken cancellationToken)
     {
         await using var stream = new FileStream(archivePath, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var archive = new ZipArchive(stream, ZipArchiveMode.Read);
@@ -292,7 +315,7 @@ public static class ProjectArchive
         long declaredBytes = 0;
         foreach (var entry in archive.Entries)
         {
-            var path = ValidateArchiveEntry(entry, workspacePath);
+            var path = ValidateArchiveEntry(entry, workspacePath, windows);
             if (!destinations.Add(path))
                 throw new InvalidDataException($"The project contains duplicate archive path '{entry.FullName}'.");
             if (entry.FullName.EndsWith("/", StringComparison.Ordinal))
@@ -312,7 +335,7 @@ public static class ProjectArchive
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var path = ValidateArchiveEntry(entry, workspacePath);
+            var path = ValidateArchiveEntry(entry, workspacePath, windows);
 
             if (entry.FullName.EndsWith("/", StringComparison.Ordinal))
             {
@@ -332,9 +355,14 @@ public static class ProjectArchive
         }
     }
 
-    private static string ValidateArchiveEntry(ZipArchiveEntry entry, string workspacePath)
+    private static string ValidateArchiveEntry(ZipArchiveEntry entry, string workspacePath, bool windows)
     {
+        if (windows && (entry.FullName.Contains('/') || entry.FullName.Contains('\\') ||
+                        entry.FullName != "Project.json" && !entry.FullName.EndsWith(".png", StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidDataException("The Windows project contains an unsupported archive path.");
         var path = SafePath(workspacePath, entry.FullName);
+        if (windows)
+            return path;
         if (string.Equals(path, Path.Combine(workspacePath, EditorWorkspace.OwnerFileName), StringComparison.Ordinal))
             throw new InvalidDataException("The project contains a reserved workspace path.");
 
@@ -351,7 +379,7 @@ public static class ProjectArchive
     }
 
     private static bool IsManifestPath(string path, string workspacePath) =>
-        string.Equals(path, Path.Combine(workspacePath, "project.json"), StringComparison.Ordinal);
+        string.Equals(path, Path.Combine(workspacePath, "project.json"), StringComparison.OrdinalIgnoreCase);
 
     private static async Task<long> CopyBoundedAsync(
         Stream input,
@@ -395,5 +423,6 @@ public static class ProjectArchive
     {
         public string? Path { get; set; }
         public int DelayMs { get; set; } = 100;
+        public int? Delay { get; set; }
     }
 }

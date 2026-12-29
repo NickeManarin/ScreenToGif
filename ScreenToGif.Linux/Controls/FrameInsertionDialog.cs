@@ -8,14 +8,14 @@ using ScreenToGif.Linux.Services;
 
 namespace ScreenToGif.Linux.Controls;
 
-/// <summary>Asks where a captured Board recording should enter the current timeline.</summary>
+/// <summary>Asks where a captured recording should enter the current timeline.</summary>
 public sealed class FrameInsertionDialog : Window
 {
     private readonly List<(RadioButton Button, BoardInsertionPosition Position)> _choices = [];
 
     public FrameInsertionDialog(int frameCount, int selectedIndex)
     {
-        Title = "Insert Board recording";
+        Title = "Insert recording";
         Width = 390;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
@@ -47,7 +47,7 @@ public sealed class FrameInsertionDialog : Window
                 new TextBlock { Text = "Place the recorded frames", FontSize = 18, FontWeight = FontWeight.SemiBold },
                 new TextBlock
                 {
-                    Text = "Choose where the Board recording joins the current timeline.",
+                    Text = "Choose where the recording joins the current timeline.",
                     TextWrapping = TextWrapping.Wrap
                 },
                 options,

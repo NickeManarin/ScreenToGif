@@ -79,7 +79,10 @@ public partial class MainWindow
                 return;
             }
 
-            await ImportPathsAsync(paths);
+            if (paths.Length == 1 && Path.GetExtension(paths[0]).ToLowerInvariant() is ".stg" or ".stg-linux")
+                await OpenProjectPathAsync(paths[0]);
+            else
+                await ImportPathsAsync(paths);
         }
         catch (Exception ex)
         {
@@ -106,11 +109,12 @@ public partial class MainWindow
         {
             var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = "Open ScreenToGif Linux project",
+                Title = "Open ScreenToGif project",
                 AllowMultiple = false,
                 FileTypeFilter =
                 [
-                    new FilePickerFileType("ScreenToGif Linux project") { Patterns = ["*.stg-linux"] }
+                    new FilePickerFileType("ScreenToGif Linux project") { Patterns = ["*.stg-linux"] },
+                    new FilePickerFileType("ScreenToGif Windows project") { Patterns = ["*.stg"] }
                 ]
             });
 
@@ -139,12 +143,13 @@ public partial class MainWindow
 
             var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = "Save ScreenToGif Linux project",
+                Title = "Save ScreenToGif project",
                 SuggestedFileName = "screen-recording.stg-linux",
                 DefaultExtension = "stg-linux",
                 FileTypeChoices =
                 [
-                    new FilePickerFileType("ScreenToGif Linux project") { Patterns = ["*.stg-linux"] }
+                    new FilePickerFileType("ScreenToGif Linux project") { Patterns = ["*.stg-linux"] },
+                    new FilePickerFileType("ScreenToGif Windows project") { Patterns = ["*.stg"] }
                 ]
             });
 
@@ -175,6 +180,18 @@ public partial class MainWindow
     private async void ExportApngClick(object? sender, RoutedEventArgs e) => await ExportClickAsync("apng", "APNG");
 
     private async void ExportMp4Click(object? sender, RoutedEventArgs e) => await ExportClickAsync("mp4", "MP4");
+
+    private async void ExportGifskiClick(object? sender, RoutedEventArgs e) =>
+        await ExportClickAsync("gif", "Gifski", new ExportPreset("Gifski", 90));
+
+    private async void ExportMoreClick(object? sender, RoutedEventArgs e)
+    {
+        string[] formats = ["WebP", "AVI", "MKV", "MOV", "PNG frames (ZIP)"];
+        var index = await new Controls.ChoiceDialog("Export format", formats).ShowForAsync(this);
+        if (index is null) return;
+        var name = formats[index.Value];
+        await ExportClickAsync(index == 4 ? "zip" : name.ToLowerInvariant(), name);
+    }
 
     private async void ExportWebmClick(object? sender, RoutedEventArgs e) => await ExportClickAsync("webm", "WebM");
 
@@ -214,6 +231,15 @@ public partial class MainWindow
     /// </summary>
     private void NewWebcamRecordingClick(object? sender, RoutedEventArgs e) =>
         OpenCaptureShellOverEditor(CaptureShellKind.Webcam, CaptureShellAdoption.ReplaceProject);
+
+    private void NewRecordingClick(object? sender, RoutedEventArgs e) =>
+        OpenCaptureShellOverEditor(CaptureShellKind.Recorder, CaptureShellAdoption.ReplaceProject);
+
+    private void InsertRecordingClick(object? sender, RoutedEventArgs e) =>
+        OpenCaptureShellOverEditor(CaptureShellKind.Recorder, CaptureShellAdoption.AppendToProject);
+
+    private void InsertWebcamClick(object? sender, RoutedEventArgs e) =>
+        OpenCaptureShellOverEditor(CaptureShellKind.Webcam, CaptureShellAdoption.AppendToProject);
 
     /// <summary>Opens the Board over the editor; a recording with frames replaces the project, as the webcam's does.</summary>
     private void NewBoardClick(object? sender, RoutedEventArgs e) =>
@@ -334,6 +360,14 @@ public partial class MainWindow
                 await ReplaceActiveProjectAsync(recording, cancellationToken);
                 UpdateDirtyState();
                 SetStatus($"Loaded {_frames.Count} recorded frame(s).");
+                var settings = LinuxSettings.Current;
+                if (settings.AutoBorder)
+                    await TransformSelectionAsync(_frames.ToArray(), new(FrameTransformKind.Border, 8), "Add border", cancellationToken);
+                if (settings.AutoShadow)
+                    await TransformSelectionAsync(_frames.ToArray(), new(FrameTransformKind.Shadow), "Add shadow", cancellationToken);
+                if (settings.AutoProgress)
+                    await TransformSelectionAsync(_frames.ToArray(), new(FrameTransformKind.Annotation,
+                        Annotation: new(AnnotationKind.Progress, default, SkiaSharp.SKColors.Red)), "Add progress", cancellationToken);
             });
         }
         catch (Exception ex)
@@ -367,7 +401,7 @@ public partial class MainWindow
                 : await new Controls.FrameInsertionDialog(_frames.Count, selectedIndex).ShowForAsync(this);
             if (placement is null)
             {
-                SetStatus("Board insertion canceled; the current project is unchanged.");
+                SetStatus("Recording insertion canceled; the current project is unchanged.");
                 return;
             }
 
@@ -463,7 +497,7 @@ public partial class MainWindow
         });
     }
 
-    private async Task ExportClickAsync(string extension, string formatName)
+    private async Task ExportClickAsync(string extension, string formatName, ExportPreset? preset = null)
     {
         try
         {
@@ -495,7 +529,7 @@ public partial class MainWindow
             await RunOperationAsync($"Export {formatName}", async cancellationToken =>
             {
                 SetStatus($"Exporting {formatName}... Use Stop to cancel.");
-                await _exporter.ExportAsync(_frames, path, cancellationToken);
+                await _exporter.ExportAsync(_frames, path, cancellationToken, preset);
                 SetStatus($"Exported {formatName} to {Path.GetFileName(path)}.");
             });
         }

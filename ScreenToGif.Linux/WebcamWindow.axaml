@@ -37,7 +37,7 @@
                     <!-- Fluent paints the header's hover and pressed states from theme brushes that a
                          template style does not reach, which drew a black strip across the panel;
                          they are overridden here, where the theme looks them up. -->
-                    <Expander x:Name="StatusDetail" Header="Details" IsVisible="False" Padding="8,6">
+                    <Expander x:Name="StatusDetail" Header="{icons:Translate S.Options.Tasks.List.Details}" IsVisible="False" Padding="8,6">
                         <Expander.Resources>
                             <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
                             <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="Transparent" />
@@ -85,7 +85,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <icons:WindowsIcon x:Name="RecordingGlyph" Kind="Record" Width="11" Height="11" VerticalAlignment="Center" />
                         <TextBlock x:Name="RecordingText"
-                                   Text="Recording"
+                                   Text="{icons:Translate S.Editor.File.New.Recording}"
                                    FontSize="12"
                                    FontFeatures="tnum"
                                    Foreground="#E1E4E8"
@@ -148,27 +148,27 @@
                                ShowButtonSpinner="True" AllowSpin="True"
                                ValueChanged="FrameRateChanged"
                                ToolTip.Tip="Frames captured per second, between 1 and 60." />
-                <TextBlock Grid.Column="9" Text="fps" FontSize="12" Margin="1,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
+                <TextBlock Grid.Column="9" Text="{icons:Translate S.Recorder.Fps.Short}" FontSize="12" Margin="1,0" VerticalAlignment="Center" Foreground="#B9BEC5" />
                 <Border Grid.Column="10" Classes="capture-separator" />
                 <Button x:Name="DiscardButton" Grid.Column="11" Classes="capture-command" IsVisible="False" Click="DiscardClick"
                         ToolTip.Tip="Throw away the frames recorded so far. Shortcut: F9">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <icons:WindowsIcon Kind="Cancel" Width="16" Height="16" />
-                        <TextBlock Text="Discard" FontSize="12" />
+                        <TextBlock Text="{icons:Translate S.Recorder.Discard}" FontSize="12" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="RecordButton" Grid.Column="12" Classes="capture-command" IsEnabled="False" Click="RecordOrPauseClick"
                         ToolTip.Tip="Start recording the preview. Shortcut: F7">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <icons:WindowsIcon x:Name="RecordIcon" Kind="Record" Width="16" Height="16" />
-                        <TextBlock x:Name="RecordLabel" Text="Record" FontSize="12" />
+                        <TextBlock x:Name="RecordLabel" Text="{icons:Translate S.Recorder.Record}" FontSize="12" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="StopButton" Grid.Column="13" Classes="capture-command" IsEnabled="False" Click="StopClick"
                         ToolTip.Tip="End the recording and open it in the editor. Shortcut: F8">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <icons:WindowsIcon Kind="Stop" Width="16" Height="16" />
-                        <TextBlock Text="Stop" FontSize="12" />
+                        <TextBlock Text="{icons:Translate S.Recorder.Stop}" FontSize="12" />
                     </StackPanel>
                 </Button>
             </Grid>

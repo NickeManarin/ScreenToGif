@@ -6,7 +6,8 @@ public enum RecorderCaptureMode
     PerSecond,
     PerMinute,
     PerHour,
-    Manual
+    Manual,
+    Interaction
 }
 
 /// <summary>The stages a recording moves through. Discarding is transient and returns to Stopped.</summary>
@@ -56,7 +57,7 @@ public sealed record RecordingSettings
         RecorderCaptureMode.PerSecond => Math.Max(1, 1000 / ClampedFramesPerSecond),
         RecorderCaptureMode.PerMinute => Math.Max(1, 60_000 / ClampedFramesPerSecond),
         RecorderCaptureMode.PerHour => Math.Max(1, 3_600_000 / ClampedFramesPerSecond),
-        RecorderCaptureMode.Manual => 0,
+        RecorderCaptureMode.Manual or RecorderCaptureMode.Interaction => 0,
         _ => throw new ArgumentOutOfRangeException(nameof(Mode), Mode, "Unknown capture mode.")
     };
 
@@ -68,7 +69,7 @@ public sealed record RecordingSettings
     {
         RecorderCaptureMode.PerSecond => Math.Max(1, 1000 / ClampedFramesPerSecond),
         RecorderCaptureMode.PerMinute or RecorderCaptureMode.PerHour => SlowModePlaybackDelayMs,
-        RecorderCaptureMode.Manual => Math.Max(1, ManualPlaybackDelayMs),
+        RecorderCaptureMode.Manual or RecorderCaptureMode.Interaction => Math.Max(1, ManualPlaybackDelayMs),
         _ => throw new ArgumentOutOfRangeException(nameof(Mode), Mode, "Unknown capture mode.")
     };
 

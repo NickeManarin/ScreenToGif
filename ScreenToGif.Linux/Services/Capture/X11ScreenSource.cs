@@ -29,6 +29,20 @@ public sealed class X11ScreenSource(string? displayName = null) : IScreenSource
         OperatingSystem.IsLinux() && string.Equals(platformHandleDescriptor, "XID", StringComparison.Ordinal) &&
         !string.Equals(sessionType, "wayland", StringComparison.OrdinalIgnoreCase);
 
+    [DllImport("libX11.so.6")]
+    private static extern int XQueryPointer(nint display, nuint window, out nuint root, out nuint child,
+        out int rootX, out int rootY, out int x, out int y, out uint mask);
+
+    public (PixelPoint Point, uint Buttons) ReadPointer()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        var display = EnsureDisplay();
+        if (XQueryPointer(display, XDefaultRootWindow(display), out _, out _, out var x, out var y,
+                out _, out _, out var mask) == 0)
+            throw new ScreenCaptureException("The pointer is on another X screen.");
+        return (new PixelPoint(x, y), mask & 0x700);
+    }
+
     public CapturedFrame Capture(PixelRect region, bool includeCursor)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
