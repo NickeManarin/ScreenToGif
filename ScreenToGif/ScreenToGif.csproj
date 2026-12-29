@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-windows7.0</TargetFramework>
+    <TargetFramework>$(AppTargetFramework)</TargetFramework>
     <RollForward>major</RollForward>
     <OutputType>WinExe</OutputType>
     <IsWebBootstrapper>false</IsWebBootstrapper>
