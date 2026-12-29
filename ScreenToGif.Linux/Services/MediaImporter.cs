@@ -89,7 +89,7 @@ public sealed class MediaImporter
             foreach (var frame in result)
                 frame.Dispose();
 
-            TryDeleteDirectory(importWorkspace);
+            EditorWorkspace.TryDeleteDirectory(importWorkspace);
             throw;
         }
     }
@@ -373,22 +373,5 @@ public sealed class MediaImporter
             return numerator / denominator;
 
         return double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var rate) ? rate : 0;
-    }
-
-    private static void TryDeleteDirectory(string path)
-    {
-        try
-        {
-            if (Directory.Exists(path))
-                Directory.Delete(path, recursive: true);
-        }
-        catch (IOException)
-        {
-            // Temporary import workspaces are best-effort cleanup only.
-        }
-        catch (UnauthorizedAccessException)
-        {
-            // Temporary import workspaces are best-effort cleanup only.
-        }
     }
 }

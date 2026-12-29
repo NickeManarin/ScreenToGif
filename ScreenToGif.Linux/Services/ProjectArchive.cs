@@ -34,8 +34,6 @@ public sealed class LoadedProject(EditorWorkspace workspace, IReadOnlyList<Edito
 
 public static class ProjectArchive
 {
-    private const string WorkspaceRootName = "screentogif-linux";
-    private const string OwnerFileName = ".owner";
     private const int CurrentSchemaVersion = 1;
     private const int MaximumArchiveEntries = EditorResourceLimits.MaximumProjectFrames + 2;
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
@@ -189,7 +187,7 @@ public static class ProjectArchive
     {
         try
         {
-            var root = Path.Combine(Path.GetTempPath(), WorkspaceRootName);
+            var root = Path.Combine(Path.GetTempPath(), EditorWorkspace.WorkspaceRootName);
             if (!Directory.Exists(root))
                 return;
             foreach (var path in Directory.EnumerateDirectories(root))
@@ -213,7 +211,7 @@ public static class ProjectArchive
                     Directory.GetLastWriteTimeUtc(path) > DateTime.UtcNow.AddDays(-retentionDays))
                     continue;
 
-                TryDeleteWorkspace(path);
+                EditorWorkspace.TryDeleteDirectory(path);
             }
         }
         catch (IOException) { }
@@ -249,7 +247,7 @@ public static class ProjectArchive
 
     private static WorkspaceOwnership ReadOwnership(string workspacePath)
     {
-        var ownerPath = Path.Combine(workspacePath, OwnerFileName);
+        var ownerPath = Path.Combine(workspacePath, EditorWorkspace.OwnerFileName);
         string contents;
         try
         {
@@ -279,25 +277,6 @@ public static class ProjectArchive
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             return WorkspaceOwnership.Unknown;
-        }
-    }
-
-    internal static void TryDeleteWorkspace(string? workspacePath)
-    {
-        if (string.IsNullOrWhiteSpace(workspacePath) || !Directory.Exists(workspacePath))
-            return;
-
-        try
-        {
-            Directory.Delete(workspacePath, recursive: true);
-        }
-        catch (IOException)
-        {
-            // Temporary workspaces are best-effort cleanup only.
-        }
-        catch (UnauthorizedAccessException)
-        {
-            // Temporary workspaces are best-effort cleanup only.
         }
     }
 
@@ -356,7 +335,7 @@ public static class ProjectArchive
     private static string ValidateArchiveEntry(ZipArchiveEntry entry, string workspacePath)
     {
         var path = SafePath(workspacePath, entry.FullName);
-        if (string.Equals(path, Path.Combine(workspacePath, OwnerFileName), StringComparison.Ordinal))
+        if (string.Equals(path, Path.Combine(workspacePath, EditorWorkspace.OwnerFileName), StringComparison.Ordinal))
             throw new InvalidDataException("The project contains a reserved workspace path.");
 
         var relativePath = Path.GetRelativePath(workspacePath, path).Replace(Path.DirectorySeparatorChar, '/');

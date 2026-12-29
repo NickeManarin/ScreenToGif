@@ -1,6 +1,3 @@
-using Avalonia;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using System.Runtime.InteropServices;
 using System.Threading.Channels;
 
@@ -14,8 +11,6 @@ namespace ScreenToGif.Linux.Services.Capture;
 /// </summary>
 public sealed class PngFrameWriter : IFrameWriter
 {
-    private static readonly Vector Dpi = new(96, 96);
-
     private readonly string _batchPath;
     private readonly Channel<CapturedFrame> _queue;
     private readonly Task _encodeLoop;
@@ -90,7 +85,7 @@ public sealed class PngFrameWriter : IFrameWriter
         lock (_writtenGate)
             _written.Clear();
 
-        DeleteBatchDirectory();
+        EditorWorkspace.TryDeleteDirectory(_batchPath);
     }
 
     public async ValueTask DisposeAsync()
@@ -114,25 +109,6 @@ public sealed class PngFrameWriter : IFrameWriter
         {
             Interlocked.Add(ref _pendingBytes, -((long)pending.Stride * pending.Size.Height));
             pending.Dispose();
-        }
-    }
-
-    /// <summary>
-    /// Deletes this recording's own batch directory and nothing else. INV-G7: the path is the one
-    /// this writer created, never derived from a setting, a window position, or an empty root.
-    /// </summary>
-    private void DeleteBatchDirectory()
-    {
-        if (string.IsNullOrWhiteSpace(_batchPath) || !Directory.Exists(_batchPath))
-            return;
-
-        try
-        {
-            Directory.Delete(_batchPath, recursive: true);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // Workspace cleanup is best effort; the workspace scavenger removes the remainder.
         }
     }
 
@@ -168,25 +144,8 @@ public sealed class PngFrameWriter : IFrameWriter
 
     private static void Encode(CapturedFrame frame, string path)
     {
-        AvaloniaImaging.EnsureRenderInterface();
-
-        using var bitmap = new WriteableBitmap(frame.Size, Dpi, PixelFormat.Bgra8888, AlphaFormat.Opaque);
-        using (var locked = bitmap.Lock())
-        {
-            var source = frame.Pixels;
-            var rowBytes = frame.Stride;
-            unsafe
-            {
-                for (var y = 0; y < frame.Size.Height; y++)
-                {
-                    var destination = new Span<byte>((byte*)locked.Address + y * locked.RowBytes, rowBytes);
-                    source.Slice(y * rowBytes, rowBytes).CopyTo(destination);
-                }
-            }
-        }
-
         using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-        bitmap.Save(stream, new PngBitmapEncoderOptions());
+        RgbaPngEncoder.WriteBgra(stream, frame.Size.Width, frame.Size.Height, frame.Pixels, frame.Stride);
     }
 
     private string FailureMessage(Exception failure) => failure switch

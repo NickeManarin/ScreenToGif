@@ -40,11 +40,11 @@ public sealed class FrameClipboard : IDisposable
             _frames = copied;
             _currentBatchPath = path;
             if (previous is not null)
-                TryDelete(previous);
+                EditorWorkspace.TryDeleteDirectory(previous);
         }
         catch
         {
-            TryDelete(path);
+            EditorWorkspace.TryDeleteDirectory(path);
             throw;
         }
     }
@@ -75,20 +75,9 @@ public sealed class FrameClipboard : IDisposable
         }
         catch
         {
-            TryDelete(path);
+            EditorWorkspace.TryDeleteDirectory(path);
             throw;
         }
-    }
-
-    private static void TryDelete(string path)
-    {
-        try
-        {
-            if (Directory.Exists(path))
-                Directory.Delete(path, recursive: true);
-        }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
     }
 }
 
