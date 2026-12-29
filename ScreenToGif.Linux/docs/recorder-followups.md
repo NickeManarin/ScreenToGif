@@ -10,35 +10,9 @@ The portal/PipeWire backend is implemented; its architecture is in the [Wayland 
 
 Arbitrary region cropping, source switching within a recording, cursor metadata composition and native Wayland UI rendering remain outside this implementation. Portal-provided compositor coordinates do not establish a mapping from the XWayland Recorder frame to stream pixels. Other compositor/configuration support needs native verification; controlled streams and Xvfb cannot establish it.
 
-## User-interaction mode, and desktop-wide hotkeys
+## Interaction and desktop shortcuts
 
-**Windows does:** captures one frame on each mouse click or key press, and binds the recorder's start, stop, and discard keys globally, so they work while another application has focus.
-
-**Missing on Linux:** global input hooks. Both features need the same thing, which is why they are one entry. On X11 this means XInput2 raw event selection on the root window, or an `XGrabKey` for each hotkey; under Wayland neither exists, and a desktop shortcut would have to be registered with the desktop environment itself.
-
-**Already established:** the Recorder's shortcuts are deliberately window-scoped for this increment, fixed at `F7`, `F8`, and `F9`, and the Options rows that would rebind them are disabled rather than accepting a binding that would not take effect. That scoping was a decision rather than an omission. Desktop-wide keys need the same global input hooks this entry's **Missing on Linux** paragraph names, and rebinding needs a shortcut editor this port does not have. Both rows were disabled instead of being left to look as though they worked.
-
-**Corresponds to:** the **User interaction** capture-frequency radio, and every row of the Shortcuts page's **Global** group, plus the recorder key fields, all disabled with tooltips.
-
-## Snap to window
-
-**Windows does:** resizes the recorder frame to match a window the user picks.
-
-**Missing on Linux:** a window picker. The geometry half is already solved. `Services/X11WindowInputRegion.cs` walks the X11 window tree with `XQueryTree`, reads geometry with `XGetGeometry`, and translates coordinates with `XTranslateCoordinates`, which is everything needed to find a window's rectangle. What is missing is the interaction: letting the user point at a window, which needs a pointer grab across the desktop and therefore the same global input hooks as User-interaction mode and desktop-wide hotkeys.
-
-**Already established:** this run found that the recorder's own rectangle cannot be derived from its window's position, which is the half of the problem a picker would inherit. Taking `Window.Position` and adding the client size gives the wrong origin, because a window manager draws decorations the position excludes, so every frame would be offset by the height of a title bar. The region is instead read from the viewport control with `PointToScreen`, and `Services/Capture/RecorderRegion.cs` explains that mapping where it is performed. A picker therefore has to work the mapping backwards, moving the window so that the viewport's interior, not the window, lands on the chosen target.
-
-**Corresponds to:** the crosshair button in the command bar, disabled with a tooltip naming the window picker.
-
-## Cursor following
-
-**Windows does:** moves the recorder frame to keep the pointer inside it while recording.
-
-**Missing on Linux:** continuous pointer tracking outside the application's own windows, which is global input hooks again. Reading the pointer's position on demand is possible through `XQueryPointer`, but polling it every frame to drive window movement is a different proposition from being told when it moves.
-
-**Already established:** the pointer itself is already read every frame when the show-cursor setting is on. `X11ScreenSource` fetches it with `XFixesGetCursorImage` and blends it into the frame at its hotspot, which is a separate problem from following it. The ADR's decision section covers that compositing, and the interop details it cost to get right are written at each site in `Services/Capture/X11ScreenSource.cs`: the cursor pixel layout, the hotspot-relative origin, and the clipping against the frame's edges.
-
-**Corresponds to:** **Enable cursor following** on the Options Recorder page, and the two cursor-following shortcut rows, all disabled with tooltips.
+[Recorder](recorder.md) documents X11 click capture, cursor following, window selection and custom focused shortcuts. Keyboard-triggered capture and desktop-wide hotkeys would require independent desktop permission and conflict handling. Wayland screen sharing alone does not grant access to desktop input.
 
 ## Guidelines
 

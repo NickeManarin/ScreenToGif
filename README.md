@@ -102,10 +102,12 @@ The Linux editor supports:
 
 * importing still images, animated GIF/APNG files, and common video formats through the picker or drag-and-drop;
 * selecting one or more frames, reordering, deleting, and retiming them;
-* saving self-contained `.stg-linux` projects;
-* exporting GIF, APNG, MP4, and WebM.
+* annotating frames, inserting recordings and applying tasks to new recordings
+* exchanging Windows `.stg` and Linux `.stg-linux` projects
+* exporting GIF, APNG, WebP, MP4, WebM, AVI, MKV, MOV and ZIP archives of PNGs
+* uploading an exported file to a signed HTTPS destination.
 
-Screen recording uses X11 frame capture or, on Wayland, a monitor/window chosen through the desktop ScreenCast portal and PipeWire. Wayland capture additionally requires GStreamer with the PipeWire plugin and video library; see the [Linux requirements](ScreenToGif.Linux/README.md#requirements). Webcam capture goes through FFmpeg's V4L2 input and needs read access to a `/dev/video*` node, so a sandboxed package would need a PipeWire or desktop-portal path first. The Linux application does not support Windows `.stg` compatibility or the Windows editor's advanced annotation/effects commands. Editing imported media depends on none of X11, Wayland, or desktop portal capture.
+Screen recording uses X11 frame capture or, on Wayland, a monitor/window chosen through the desktop ScreenCast portal and PipeWire. Wayland capture additionally requires GStreamer with the PipeWire plugin and video library; see the [Linux requirements](ScreenToGif.Linux/README.md#requirements). Webcam capture goes through FFmpeg's V4L2 input and needs read access to a `/dev/video*` node, so a sandboxed package would need a PipeWire or desktop-portal path first. Editing imported media depends on none of X11, Wayland, or desktop portal capture.
 	
 <h2>Would you like to help the project?</h2>
 

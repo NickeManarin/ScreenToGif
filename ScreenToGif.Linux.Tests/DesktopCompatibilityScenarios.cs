@@ -410,6 +410,42 @@ public sealed partial class DesktopWindowSmokeTests
         await Ui(() => editor.AdoptRecordedProjectAsync(reopened)).Unwrap();
         Assert.Equal(0, await Ui(() => frames.SelectedIndex));
         await CaptureAsync(editor, "editor-reopened");
+        await Ui(() => tabs.SelectedIndex = 4);
+        var original = await Ui(() => ((EditorFrame)frames.Items[0]!).FilePath);
+        await Ui(() => Click(editor.GetVisualDescendants().OfType<RibbonButton>().Single(b => b.IconKind == "Caption")));
+        await UntilAsync(() => Desktop.Windows.OfType<AnnotationDialog>().Any());
+        var dialog = await Ui(() => Desktop.Windows.OfType<AnnotationDialog>().Single());
+        await Ui(() => dialog.GetVisualDescendants().OfType<TextBox>().First().Text = "Test caption");
+        await CaptureAsync(dialog, "caption");
+        await Ui(() => Click(dialog.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault)));
+        await UntilAsync(() => tabs.IsEnabled && ((EditorFrame)frames.Items[0]!).FilePath != original);
+        await CaptureAsync(editor, "editor-caption");
+        await Ui(() => tabs.SelectedIndex = 1);
+        await Ui(() => Click(editor.FindControl<Button>("UndoButton")!));
+        await UntilAsync(() => tabs.IsEnabled && ((EditorFrame)frames.Items[0]!).FilePath == original);
+
+        using var insert = await new BlankProjectFactory(ffmpeg).CreateAsync(64, 48, 1, 230);
+        Assert.True(await Ui(() => app.AdoptRecording(insert, CaptureShellAdoption.AppendToProject)));
+        await UntilAsync(() => Desktop.Windows.OfType<FrameInsertionDialog>().Any());
+        await Ui(() =>
+        {
+            var placement = Desktop.Windows.OfType<FrameInsertionDialog>().Single();
+            placement.GetVisualDescendants().OfType<RadioButton>().ElementAt(1).IsChecked = true;
+            Click(placement.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault));
+        });
+        await UntilAsync(() => tabs.IsEnabled && frames.ItemCount == projectFrames.Length + 1);
+        Assert.Equal(230, await Ui(() => ((EditorFrame)frames.Items[1]!).DelayMs));
+        await Ui(() => Click(editor.FindControl<Button>("UndoButton")!));
+        await UntilAsync(() => tabs.IsEnabled && frames.ItemCount == projectFrames.Length);
+
+        await LinuxSettings.UpdateAsync(settings => settings.AutoProgress = true);
+        using var fresh = await new BlankProjectFactory(ffmpeg).CreateAsync(64, 48, 1, 100);
+        var raw = fresh.Frames[0].FilePath;
+        await Ui(() => editor.AdoptRecordedProjectAsync(fresh)).Unwrap();
+        Assert.NotEqual(raw, await Ui(() => ((EditorFrame)frames.Items[0]!).FilePath));
+        await Ui(() => Click(editor.FindControl<Button>("UndoButton")!));
+        await UntilAsync(() => tabs.IsEnabled && ((EditorFrame)frames.Items[0]!).FilePath == raw);
+        await LinuxSettings.UpdateAsync(settings => settings.AutoProgress = false);
     }
 
     private static async Task ExerciseEditorRoutesAsync(App app)
