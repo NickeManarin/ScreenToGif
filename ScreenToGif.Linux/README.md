@@ -25,7 +25,7 @@ Wayland recording needs GStreamer 1.24 or later, its PipeWire and OpenGL plugins
 
 Most desktop distributions already include the native libraries Avalonia needs. For a minimal installation, install the distribution equivalents of `fontconfig`, `freetype`, `libX11`, `libX11-xcb`, `libXrender`, `libICE`, and `libSM` as well.
 
-FFmpeg is required at runtime for animated-image/video import and for every export. MP4 and WebM export additionally require an FFmpeg build containing the `libx264` and `libvpx-vp9` encoders. Check the setup with:
+FFmpeg is required at runtime for animated-image/video import and for export preparation and encoding. MP4 and WebM export additionally require an FFmpeg build containing the `libx264` and `libvpx-vp9` encoders. Check the setup with:
 
 ```bash
 dotnet --version
@@ -145,12 +145,14 @@ Remove the application with `sudo apt remove screentogif`. Removing or purging t
 
 ## Current scope
 
-The Recorder captures a rectangle of the screen at a chosen frame rate, or one frame at a time, and hands the result to the Editor. On Wayland it records a full monitor or window chosen through desktop consent, using PipeWire and GStreamer; moving the Recorder does not change that source. Window snapping, user-interaction capture, cursor following, guidelines, and desktop-wide hotkeys are not available. Options also leaves out the Windows capture back ends, thin mode and the Old and New interface choice, which Linux has no counterpart for; [`docs/recorder.md`](docs/recorder.md) lists each unavailable control beside the subsystem it needs and each setting Options leaves out, and [`docs/recorder-followups.md`](docs/recorder-followups.md) describes what each unavailable capability would take.
+The Recorder captures a rectangle of the screen at a chosen frame rate, or one frame at a time, and hands the result to the Editor. On Wayland it records a full monitor or window chosen through desktop consent, using PipeWire and GStreamer; moving the Recorder does not change that source. X11 supports window snapping with `xwininfo`, cursor following and capture on mouse clicks. Recorder shortcuts are configurable while focused. Options also leaves out the Windows capture back ends, thin mode and the Old and New interface choice, which Linux has no counterpart for; [`docs/recorder.md`](docs/recorder.md) lists each unavailable control beside the subsystem it needs and each setting Options leaves out, and [`docs/recorder-followups.md`](docs/recorder-followups.md) describes what each unavailable capability would take.
 
 The Webcam recorder discovers the machine's cameras through V4L2, previews the selected one, and records it into the Editor. It needs read access to a `/dev/video*` node, which on most distributions means membership in the `video` group. See [`docs/webcam.md`](docs/webcam.md).
 
-The Editor imports still images, animated GIF/APNG files, and common video formats; supports frame selection, reordering, deletion, and timing changes; saves self-contained `.stg-linux` projects; and exports GIF, APNG, MP4, and WebM. Options provides the Linux application settings.
+The Editor imports still images, animated images and videos. See [File](docs/editor/file.md) for recording insertion, Windows project exchange, export presets, Gifski and cloud upload. See [Image](docs/editor/image.md) for annotations and automatic tasks.
+
+In Options → Language, select a community translation or use automatic detection. Restart the app to apply the choice. The Linux UI shares translated labels with Windows. Missing translations and Linux-specific messages use English.
+
+Options → Application → General → Check for updates compares the installed version with the latest upstream GitHub release. Open the releases page to review available packages. The check runs on request and leaves installation to you or your package manager.
 
 The Board draws with a pen, a point eraser and a stroke eraser, records frames while you draw, and hands them to the Editor from the Startup window, configured startup or tray action, and the Editor's New and Insert groups. Insert lets you choose where the recording enters the timeline. Stroke selection is not available on Linux. [`docs/board.md`](docs/board.md) describes the workflow and every place the Board departs from its Windows counterpart.
-
-The Linux application does not support Windows `.stg` compatibility or the Windows editor's advanced annotation/effects commands.

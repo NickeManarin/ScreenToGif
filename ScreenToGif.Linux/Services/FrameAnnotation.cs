@@ -74,14 +74,16 @@ public sealed record FrameAnnotation(AnnotationKind Kind, SKRect Region, SKColor
                         canvas.Clear(SKColors.Black);
                     using (var font = new SKFont(SKTypeface.Default, Size))
                     {
+                        font.Size = Math.Min(font.Size, frame.Height * 0.7f);
                         var width = font.MeasureText(Text);
                         if (width > frame.Width * 0.95f)
                             font.Size *= frame.Width * 0.95f / width;
-                        var x = Kind == AnnotationKind.FreeText ? rect.Left : (frame.Width - font.MeasureText(Text)) / 2;
+                        var remaining = Math.Max(0, frame.Width - font.MeasureText(Text));
+                        var x = Kind == AnnotationKind.FreeText ? Math.Min(rect.Left, remaining) : remaining / 2;
                         var y = Kind switch
                         {
                             AnnotationKind.TitleFrame => (frame.Height + font.Size * 0.7f) / 2,
-                            AnnotationKind.FreeText => rect.Top + font.Size,
+                            AnnotationKind.FreeText => Math.Min(rect.Top + font.Size, frame.Height - font.Size * 0.25f),
                             _ => frame.Height - font.Size * 0.35f
                         };
                         if (Kind is AnnotationKind.Caption or AnnotationKind.Keyboard)

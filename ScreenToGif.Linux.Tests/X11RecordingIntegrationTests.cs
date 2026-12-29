@@ -67,6 +67,11 @@ public sealed class X11RecordingIntegrationTests
         using var source = new X11ScreenSource(server.Display);
         source.Capture(Region, false).Dispose();
         server.Run("xdotool", "mousemove --sync 80 60");
+        Assert.Equal((new PixelPoint(80, 60), 0u), source.ReadPointer());
+        server.Run("xdotool", "mousedown 1");
+        Assert.NotEqual(0u, source.ReadPointer().Buttons);
+        server.Run("xdotool", "mouseup 1");
+        Assert.Equal(0u, source.ReadPointer().Buttons);
         using var hidden = source.Capture(Region, false);
         using var shown = source.Capture(Region, true);
         Assert.False(hidden.Pixels.SequenceEqual(shown.Pixels), "The real XFixes cursor must change captured pixels.");

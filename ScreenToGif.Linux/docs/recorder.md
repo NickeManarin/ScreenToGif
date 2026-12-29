@@ -25,6 +25,7 @@ The capture mode sets when the Recorder takes a frame and what playback delay it
 | Per second | At the chosen frames per second | The measured gap to the next frame, or a fixed `1000 / fps` when **Fixed frame rate** is on |
 | Per minute | Every `60000 / fps` milliseconds | 66 ms |
 | Per hour | Every `3600000 / fps` milliseconds | 66 ms |
+| On click (X11) | One frame on a detected mouse button press inside the region | Manual playback delay |
 | Manual | One frame per press of **Snap** | The manual playback delay set in Options |
 
 A measured delay is how long that frame was actually on screen, so a recording plays back at the speed it happened rather than at the speed it was asked for. A capture that takes longer than its own interval is kept and carries the real gap; the schedule does not fire twice to catch up.
@@ -45,7 +46,7 @@ If sharing ends, the source disappears or its pixel size changes, capture pauses
 
 ## Shortcuts
 
-`F7` records, pauses, resumes, or snaps. `F8` stops. `F9` discards. They act only while the Recorder window has focus. There are no desktop-wide hotkeys.
+`F7` records, pauses, resumes, or snaps. `F8` stops. `F9` discards. Customize the three bindings in Options → Shortcuts. Use distinct function keys or modified keys such as `Ctrl+R`. They act only while the Recorder window has focus. There are no desktop-wide hotkeys.
 
 ## Limits
 
@@ -82,17 +83,13 @@ After enabling it, start a recording and approve one monitor or window in GNOME'
 
 This uses the portal's [persistent-session contract](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.ScreenCast.html). There is no documented ScreenCast administrator policy that supplies a first source without either a previous grant or source selection. The initial source approval remains required; no first-use automation support is claimed.
 
-## Unavailable here
+## X11 window and pointer controls
 
-These controls are visible but disabled, each with a tooltip naming what is missing. [`recorder-followups.md`](recorder-followups.md) describes what each would take.
+The crosshair starts `xwininfo` (in `x11-utils` on Ubuntu). Click the window you want to fit. This positions the recorder once. Keep the selected window visible, as X11 records the desktop pixels in that rectangle. The window manager and the recorder minimum size can limit the fit.
 
-| Control | Missing |
-|---------|---------|
-| Snap to window | A window picker built on global input hooks |
-| User interaction mode | Global input hooks, to capture on each click or keystroke |
-| Cursor following | Global pointer tracking |
-| Rebinding the recorder shortcuts | A shortcut editor; the recorder's keys are fixed and act only while it has focus |
-| Desktop-wide hotkeys | Global input hooks, to receive a key the recorder does not have focus for |
+Choose On click and press Record to capture mouse button presses inside the region. Options → Recorder → Follow the cursor moves the region when the pointer leaves it, except over the command bar. The recorder samples the pointer roughly every 16 ms during active capture. Very short clicks can be missed. It does not monitor typed keys.
+
+Wayland uses the portal window picker. X11 window selection, on-click capture and cursor following are unavailable there. A saved On click choice falls back to Per second on Wayland.
 
 Options leaves out the Windows recorder settings that Linux can never honor, instead of showing them disabled, as the [Options decision](../ADRs/20261102-options-omit-windows-only-controls.md) explains:
 

@@ -253,10 +253,10 @@
                             <CheckBox x:Name="RecorderFixedFrameRateCheckBox" Classes="setting" Content="Fixed frame rate.  (Constant delay that does not change with recording lag)"
                                       ToolTip.Tip="Applies only to Per second capture." />
                             <Grid x:Name="RecorderManualDelayRow" Classes="dependent-row" Margin="30,3,5,3" ColumnDefinitions="Auto,120,*"
-                                  ToolTip.Tip="Used only when the capture frequency is Manual.">
+                                  ToolTip.Tip="Used for Manual and On click capture.">
                                 <TextBlock Text="Manual playback delay:" VerticalAlignment="Center" />
                                 <NumericUpDown x:Name="RecorderManualDelayUpDown" Classes="stepper" Grid.Column="1" Margin="8,0" Minimum="1" Maximum="10000" Increment="50" FormatString="0" />
-                                <TextBlock Grid.Column="2" Classes="muted" Text="Delay stamped on each frame captured with Snap, in milliseconds." VerticalAlignment="Center" Margin="8,0" TextWrapping="Wrap" />
+                                <TextBlock Grid.Column="2" Classes="muted" Text="Delay for Snap and On click frames, in milliseconds." VerticalAlignment="Center" Margin="8,0" TextWrapping="Wrap" />
                             </Grid>
                         </StackPanel>
                     </Expander>
@@ -313,12 +313,12 @@
                             <CheckBox x:Name="AskBeforeDeleteFramesCheckBox" Classes="setting" Content="{icons:Translate S.Options.Editor.General.NotifyFrameDeletion}" IsChecked="True" />
                             <CheckBox x:Name="AskBeforeDiscardProjectCheckBox" Classes="setting" Content="{icons:Translate S.Options.Editor.General.NotifyProjectDiscard}" IsChecked="True" />
                             <CheckBox x:Name="AskBeforeCloseEditorCheckBox" Classes="setting" Content="{icons:Translate S.Options.Editor.General.NotifyWhileClosingEditor}" IsChecked="True" />
-                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.TripleClickSelection}" IsEnabled="False" ToolTip.Tip="Text overlay authoring is not available yet." />
-                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.DrawOutlineOutside}" IsEnabled="False" ToolTip.Tip="Caption authoring is not available yet." />
+                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.TripleClickSelection}" IsEnabled="False" ToolTip.Tip="The annotation dialog uses standard text selection." />
+                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.DrawOutlineOutside}" IsEnabled="False" ToolTip.Tip="Captions use a solid background without an outline." />
                             <CheckBox x:Name="DropFramesSettingCheckBox" Classes="setting" Content="{icons:Translate S.Options.Editor.General.DropFramesDuringPreviewIfBehind}" />
                             <CheckBox x:Name="LimitUndoCheckBox" Classes="setting" Content="{icons:Translate S.Options.Editor.General.LimitHistory}" IsChecked="True" />
                             <Grid Margin="30,2" ColumnDefinitions="70,*" IsVisible="{Binding #LimitUndoCheckBox.IsChecked, FallbackValue=False}"><NumericUpDown x:Name="UndoLimitUpDown" Classes="stepper" Minimum="1" Maximum="100" Value="50" /><TextBlock Grid.Column="1" Classes="muted" Text="Maximum number of actions stored" Margin="8,0" VerticalAlignment="Center" TextWrapping="Wrap" /></Grid>
-                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.SyncPath.Folder}" IsEnabled="False" ToolTip.Tip="Export presets have not been ported yet." /><CheckBox Content="{icons:Translate S.Options.Editor.General.SyncPath.Filename}" Margin="30,3,5,3" IsEnabled="False" /><CheckBox Content="{icons:Translate S.Options.Editor.General.SyncPath.SameType}" Margin="30,3,5,3" IsEnabled="False" />
+                            <CheckBox Classes="setting" Content="{icons:Translate S.Options.Editor.General.SyncPath.Folder}" IsEnabled="False" ToolTip.Tip="Linux presets store format and quality only." /><CheckBox Content="{icons:Translate S.Options.Editor.General.SyncPath.Filename}" Margin="30,3,5,3" IsEnabled="False" /><CheckBox Content="{icons:Translate S.Options.Editor.General.SyncPath.SameType}" Margin="30,3,5,3" IsEnabled="False" />
                         </StackPanel>
                     </Expander>
                 </StackPanel>
@@ -347,12 +347,10 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <Grid x:Name="LanguagePage" Grid.Column="1" IsVisible="False" Margin="10,8,5,8">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="App language" FontWeight="SemiBold" />
-                    <TextBlock TextWrapping="Wrap" Text="Restart to apply. Missing translations use English." />
-                    <ListBox x:Name="LanguageList" Height="380" />
-                </StackPanel>
+            <Grid x:Name="LanguagePage" Grid.Column="1" IsVisible="False" Margin="10,8,5,8" RowDefinitions="Auto,Auto,*">
+                <TextBlock Text="App language" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="1" TextWrapping="Wrap" Margin="0,10" Text="Restart to apply. Missing translations use English." />
+                <ListBox Grid.Row="2" x:Name="LanguageList" />
             </Grid>
 
             <ScrollViewer x:Name="StoragePage" Grid.Column="1" IsVisible="False" VerticalScrollBarVisibility="Auto">

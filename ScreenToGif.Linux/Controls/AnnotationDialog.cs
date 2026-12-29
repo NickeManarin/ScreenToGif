@@ -13,6 +13,7 @@ public sealed class AnnotationDialog : Window
 {
     public AnnotationDialog(AnnotationKind kind, string source, string? imagePath)
     {
+        Background = Brush.Parse("#25272A");
         Title = kind switch
         {
             AnnotationKind.Keyboard => "Keystrokes",
@@ -55,6 +56,16 @@ public sealed class AnnotationDialog : Window
             _ => "Center a caption at the bottom of the selected frames."
         };
         var label = new TextBox { IsVisible = hasText, PlaceholderText = kind == AnnotationKind.Keyboard ? "Ctrl+C" : "Text", MaxLength = 300 };
+        if (kind == AnnotationKind.Keyboard)
+        {
+            label.KeyDown += (_, e) =>
+            {
+                if (e.Key is Avalonia.Input.Key.Tab or Avalonia.Input.Key.Escape or Avalonia.Input.Key.Enter ||
+                    e.KeyModifiers == Avalonia.Input.KeyModifiers.None) return;
+                label.Text = new Avalonia.Input.KeyGesture(e.Key, e.KeyModifiers).ToString();
+                e.Handled = true;
+            };
+        }
         var size = new NumericUpDown { Minimum = 1, Maximum = 512, Value = hasText ? 24 : point ? 15 : 4, FormatString = "0" };
         var delay = new NumericUpDown { Minimum = 1, Maximum = 600000, Value = 1000, FormatString = "0" };
         var colors = new ComboBox { ItemsSource = new[] { "White", "Black", "Red", "Blue", "Yellow", "Green" }, SelectedIndex = hasText ? 0 : 2 };
@@ -66,7 +77,11 @@ public sealed class AnnotationDialog : Window
         SKPoint? first = null;
         var box = new SKRect(0.1f, 0.1f, 0.1f, 0.1f);
         SKPoint At(Point p) => new((float)Math.Clamp(p.X / width, 0, 1), (float)Math.Clamp(p.Y / height, 0, 1));
-        SKColor Ink() => SKColor.Parse(Color.Parse((string)colors.SelectedItem!).ToString());
+        SKColor Ink()
+        {
+            var color = Color.Parse((string)colors.SelectedItem!);
+            return new SKColor(color.R, color.G, color.B, color.A);
+        }
         void Refresh()
         {
             apply.IsEnabled = (!drag || box.Width > 0 && box.Height > 0) &&
