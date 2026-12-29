@@ -94,6 +94,14 @@ The check covers application-owned dialogs and popups. The system's native open/
 
 The controlled capture tests use a private `dbus-daemon` and GStreamer generated video. Install `dbus`, `xvfb`, `x11-xserver-utils`, `xdotool`, `gstreamer1.0-plugins-base` and `gstreamer1.0-plugins-good` to run the full suite. The Good plugins provide independent rotation/crop references for the native pixel tests.
 
+The regular suite tests source reuse without administrator authentication or screen sharing. It uses a private D-Bus portal, simulated policy decisions, temporary tokens and generated GStreamer frames. It checks first use, reuse, token rotation, revocation during startup, Forget and cancellation. To run it alone from the repository root, use
+
+```bash
+dotnet test ScreenToGif.Linux.sln --filter FullyQualifiedName~Source_reuse_requires_approval
+```
+
+Only the live check verifies Polkit authentication and whether your desktop restores an approved window automatically.
+
 The separate live check requires an unlocked GNOME Wayland desktop, the runtime packages above, and `python3-gi`, `python3-cairo`, and `gir1.2-gtk-4.0` for its native changing-content window:
 
 ```bash

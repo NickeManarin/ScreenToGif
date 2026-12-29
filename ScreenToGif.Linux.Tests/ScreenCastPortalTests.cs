@@ -9,6 +9,63 @@ namespace ScreenToGif.Linux.Tests;
 public sealed class ScreenCastPortalTests
 {
     [Fact]
+    public async Task Source_reuse_requires_approval_rotates_grants_and_forgets_the_source()
+    {
+        await using var portal = await TestPortal.StartAsync();
+        using var directory = ScreenToGif.Linux.Services.EditorWorkspace.Create();
+        var tokens = new ScreenCastRestoreTokenStore(Path.Combine(directory.RootPath, "source.token"));
+        var allowed = false;
+        Task<WaylandScreenSource> OpenAsync(bool revokeDuringStartup = false) =>
+            WaylandScreenSource.OpenSessionAsync(() => allowed, tokens,
+                (remember, token) => ScreenCastPortalSession.OpenAsync("", false, CancellationToken.None,
+                    portal.Address, remember, token),
+                session =>
+                {
+                    Assert.Equal(42u, session.NodeId);
+                    if (revokeDuringStartup) allowed = false;
+                    return GStreamerScreenSource.OpenTestSource(
+                        "videotestsrc num-buffers=1 pattern=red ! video/x-raw,format=BGRA,width=64,height=48,framerate=10/1");
+                }, CancellationToken.None);
+
+        portal.ReplacementToken = "first";
+        using (await OpenAsync())
+        {
+            Assert.Null(portal.PersistMode);
+            Assert.False(tokens.HasToken);
+        }
+
+        allowed = true;
+        using (await OpenAsync())
+        {
+            Assert.Equal(2u, portal.PersistMode);
+            Assert.Null(portal.ReceivedRestoreToken);
+            Assert.True(tokens.HasToken);
+        }
+
+        portal.ReplacementToken = "rotated";
+        using (var source = await OpenAsync())
+        {
+            Assert.Equal("first", portal.ReceivedRestoreToken);
+            using var frame = source.Capture(new Avalonia.PixelRect(source.Size), false);
+            Assert.Equal(new byte[] { 0, 0, 255, 255 }, frame.Pixels[..4].ToArray());
+        }
+
+        using (await OpenAsync(revokeDuringStartup: true))
+        {
+            Assert.Equal("rotated", portal.ReceivedRestoreToken);
+            Assert.False(tokens.HasToken);
+        }
+
+        allowed = true;
+        using (await OpenAsync()) Assert.True(tokens.HasToken);
+        Assert.True(tokens.Forget());
+        portal.ResponseCode = 1;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => OpenAsync());
+        Assert.Null(portal.ReceivedRestoreToken);
+        Assert.False(tokens.HasToken);
+    }
+
+    [Fact]
     public async Task Persistent_sessions_register_the_app_and_rotate_the_single_use_token()
     {
         await using var portal = await TestPortal.StartAsync();
