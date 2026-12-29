@@ -71,13 +71,15 @@
 
 ## Linux application
 
-The original `GifRecorder.sln` remains the Windows application. Linux support uses a separate Avalonia application in `ScreenToGif.Linux/`. The Linux application records a region of the screen or a webcam, edits the result on a timeline, and exports it. The Board interface remains a navigable preview.
+The Windows application uses `GifRecorder.sln`. The Linux application uses Avalonia and lives in `ScreenToGif.Linux/`. You can record your screen, webcam, or drawing, then edit the frames on a timeline and export the result.
 
 See [the Linux build and run guide](ScreenToGif.Linux/README.md) for prerequisites, distribution notes, Makefile shortcuts, publishing, and desktop-launcher installation.
 
-Launching the Linux application opens a Windows-like StartUp shortcut window. Recorder, Webcam, Board, and Editor are reachable from that window, and Options opens the Linux application settings. Use `--editor` or `--webcam` to bypass StartUp and open the editor or the webcam recorder directly.
+StartUp opens the recorders, Editor, and Options. Use `--editor`, `--webcam`, `--board`, or `--options` to open a window directly.
 
-The Recorder captures a rectangle of the screen and hands the result to the Editor; see [its guide](ScreenToGif.Linux/docs/recorder.md) for what it does and does not do. Webcam discovers the machine's cameras, previews the selected one, and records it into the Editor; see [the webcam recorder guide](ScreenToGif.Linux/docs/webcam.md). Board remains a navigable interface preview: it shows the intended control arrangement but does not accept drawing, record frames, create projects, or hand work to the Editor. Unavailable controls remain disabled and explain the missing capability in tooltips.
+* [Recorder](ScreenToGif.Linux/docs/recorder.md) captures a screen region on X11 or a selected monitor or window on Wayland.
+* [Webcam](ScreenToGif.Linux/docs/webcam.md) previews and records the selected camera.
+* [Board](ScreenToGif.Linux/docs/board.md) records as you draw or erase. Stop opens the recording in the Editor. You can also insert a Board recording into an existing project.
 
 On Ubuntu, install the .NET 11 SDK and FFmpeg (`ffmpeg` and `ffprobe` must be on `PATH`). No additional .NET workload is required.
 

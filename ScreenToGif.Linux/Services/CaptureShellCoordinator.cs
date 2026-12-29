@@ -21,23 +21,12 @@ public interface ICaptureShellWindow
 {
     event EventHandler? Closed;
 
-    /// <summary>
-    /// True once this shell has passed its result to another window, which then owns the session.
-    /// Startup stays closed in that case rather than reappearing behind the editor. Shells that
-    /// produce nothing never set it, which is why it has a default.
-    /// </summary>
-    bool HandedOffToEditor => false;
-
     void Show();
 
     void Activate();
 
-    /// <summary>
-    /// The project this shell captured, handed over exactly once after it closes; null when it captured
-    /// nothing or handed its result over itself. The caller owns what it returns and must adopt or
-    /// dispose it. Shells that never return a project need not implement it.
-    /// </summary>
-    LoadedProject? TakeRecording() => null;
+    /// <summary>Transfers the completed recording once, or returns null if there is none.</summary>
+    LoadedProject? TakeRecording();
 }
 
 public interface ICaptureShellHost
@@ -47,9 +36,6 @@ public interface ICaptureShellHost
     void HideStartup();
 
     void RestoreStartup();
-
-    /// <summary>Closes Startup for good, because another window has taken over the session.</summary>
-    void CloseStartup();
 
     /// <summary>
     /// Opens the editor on a capture shell's recording, replacing its project or appending to it as
@@ -129,14 +115,6 @@ public sealed class CaptureShellCoordinator(ICaptureShellHost host)
         shell.Closed -= ShellClosed;
         _activeShell = null;
         ActiveKind = null;
-
-        // A shell that handed its result to the editor itself leaves nothing to adopt; Startup just
-        // stays closed behind the window that now owns the session.
-        if (shell.HandedOffToEditor)
-        {
-            host.CloseStartup();
-            return;
-        }
 
         LoadedProject? recording;
         try
