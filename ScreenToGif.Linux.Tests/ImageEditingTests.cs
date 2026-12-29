@@ -136,7 +136,7 @@ public sealed class ImageEditingTests : IDisposable
     {
         var path = Path.Combine(_root, name);
         await _ffmpeg.RunFfmpegCheckedAsync(
-            ["-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", $"color={color}:size=2x2", "-frames:v", "1", path]);
+            ["-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", $"color={color}:size=2x2,format=rgb24", "-frames:v", "1", path]);
         return path;
     }
 
@@ -189,7 +189,7 @@ public sealed class ImageEditingTests : IDisposable
         public Task RunFfmpegCheckedAsync(IEnumerable<string> arguments, CancellationToken cancellationToken = default)
         {
             var output = arguments.Last();
-            if (_calls++ == 0)
+            if (Interlocked.Increment(ref _calls) == 1)
             {
                 File.WriteAllText(output, "staged");
                 return Task.CompletedTask;
