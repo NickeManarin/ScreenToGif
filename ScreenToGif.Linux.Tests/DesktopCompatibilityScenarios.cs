@@ -69,6 +69,7 @@ public sealed partial class DesktopWindowSmokeTests
         Assert.Equal(50m, await Ui(() => limitOff.FindControl<NumericUpDown>("UndoLimitUpDown")!.Value));
         await Ui(limitOff.Close);
         await LinuxSettings.UpdateAsync(settings => settings.UndoLimit = 50);
+        Assert.Equal(50, new LinuxApplicationSettingsStore().Load().UndoLimit);
 
         await Ui(options.Close);
         Assert.True(layoutFailures.Count == 0, string.Join(Environment.NewLine, layoutFailures));

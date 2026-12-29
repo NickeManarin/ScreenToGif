@@ -238,28 +238,30 @@ public static class LinuxSettings
 
     public static LinuxApplicationSettings Current { get; private set; } = Store.Load();
 
-    /// <summary>
-    /// Applies one change to the stored settings, on a single chain so two changes arriving close
-    /// together cannot each copy the store before the other's write lands and drop a field. The
-    /// copy is taken inside the chain for that reason. The returned task carries this change's
-    /// own failure, and a failed write does not stop later ones.
-    /// </summary>
-    public static Task UpdateAsync(Action<LinuxApplicationSettings> change)
-    {
-        _updates = _updates.ContinueWith(_ =>
+    public static Task UpdateAsync(Action<LinuxApplicationSettings> change) =>
+        QueueSaveAsync(() =>
         {
             var updated = Current.Copy();
             change(updated);
-            return SaveAsync(updated);
-        }, TaskScheduler.Default).Unwrap();
-        return _updates;
-    }
+            return updated;
+        }, CancellationToken.None);
 
-    public static async Task SaveAsync(LinuxApplicationSettings settings, CancellationToken cancellationToken = default)
+    public static Task SaveAsync(LinuxApplicationSettings settings, CancellationToken cancellationToken = default) =>
+        QueueSaveAsync(() => settings, cancellationToken);
+
+    // Options and the recorders share a temporary file. Each edit must see the previous completed save.
+    private static Task QueueSaveAsync(Func<LinuxApplicationSettings> getSettings, CancellationToken cancellationToken)
     {
-        await Store.SaveAsync(settings, cancellationToken);
-        Current = settings.Copy();
-        ApplyEnvironment();
+        lock (Store)
+        {
+            return _updates = _updates.ContinueWith(async _ =>
+            {
+                var settings = getSettings();
+                await Store.SaveAsync(settings, cancellationToken);
+                Current = settings.Copy();
+                ApplyEnvironment();
+            }, TaskScheduler.Default).Unwrap();
+        }
     }
 
     public static void ApplyEnvironment()
