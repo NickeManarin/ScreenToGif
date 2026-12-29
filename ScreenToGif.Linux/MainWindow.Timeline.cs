@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ScreenToGif.Linux.Models;
@@ -10,10 +9,6 @@ namespace ScreenToGif.Linux;
 public partial class MainWindow
 {
     private bool _deferSelectionPreview;
-    private Func<Task>? _deleteShortcut;
-    private Func<Task>? _undoShortcut;
-    private Func<Task>? _redoShortcut;
-    private Action? _selectAllShortcut;
 
     private void FrameSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
@@ -60,35 +55,5 @@ public partial class MainWindow
         }
 
         return null;
-    }
-
-    private async void FrameListKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None && _deleteShortcut is not null)
-        {
-            await _deleteShortcut();
-            e.Handled = true;
-            return;
-        }
-
-        if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _undoShortcut is not null)
-        {
-            await _undoShortcut();
-            e.Handled = true;
-            return;
-        }
-
-        if (e.Key == Key.Y && e.KeyModifiers == KeyModifiers.Control && _redoShortcut is not null)
-        {
-            await _redoShortcut();
-            e.Handled = true;
-            return;
-        }
-
-        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control && _selectAllShortcut is not null)
-        {
-            _selectAllShortcut();
-            e.Handled = true;
-        }
     }
 }

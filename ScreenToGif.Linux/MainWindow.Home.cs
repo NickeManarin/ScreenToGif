@@ -30,9 +30,6 @@ public partial class MainWindow
     partial void InitializeHome()
     {
         HistoryStateChanged += UpdateHistoryButtons;
-        _undoShortcut = UndoAsync;
-        _redoShortcut = RedoAsync;
-        _selectAllShortcut = SelectAllFrames;
         UpdateHistoryButtons();
     }
 
