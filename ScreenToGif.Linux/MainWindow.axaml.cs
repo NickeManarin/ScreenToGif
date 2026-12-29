@@ -15,7 +15,6 @@ namespace ScreenToGif.Linux;
 public partial class MainWindow : Window
 {
     partial void InitializeHome();
-    partial void InitializeEdit();
     partial void InitializeFileLifecycle();
     partial void InitializePlayback();
     partial void InitializeStatistics();
@@ -52,7 +51,7 @@ public partial class MainWindow : Window
 
         FrameListBox.ItemsSource = _frames;
         InitializeHome();
-        InitializeEdit();
+        InitializeShortcuts();
         InitializeFileLifecycle();
         InitializePlayback();
         InitializeStatistics();

@@ -6,8 +6,6 @@ namespace ScreenToGif.Linux;
 
 public partial class MainWindow
 {
-    partial void InitializeEdit() => _deleteShortcut = DeleteSelectedFramesAsync;
-
     private FrameState[] CurrentStates() =>
         _frames.Select(frame => new FrameState(frame.FilePath, frame.DelayMs)).ToArray();
 
