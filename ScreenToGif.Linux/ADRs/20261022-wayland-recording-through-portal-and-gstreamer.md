@@ -52,4 +52,3 @@ The [administrator-approved source-reuse decision](20261023-administrator-approv
 - [Session lifetime](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Session.html)
 - [PipeWire GStreamer remote FD ownership](https://github.com/PipeWire/pipewire/blob/master/src/gst/gstpipewirecore.c)
 - [GStreamer running-time synchronization](https://gstreamer.freedesktop.org/documentation/additional/design/synchronisation.html)
-- [Stage 2 Ticket](../../tickets/linux-wayland/01-wayland-screen-recording.md)

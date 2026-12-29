@@ -19,3 +19,4 @@ bin
 /log.txt
 *.user
 /artifacts
+/tickets/
