@@ -386,7 +386,7 @@ public partial class BoardWindow : Window, ICaptureShellWindow
             return;
         }
 
-        _captureTimer.Interval = TimeSpan.FromMilliseconds(_session.IntervalMs);
+        _captureTimer.Interval = TimeSpan.FromMilliseconds(_session.MillisecondsUntilNextFrame);
         _captureTimer.Start();
     }
 
