@@ -4,8 +4,10 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using ScreenToGif.Linux.Controls;
 using ScreenToGif.Linux.Services;
+using System.Runtime.InteropServices;
 
 namespace ScreenToGif.Linux;
 
@@ -37,10 +39,22 @@ public partial class App : Application, ICaptureShellHost
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            desktop.Exit += (_, _) =>
+            desktop.ShutdownRequested += (_, _) =>
+            {
+                // Otherwise closing the editor brings StartUp back, and that cancels the quit. If
+                // something else keeps the application open, it is no longer exiting.
+                _exiting = true;
+                Dispatcher.UIThread.Post(() => _exiting = false);
+            };
+            desktop.Exit += (_, e) =>
             {
                 if (LinuxSettings.Current.DeleteCacheOnClose)
                     ProjectArchive.ScavengeStaleWorkspaces(retentionDays: 0);
+
+                // Quitting through macOS ends in exit(), where Avalonia's native library calls back into
+                // .NET after its main thread has been detached. .NET 11 aborts on that, so stop before it.
+                if (OperatingSystem.IsMacOS())
+                    ExitNow(e.ApplicationExitCode);
             };
             var mainWindow = CreateStartupTargetWindow();
             mainWindow.Closed += (_, _) => HandleWindowClosed();
@@ -397,6 +411,10 @@ public partial class App : Application, ICaptureShellHost
         Desktop.MainWindow = window;
         window.Show();
     }
+
+    /// <summary>Ends the process without running native exit handlers.</summary>
+    [DllImport("libc", EntryPoint = "_exit")]
+    private static extern void ExitNow(int code);
 
     internal void ExitApplication()
     {

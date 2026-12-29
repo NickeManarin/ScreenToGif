@@ -62,7 +62,10 @@ public partial class WebcamWindow : Window, ICaptureShellWindow
     {
         _catalog = catalog;
         _ffmpeg = ffmpeg;
-        _streamFactory = streamFactory ?? ((device, format, rate) => CameraFrameStream.CreateForCamera(device.DevicePath, format, rate));
+        _streamFactory = streamFactory ?? ((device, format, rate) => OperatingSystem.IsMacOS()
+            ? CameraFrameStream.CreateForArguments(MacCameras.CaptureArguments(device.DevicePath, format, rate),
+                format.Width, format.Height, device.Label)
+            : CameraFrameStream.CreateForCamera(device.DevicePath, format, rate));
         InitializeComponent();
 
         FrequencyInput.Value = LinuxSettings.Current.WebcamFps;
@@ -127,7 +130,17 @@ public partial class WebcamWindow : Window, ICaptureShellWindow
             RefreshControls();
             await CloseStreamAsync();
 
-            var discovery = await Task.Run(_catalog.Discover);
+            CameraDiscoveryResult discovery;
+            try
+            {
+                discovery = OperatingSystem.IsMacOS() ? await MacCameras.DiscoverAsync(_ffmpeg) : await Task.Run(_catalog.Discover);
+            }
+            catch (FfmpegUnavailableException ex)
+            {
+                ApplyStatus(WebcamStatus.FromMissingFfmpeg("The camera", ex.Message));
+                return;
+            }
+
             var status = WebcamStatus.FromDiscovery(discovery);
 
             _switchingDevice = true;
@@ -238,10 +251,14 @@ public partial class WebcamWindow : Window, ICaptureShellWindow
         CameraResolution? selected;
         try
         {
-            var listing = await _ffmpeg.RunFfmpegAsync(CameraFormatCatalog.ListArguments(device.DevicePath));
+            var listing = await _ffmpeg.RunFfmpegAsync(OperatingSystem.IsMacOS()
+                ? MacCameras.ListArguments(device.DevicePath)
+                : CameraFormatCatalog.ListArguments(device.DevicePath));
             if (_closed)
                 return;
-            var formats = CameraFormatCatalog.Parse(listing.StandardError);
+            var formats = OperatingSystem.IsMacOS()
+                ? MacCameras.ParseFormats(listing.StandardError)
+                : CameraFormatCatalog.Parse(listing.StandardError);
             var sizes = CameraFormatCatalog.Sizes(formats);
             LinuxSettings.Current.WebcamResolutions.TryGetValue(device.PreferenceKey, out var saved);
             selected = CameraFormatCatalog.SelectSize(formats,
@@ -261,18 +278,18 @@ public partial class WebcamWindow : Window, ICaptureShellWindow
         }
         catch (FfmpegUnavailableException ex)
         {
-            ApplyStatus(WebcamStatus.FromMissingFfmpeg(device.DevicePath, ex.Message));
+            ApplyStatus(WebcamStatus.FromMissingFfmpeg(device.Label, ex.Message));
             return;
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException)
         {
-            ApplyStatus(WebcamStatus.FromOpenFailure(device.DevicePath, ex.Message));
+            ApplyStatus(WebcamStatus.FromOpenFailure(device.Label, ex.Message));
             return;
         }
 
         if (format is null)
         {
-            ApplyStatus(WebcamStatus.FromOpenFailure(device.DevicePath, "FFmpeg listed no usable capture format for it."));
+            ApplyStatus(WebcamStatus.FromOpenFailure(device.Label, "FFmpeg listed no usable capture format for it."));
             return;
         }
 
@@ -304,8 +321,8 @@ public partial class WebcamWindow : Window, ICaptureShellWindow
             stream.Failed -= StreamFailed;
             await stream.DisposeAsync();
             ApplyStatus(ex is FfmpegUnavailableException
-                ? WebcamStatus.FromMissingFfmpeg(device.DevicePath, ex.Message)
-                : WebcamStatus.FromOpenFailure(device.DevicePath, ex.Message));
+                ? WebcamStatus.FromMissingFfmpeg(device.Label, ex.Message)
+                : WebcamStatus.FromOpenFailure(device.Label, ex.Message));
             return;
         }
 

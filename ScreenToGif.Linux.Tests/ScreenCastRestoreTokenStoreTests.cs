@@ -8,7 +8,7 @@ public sealed class ScreenCastRestoreTokenStoreTests : IDisposable
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "screentogif-source-token-" + Guid.NewGuid().ToString("N"));
     private string TokenPath => Path.Combine(_directory, "source.token");
 
-    [Fact]
+    [LinuxFact]
     public void Tokens_are_private_single_use_and_can_be_rotated_or_forgotten()
     {
         var store = new ScreenCastRestoreTokenStore(TokenPath);
@@ -28,7 +28,7 @@ public sealed class ScreenCastRestoreTokenStoreTests : IDisposable
         Assert.Empty(Directory.GetFiles(_directory));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Token_size_is_bounded_in_encoded_bytes()
     {
         var store = new ScreenCastRestoreTokenStore(TokenPath);
@@ -39,7 +39,7 @@ public sealed class ScreenCastRestoreTokenStoreTests : IDisposable
         Assert.False(store.HasToken);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Concurrent_starts_consume_one_token_only_once()
     {
         new ScreenCastRestoreTokenStore(TokenPath).Save("single-use-grant");

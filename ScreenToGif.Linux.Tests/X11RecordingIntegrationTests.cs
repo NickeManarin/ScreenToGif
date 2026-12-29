@@ -19,7 +19,7 @@ public sealed class X11RecordingIntegrationTests
 
     private static readonly PixelRect Region = new(40, 30, 64, 48);
 
-    [Fact]
+    [LinuxFact]
     public async Task A_real_recording_is_pixel_exact_and_correctly_sized()
     {
         using var server = XvfbSession.Start(320, 240);
@@ -59,7 +59,7 @@ public sealed class X11RecordingIntegrationTests
         }
     }
 
-    [Fact]
+    [LinuxFact]
     public void A_real_X11_cursor_appears_only_when_requested()
     {
         using var server = XvfbSession.Start(320, 240);
@@ -79,7 +79,7 @@ public sealed class X11RecordingIntegrationTests
             Assert.Equal(new byte[] { 0, 0, 255, 255 }, hidden.Pixels.Slice(offset, 4).ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void An_unreachable_display_reports_a_cause_rather_than_crashing()
     {
         using var source = new X11ScreenSource(":8123");
@@ -100,7 +100,7 @@ public sealed class X11RecordingIntegrationTests
         Assert.Contains("empty", failure.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData("XID", "x11", true)]
     [InlineData("XID", null, true)]
     [InlineData("XID", "wayland", false)]

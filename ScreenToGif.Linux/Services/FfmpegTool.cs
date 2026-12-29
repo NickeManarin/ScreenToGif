@@ -27,6 +27,11 @@ public sealed class FfmpegTool : IFfmpegTool
     /// <summary>The FFmpeg command every caller launches, whether through this tool or as a long-lived child.</summary>
     public static string ResolveFfmpegExecutable() => Resolve("SCREENTOGIF_FFMPEG", "ffmpeg");
 
+    /// <summary>Apps opened from Finder get a bare PATH, without the folders Homebrew and MacPorts install into.</summary>
+    internal static string WithMacToolFolders(string? path) => string.Join(':',
+        (path ?? string.Empty).Split(':', StringSplitOptions.RemoveEmptyEntries)
+        .Union(["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"]));
+
     public Task<ProcessResult> RunFfmpegAsync(IEnumerable<string> arguments, CancellationToken cancellationToken = default) =>
         RunAsync(ResolveFfmpegExecutable(), arguments, cancellationToken);
 

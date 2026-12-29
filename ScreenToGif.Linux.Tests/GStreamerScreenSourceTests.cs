@@ -34,7 +34,7 @@ public sealed class GStreamerScreenSourceTests
         }, frame.Pixels.ToArray());
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData("rotate-0", "none")]
     [InlineData("rotate-90", "clockwise")]
     [InlineData("rotate-180", "rotate-180")]
@@ -54,7 +54,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Equal(expected.Pixels.ToArray(), actual.Pixels.ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void Rgba_sources_are_normalized_to_the_existing_bgra_contract()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -65,7 +65,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Equal(new byte[] { 128, 30, 30, 255 }, frame.Pixels[..4].ToArray());
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData(false)]
     [InlineData(true)]
     public void Video_metadata_maps_padded_rows_and_negative_stride(bool negativeStride)
@@ -80,7 +80,7 @@ public sealed class GStreamerScreenSourceTests
                 frame.Pixels.Slice((row * 4 + column) * 4, 4).ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void An_invalid_crop_fails_before_adopting_a_source()
     {
         var error = Assert.Throws<ScreenCaptureException>(() => GStreamerScreenSource.OpenTestSource(
@@ -89,7 +89,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Contains("invalid crop", error.Message);
     }
 
-    [Fact]
+    [LinuxFact]
     public void An_incomplete_native_buffer_is_rejected_before_copying_pixels()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -99,7 +99,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Contains("incomplete pixel buffer", error.Message);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Latest_frame_replaces_old_buffers_and_disposal_releases_the_final_native_reference()
     {
         var releases = 0;
@@ -131,7 +131,7 @@ public sealed class GStreamerScreenSourceTests
         finally { source.Dispose(); GC.KeepAlive(freed); }
     }
 
-    [Fact]
+    [LinuxFact]
     public void Native_crop_metadata_excludes_padding_from_the_selected_source()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -145,7 +145,7 @@ public sealed class GStreamerScreenSourceTests
                 frame.Pixels.Slice((row * 4 + column) * 4, 4).ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void Native_crop_and_rotation_keep_the_same_visible_pixels()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -159,7 +159,7 @@ public sealed class GStreamerScreenSourceTests
                 frame.Pixels.Slice((row * 2 + column) * 4, 4).ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void Native_orientation_tags_are_applied_before_the_capture_size_is_locked()
     {
         const string input = "videotestsrc num-buffers=1 pattern=smpte ! video/x-raw,format=BGRA,width=16,height=8,framerate=10/1";
@@ -176,7 +176,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Equal(expected, actual.Pixels.ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Canceled_first_frame_wait_cleans_up_and_allows_a_new_stream()
     {
         using var canceled = new CancellationTokenSource();
@@ -190,7 +190,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Equal(new byte[] { 255, 0, 0, 255 }, frame.Pixels[..4].ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void Native_bgra_frames_keep_size_colour_and_stream_time()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -205,7 +205,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.InRange(second.PresentationMilliseconds!.Value - first.PresentationMilliseconds!.Value, 99, 101);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Cropped_native_video_respects_plane_offsets_and_rows()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -216,7 +216,7 @@ public sealed class GStreamerScreenSourceTests
             Assert.Equal(new byte[] { 0, 0, 255, 255 }, frame.Pixels.Slice(offset, 4).ToArray());
     }
 
-    [Fact]
+    [LinuxFact]
     public void Unsupported_region_and_invalid_pipeline_report_actionable_errors()
     {
         using var source = GStreamerScreenSource.OpenTestSource(
@@ -226,7 +226,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Throws<ScreenCaptureException>(() => GStreamerScreenSource.OpenTestSource("screentogif-missing-source"));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Native_eos_is_an_error_and_disposal_is_repeatable()
     {
         var source = GStreamerScreenSource.OpenTestSource(
@@ -238,7 +238,7 @@ public sealed class GStreamerScreenSourceTests
         Assert.Throws<ObjectDisposedException>(() => source.Capture(new PixelRect(0, 0, 32, 24), false));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Changing_native_content_is_copied_before_the_sample_is_released()
     {
         using var source = GStreamerScreenSource.OpenTestSource(

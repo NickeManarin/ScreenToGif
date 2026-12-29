@@ -19,6 +19,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
     private const double CommandBarHeight = 31;
 
     private readonly X11WindowInputRegion _inputRegion = new();
+    private MacClickThrough? _macClickThrough;
     private readonly DestructiveActionGuard _destructiveActions = new();
 
     private RecordingLoop? _loop;
@@ -40,7 +41,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
     {
         InitializeComponent();
 
-        ModeSelector.ItemsSource = CaptureModeChoice.All;
+        ModeSelector.ItemsSource = CaptureModeChoice.All.Where(item => HasX11Pointer || item.Mode != RecorderCaptureMode.Interaction).ToArray();
         SeedFieldsFromSettings();
         _status = RecordingSession.IdleStatus(SelectedMode);
 
@@ -65,6 +66,9 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
 
     private bool IsRecordingUnderWay => _loop is not null;
 
+    /// <summary>Window picking, cursor following and capture on click are only written for X11.</summary>
+    private bool HasX11Pointer => !_wayland && !OperatingSystem.IsMacOS();
+
     // ---- Lifecycle -------------------------------------------------------------------------
 
     private void RecorderOpened(object? sender, EventArgs e)
@@ -84,6 +88,14 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             WaylandInfo.IsVisible = true;
             CaptureWidthInput.Value = CaptureHeightInput.Value = null;
             UpdateWaylandSourcePrompt();
+        }
+        else if (OperatingSystem.IsMacOSVersionAtLeast(14))
+        {
+            _macClickThrough = new MacClickThrough(TryGetPlatformHandle()!.Handle, () =>
+            {
+                var origin = CaptureViewport.PointToScreen(default);
+                return new Rect(new Point(origin.X, origin.Y), CaptureViewport.Bounds.Size);
+            });
         }
         else if (!X11ScreenSource.IsSupportedSession(TryGetPlatformHandle()?.HandleDescriptor,
                      Environment.GetEnvironmentVariable("XDG_SESSION_TYPE")))
@@ -141,6 +153,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         _preparationCancellation?.Cancel();
         if (_picker is { HasExited: false }) _picker.Kill();
         _inputRegion.Dispose();
+        _macClickThrough?.Dispose();
         await TearDownRecordingAsync();
     }
 
@@ -274,7 +287,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         _suppressFieldSync = true;
         try
         {
-            ModeSelector.SelectedItem = CaptureModeChoice.For(_wayland && settings.RecorderCaptureMode == RecorderCaptureMode.Interaction
+            ModeSelector.SelectedItem = CaptureModeChoice.For(!HasX11Pointer && settings.RecorderCaptureMode == RecorderCaptureMode.Interaction
                 ? RecorderCaptureMode.PerSecond : settings.RecorderCaptureMode);
             FrequencyInput.Value = settings.RecorderFramesPerSecond;
         }
@@ -325,7 +338,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             }
             else
             {
-                source = new X11ScreenSource();
+                source = OperatingSystem.IsMacOS() ? new MacScreenSource() : new X11ScreenSource();
                 clock = new StopwatchRecordingClock();
             }
             cancellation.Token.ThrowIfCancellationRequested();
@@ -333,7 +346,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             writer = new PngFrameWriter(workspace.CreateBatch(EditorArtifactKind.Recordings));
             var session = new RecordingSession(source, writer, clock, settings, () => _region);
             _loop = new RecordingLoop(session, OnStatusChanged, OnRecordingFailed);
-            _follow = !_wayland && LinuxSettings.Current.FollowCursor;
+            _follow = HasX11Pointer && LinuxSettings.Current.FollowCursor;
             if (_follow || settings.Mode == RecorderCaptureMode.Interaction)
             {
                 _pointer = new X11ScreenSource();
@@ -491,7 +504,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
 
         // Size is fixed once a recording starts; frequency re-opens while paused, as on Windows.
         var idle = !recording || _status.CanChangeRegion;
-        SnapWindowButton.IsEnabled = !_wayland && !_sessionUnavailable && !recording && !preparing && _picker == null;
+        SnapWindowButton.IsEnabled = HasX11Pointer && !_sessionUnavailable && !recording && !preparing && _picker == null;
         ModeSelector.IsEnabled = idle && !preparing;
         OptionsButton.IsEnabled = !preparing;
         CaptureWidthInput.IsEnabled = idle && !_wayland;

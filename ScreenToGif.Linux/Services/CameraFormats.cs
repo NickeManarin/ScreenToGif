@@ -3,7 +3,8 @@ using System.Text.RegularExpressions;
 namespace ScreenToGif.Linux.Services;
 
 /// <summary>One capture mode a camera offers: an FFmpeg <c>-input_format</c> name at one frame size.</summary>
-public sealed record CameraCaptureFormat(string InputFormat, bool IsCompressed, int Width, int Height)
+/// <param name="FrameRate">The rate the camera must be opened at, where the system insists on an exact one.</param>
+public sealed record CameraCaptureFormat(string InputFormat, bool IsCompressed, int Width, int Height, double? FrameRate = null)
 {
     public string SizeArgument => $"{Width}x{Height}";
 

@@ -123,6 +123,8 @@ public sealed record WebcamStatus(
 
         if (Mentions(text, "Device or resource busy"))
             return $"{devicePath} is in use by another application. Close it, then press Refresh.";
+        if (Mentions(text, "Failed to create AV capture input device"))
+            return $"macOS has not allowed {devicePath}. Allow the camera in System Settings, Privacy & Security, then press Refresh.";
         if (Mentions(text, "Permission denied") || Mentions(text, "Operation not permitted"))
             return $"This account may not open {devicePath}. Add it to the '{DeviceGroupName}' group, sign in again, then press Refresh.";
         if (Mentions(text, "No such file or directory") || Mentions(text, "No such device"))

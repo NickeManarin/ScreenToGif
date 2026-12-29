@@ -178,8 +178,11 @@ public sealed class LinuxParityTests : IDisposable
         Assert.All(original.Pixels, pixel => Assert.Equal(SKColors.Red, pixel));
     }
 
+    // Homebrew's standard FFmpeg has no WebP encoder.
+    [LinuxFact]
+    public Task WebP_export_preserves_frames_and_timing() => Export_preserves_frames_and_timing("webp");
+
     [Theory]
-    [InlineData("webp")]
     [InlineData("mkv")]
     [InlineData("avi")]
     [InlineData("mov")]

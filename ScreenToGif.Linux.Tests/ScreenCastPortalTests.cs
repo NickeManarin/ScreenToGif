@@ -8,7 +8,7 @@ namespace ScreenToGif.Linux.Tests;
 
 public sealed class ScreenCastPortalTests
 {
-    [Fact]
+    [LinuxFact]
     public async Task Source_reuse_requires_approval_rotates_grants_and_forgets_the_source()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -65,7 +65,7 @@ public sealed class ScreenCastPortalTests
         Assert.False(tokens.HasToken);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Persistent_sessions_register_the_app_and_rotate_the_single_use_token()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -79,7 +79,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal("next-opaque-token", session.RestoreToken);
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData("org.freedesktop.DBus.Error.UnknownInterface")]
     [InlineData("org.freedesktop.DBus.Error.UnknownMethod")]
     [InlineData("org.freedesktop.portal.Error.InvalidArgument")]
@@ -96,7 +96,7 @@ public sealed class ScreenCastPortalTests
         Assert.Null(portal.ReceivedRestoreToken);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Unexpected_registration_failure_releases_the_connection()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -106,7 +106,7 @@ public sealed class ScreenCastPortalTests
         await portal.AssertClientGoneAsync();
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData(false, 5u)]
     [InlineData(true, 3u)]
     public async Task Disabled_or_unsupported_persistence_never_sends_a_restore_token(bool remember, uint version)
@@ -121,7 +121,7 @@ public sealed class ScreenCastPortalTests
         Assert.Null(session.RestoreToken);
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task Cancellation_during_registration_rejects_late_success_and_failure(bool fail)
@@ -147,7 +147,7 @@ public sealed class ScreenCastPortalTests
     public void Session_capability_never_mistakes_XWayland_for_X11(string? sessionType, string descriptor, bool expected) =>
         Assert.Equal(expected, WaylandScreenSource.IsWaylandSession(sessionType, descriptor));
 
-    [Theory]
+    [LinuxTheory]
     [InlineData(false, 1u)]
     [InlineData(true, 2u)]
     public async Task A_session_parses_streams_and_releases_its_connection_and_remote(bool cursor, uint expectedMode)
@@ -165,7 +165,7 @@ public sealed class ScreenCastPortalTests
         await portal.AssertClientGoneAsync();
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData(1u)]
     [InlineData(2u)]
     public async Task Consent_cancel_and_decline_allow_a_new_session(uint response)
@@ -181,7 +181,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal(42u, retry.NodeId);
     }
 
-    [Theory]
+    [LinuxTheory]
     [InlineData("GetAll", false)]
     [InlineData("GetAll", true)]
     [InlineData("CreateSession", false)]
@@ -211,7 +211,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal(42u, retry.NodeId);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Cancellation_before_connect_does_not_open_a_session()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -222,7 +222,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal(0, portal.RequestCount);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Portal_restart_while_waiting_for_consent_fails_and_allows_retry()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -238,7 +238,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal(42u, retry.NodeId);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Session_closed_signals_are_seen_even_after_start()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -249,7 +249,7 @@ public sealed class ScreenCastPortalTests
         Assert.True(session.IsClosed);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Missing_cursor_capability_is_actionable_and_does_not_start_a_session()
     {
         await using var portal = await TestPortal.StartAsync();
@@ -260,7 +260,7 @@ public sealed class ScreenCastPortalTests
         Assert.Equal(0, portal.RequestCount);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Metadata_only_cursor_mode_does_not_suggest_an_unsupported_setting()
     {
         await using var portal = await TestPortal.StartAsync();

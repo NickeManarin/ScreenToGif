@@ -49,7 +49,7 @@
         <Border x:Name="CommandBar" Grid.Row="1" Container.Sizing="Width" Background="#25272A" BorderBrush="#555A60" BorderThickness="1,1,1,0">
             <Grid Height="31" Margin="6,0" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <Button x:Name="SnapWindowButton" Classes="capture-tool" Click="SnapWindowClick" ToolTip.Tip="Select an X11 window to record.">
+                    <Button x:Name="SnapWindowButton" Classes="capture-tool" Click="SnapWindowClick" ToolTip.Tip="{OnPlatform 'Select an X11 window to record.', macOS='Selecting a window is not available on macOS yet.'}">
                         <icons:WindowsIcon Kind="Crosshair" Width="20" Height="20" />
                     </Button>
                     <Button x:Name="OptionsButton" Classes="capture-tool" Click="OptionsClick"
