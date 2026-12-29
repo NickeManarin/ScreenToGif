@@ -22,7 +22,7 @@ cd "$project_root"
 XDG_CONFIG_HOME="$scratch/config" \
 SCREENTOGIF_DESKTOP_SMOKE=1 \
 SCREENTOGIF_DESKTOP_SCREENSHOT_DIR="$evidence" \
-dotnet test ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj --no-restore \
+dotnet test ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj \
     --filter FullyQualifiedName~DesktopWindowSmokeTests \
     --logger 'trx;LogFileName=desktop.trx' --results-directory "$evidence"
 

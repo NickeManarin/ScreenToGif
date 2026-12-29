@@ -28,6 +28,6 @@ XDG_CONFIG_HOME="$config" \
 SCREENTOGIF_WAYLAND_RECORDING_SMOKE=1 \
 SCREENTOGIF_WAYLAND_SOURCE_SCRIPT="$project_root/ScreenToGif.Linux/scripts/wayland-test-source.py" \
 SCREENTOGIF_DESKTOP_SCREENSHOT_DIR="$evidence" \
-dotnet test ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj --no-restore \
+dotnet test ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj \
     --filter FullyQualifiedName~Native_Wayland_source_records_into_editor \
     --logger 'trx;LogFileName=wayland.trx' --results-directory "$evidence"
