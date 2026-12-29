@@ -15,6 +15,8 @@ internal static class Program
     public static void Main(string[] args)
     {
         LinuxSettings.ApplyEnvironment();
+        if (OperatingSystem.IsMacOS())
+            Environment.SetEnvironmentVariable("PATH", FfmpegTool.WithMacToolFolders(Environment.GetEnvironmentVariable("PATH")));
         if (LinuxSettings.Current.RemoveOldProjects)
             ProjectArchive.ScavengeStaleWorkspaces(LinuxSettings.Current.ProjectRetentionDays);
         if (args.Any(arg => arg is "--help" or "-h"))

@@ -7,7 +7,7 @@ TEST_PROJECT := ../ScreenToGif.Linux.Tests/ScreenToGif.Linux.Tests.csproj
 PUBLISH_DIR := ../artifacts/linux/$(CONFIGURATION)
 APP := $(CURDIR)/$(PUBLISH_DIR)/ScreenToGif.Linux
 
-.PHONY: all restore build test run editor publish install-desktop deb deb-test clean
+.PHONY: all restore build test run editor publish install-desktop deb deb-test app clean
 
 all: build
 
@@ -37,6 +37,9 @@ deb:
 
 deb-test: deb
 	./scripts/test-deb.sh
+
+app:
+	DOTNET="$(DOTNET)" ./scripts/build-mac-app.sh
 
 clean:
 	$(DOTNET) clean $(SOLUTION) --configuration $(CONFIGURATION)

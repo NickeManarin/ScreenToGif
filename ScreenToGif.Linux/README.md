@@ -62,7 +62,9 @@ dotnet run --project ScreenToGif.Linux/ScreenToGif.Linux.csproj --no-build -- --
 
 ### macOS
 
-The same project runs on macOS 14 or later with the .NET SDK and FFmpeg installed (`brew install ffmpeg`). The editor and all three recorders work; starting at sign-in does not yet. The first recording asks for Screen Recording permission, and macOS may then ask again to let the app record without its window picker. A packaged app must declare `NSCameraUsageDescription`, or macOS blocks the camera. The X11, Wayland and D-Bus tests need Linux and are skipped on macOS.
+The same project runs on macOS 14 or later with the .NET SDK and FFmpeg installed (`brew install ffmpeg`). The editor and all three recorders work. Starting at sign-in, window picking, cursor following, capture on click and Gifski are not available yet, and WebP export needs an FFmpeg build with `libwebp`, which Homebrew's standard one leaves out. The first recording asks for Screen Recording permission, and macOS may then ask again to let the app record without its window picker. The X11, Wayland and D-Bus tests need Linux and are skipped on macOS.
+
+`make app` builds `ScreenToGif.app` and a disk image under `artifacts/macos`, with .NET included; FFmpeg is still installed separately. `ARCH=x64 make app` builds for Intel Macs. The result is signed for local use only, so a release needs a Developer ID signature and notarization. Set `SIGN_IDENTITY` to a certificate from `security find-identity -v -p codesigning` to keep the recording permissions between builds.
 
 ### Make shortcuts
 
