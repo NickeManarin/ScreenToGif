@@ -19,24 +19,30 @@ internal sealed class WaylandScreenSource : IScreenSource, IRecordingClock
         string.Equals(sessionType, "wayland", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(handleDescriptor, "Wayland", StringComparison.OrdinalIgnoreCase);
 
-    internal static async Task<WaylandScreenSource> OpenAsync(string parentWindow, RecordingSettings settings,
-        CancellationToken cancellationToken)
+    internal static Task<WaylandScreenSource> OpenAsync(string parentWindow, RecordingSettings settings,
+        CancellationToken cancellationToken) =>
+        OpenSessionAsync(() => WaylandSourceReusePolicy.IsAllowed, new ScreenCastRestoreTokenStore(),
+            (remember, token) => ScreenCastPortalSession.OpenAsync(parentWindow, settings.ShowCursor, cancellationToken,
+                rememberSource: remember, restoreToken: token),
+            portal => GStreamerScreenSource.OpenPipeWire(portal.RemoteFd, portal.NodeId, portal.Serial,
+                settings.Mode == RecorderCaptureMode.Manual ? 100 : settings.CaptureIntervalMilliseconds, cancellationToken),
+            cancellationToken);
+
+    internal static async Task<WaylandScreenSource> OpenSessionAsync(Func<bool> reuseAllowed,
+        ScreenCastRestoreTokenStore tokens, Func<bool, string?, Task<ScreenCastPortalSession>> openPortal,
+        Func<ScreenCastPortalSession, GStreamerScreenSource> openStream, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var remember = WaylandSourceReusePolicy.IsAllowed;
-        var tokens = new ScreenCastRestoreTokenStore();
-        var restoreToken = remember ? tokens.Take() : null;
-        var portal = await ScreenCastPortalSession.OpenAsync(parentWindow, settings.ShowCursor, cancellationToken,
-            rememberSource: remember, restoreToken: restoreToken);
+        var remember = reuseAllowed();
+        var portal = await openPortal(remember, remember ? tokens.Take() : null);
         GStreamerScreenSource? stream = null;
         try
         {
-            stream = await Task.Run(() => GStreamerScreenSource.OpenPipeWire(portal.RemoteFd, portal.NodeId,
-                portal.Serial, settings.Mode == RecorderCaptureMode.Manual ? 100 : settings.CaptureIntervalMilliseconds, cancellationToken), CancellationToken.None);
+            stream = await Task.Run(() => openStream(portal), CancellationToken.None);
             cancellationToken.ThrowIfCancellationRequested();
             if (portal.IsClosed)
                 throw new ScreenCaptureException("Screen sharing ended before recording started. Choose the source again.");
-            if (remember && WaylandSourceReusePolicy.IsAllowed) tokens.Save(portal.RestoreToken);
+            if (remember && reuseAllowed()) tokens.Save(portal.RestoreToken);
             return new WaylandScreenSource(portal, stream);
         }
         catch
