@@ -117,6 +117,10 @@ public sealed class LinuxParityTests : IDisposable
         using var archive = ZipFile.OpenRead(output);
         Assert.Equal(["Project.json", "0.png", "1.png"], archive.Entries.Select(e => e.FullName));
         using var manifest = JsonDocument.Parse(archive.GetEntry("Project.json")!.Open());
+        var date = manifest.RootElement.GetProperty("CreationDate").GetRawText();
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(date));
+        var serializer = new System.Runtime.Serialization.Json.DataContractJsonSerializer(typeof(DateTime));
+        Assert.True(Assert.IsType<DateTime>(serializer.ReadObject(stream)) > DateTime.UnixEpoch);
         Assert.Equal(130, manifest.RootElement.GetProperty("Frames")[0].GetProperty("Delay").GetInt32());
         using var second = await ProjectArchive.LoadAsync(output);
         Assert.Equal([130, 70], second.Frames.Select(f => f.DelayMs));
