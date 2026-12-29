@@ -5,6 +5,10 @@ namespace ScreenToGif.Linux.Services;
 public sealed record CameraDevice(string DevicePath, string Name, string? StableId = null)
 {
     public string PreferenceKey => StableId ?? DevicePath;
+
+    /// <summary>What messages call it: a macOS camera has a number where a Linux one has a path.</summary>
+    public string Label => OperatingSystem.IsMacOS() ? Name : DevicePath;
+
     public override string ToString() => Name;
 }
 
