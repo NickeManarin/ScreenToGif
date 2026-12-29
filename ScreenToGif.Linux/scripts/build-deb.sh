@@ -76,8 +76,9 @@ EOF
 strip --strip-unneeded "$stage/usr/lib/screentogif/libSkiaSharp.so" "$stage/usr/lib/screentogif/libHarfBuzzSharp.so"
 mkdir -p "$stage/usr/share/lintian/overrides"
 cat > "$stage/usr/share/lintian/overrides/screentogif" <<'EOF'
-# The self-contained .NET runtime ships its own compression implementation with zlib.
+# The self-contained .NET runtime bundles zlib-ng and Zstandard in its native compression library.
 screentogif: embedded-library zlib *usr/lib/screentogif/libSystem.IO.Compression.Native.so*
+screentogif: embedded-library libzstd *usr/lib/screentogif/libSystem.IO.Compression.Native.so*
 # Avalonia's upstream SkiaSharp native asset embeds freetype for font rendering.
 screentogif: embedded-library freetype *usr/lib/screentogif/libSkiaSharp.so*
 # Avalonia's upstream SkiaSharp native asset embeds libjpeg for image decoding.
@@ -94,7 +95,7 @@ Priority: optional
 Maintainer: Nicke Manarin <nicke@outlook.com.br>
 Homepage: https://nicke.tech/screentogif
 Installed-Size: $(du -sk "$stage/usr" | cut -f1)
-Recommends: gstreamer1.0-pipewire, gstreamer1.0-gl, gstreamer1.0-plugins-base, libgstreamer-plugins-base1.0-0, xdg-desktop-portal, pkexec | policykit-1
+Recommends: x11-utils, gstreamer1.0-pipewire, gstreamer1.0-gl, gstreamer1.0-plugins-base, libgstreamer-plugins-base1.0-0, xdg-desktop-portal, pkexec | policykit-1
 Depends: ffmpeg, libc6 (>= 2.35), libgcc-s1, libstdc++6, zlib1g, libicu78 | libicu76 | libicu74 | libicu72 | libicu70, libssl3t64 | libssl3, libfontconfig1, libfreetype6, libx11-6, libx11-xcb1, libxcb1, libxext6, libxfixes3, libxrender1, libice6, libsm6
 Description: Screen, webcam and sketchboard recorder, with integrated editor
  Records and edits animated images and videos. Includes the .NET runtime.

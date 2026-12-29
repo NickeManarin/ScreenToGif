@@ -73,12 +73,17 @@ while IFS= read -r -d '' file; do
     fi
 done < <(find /usr/lib/screentogif -type f -print0)
 while IFS= read -r library; do
+    # Gifski is loaded only when the user selects the optional encoder.
+    [ "$library" != libgifski.so ] || continue
     [ "$library" != libc ] || library=libc.so.6
     /sbin/ldconfig -p | awk -v name="$library" '$1 == name {found=1} END {exit !found}' || {
         echo "Missing DllImport library: $library" >&2
         false
     }
 done <<< "$APP_LIBRARIES"
+
+step='X11 window picker'
+command -v xwininfo
 
 step='command-line help'
 screentogif --help > /tmp/help.log 2>&1
