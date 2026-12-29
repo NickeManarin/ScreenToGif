@@ -126,6 +126,22 @@ public sealed class BoardRecordingSessionTests : IDisposable
     }
 
     [Fact]
+    public void TimeSpentSavingAFrameIsTakenOffTheWaitForTheNextOne()
+    {
+        var (session, clock, _, _) = Create(fps: 10);
+        session.Start();
+        Assert.Equal(100, session.MillisecondsUntilNextFrame);
+
+        clock.ElapsedMilliseconds = 100;
+        session.Tick();
+        clock.ElapsedMilliseconds = 130;
+        Assert.Equal(70, session.MillisecondsUntilNextFrame);
+
+        clock.ElapsedMilliseconds = 260;
+        Assert.Equal(1, session.MillisecondsUntilNextFrame);
+    }
+
+    [Fact]
     public void ResumingRestartsTheGapMeasurementSoAPauseIsNotBilledToTheNextFrame()
     {
         var (session, clock, _, _) = Create(fps: 10);

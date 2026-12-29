@@ -97,6 +97,11 @@ public sealed class BoardRecordingSession(
     /// <summary>The gap the timer schedules between frames, fixed when the recording starts.</summary>
     public int IntervalMs { get; private set; }
 
+    /// <summary>How long to wait for the next frame, less the time already spent saving the last one.</summary>
+    public int MillisecondsUntilNextFrame => _nextFrameStartsTheClock
+        ? IntervalMs
+        : (int)Math.Max(1, IntervalMs - (clock.ElapsedMilliseconds - _lastTickMs));
+
     /// <summary>The most frames the editor can still save at this recording's frame size.</summary>
     public int FrameLimit { get; private set; }
 
