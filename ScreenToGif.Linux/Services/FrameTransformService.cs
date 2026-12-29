@@ -68,7 +68,7 @@ public sealed class FrameTransformService(IFfmpegTool ffmpeg)
         }
         catch
         {
-            TryDelete(operationPath);
+            EditorWorkspace.TryDeleteDirectory(operationPath);
             throw;
         }
     }
@@ -132,15 +132,4 @@ public sealed class FrameTransformService(IFfmpegTool ffmpeg)
         FrameTransformKind.Shadow => "pad=iw+16:ih+16:0:0:color=#555555",
         _ => throw new ArgumentOutOfRangeException(nameof(request))
     };
-
-    private static void TryDelete(string path)
-    {
-        try
-        {
-            if (Directory.Exists(path))
-                Directory.Delete(path, recursive: true);
-        }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
-    }
 }

@@ -82,7 +82,7 @@ public sealed class FrameTransitionService(IFfmpegTool ffmpeg)
         {
             foreach (var frame in frames)
                 frame.Dispose();
-            TryDelete(operationPath);
+            EditorWorkspace.TryDeleteDirectory(operationPath);
             throw;
         }
     }
@@ -98,16 +98,5 @@ public sealed class FrameTransitionService(IFfmpegTool ffmpeg)
         if (parts.Length != 2 || !int.TryParse(parts[0], out var width) || !int.TryParse(parts[1], out var height))
             throw new InvalidDataException("Could not read frame dimensions.");
         return (width, height);
-    }
-
-    private static void TryDelete(string path)
-    {
-        try
-        {
-            if (Directory.Exists(path))
-                Directory.Delete(path, recursive: true);
-        }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
     }
 }

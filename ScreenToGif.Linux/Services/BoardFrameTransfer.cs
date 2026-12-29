@@ -41,13 +41,7 @@ public static class BoardFrameTransfer
         {
             foreach (var copy in copies)
                 copy.Dispose();
-            try
-            {
-                Directory.Delete(batch, recursive: true);
-            }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-
+            EditorWorkspace.TryDeleteDirectory(batch);
             throw;
         }
 

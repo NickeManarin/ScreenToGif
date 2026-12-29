@@ -80,7 +80,7 @@ public sealed class FfmpegExporter
                 // Cleanup is best-effort; the GUID path cannot collide with a later export.
             }
 
-            TryDeleteDirectory(prepared.DirectoryPath);
+            EditorWorkspace.TryDeleteDirectory(prepared.DirectoryPath);
         }
     }
 
@@ -135,7 +135,7 @@ public sealed class FfmpegExporter
         }
         catch
         {
-            TryDeleteDirectory(directory);
+            EditorWorkspace.TryDeleteDirectory(directory);
             throw;
         }
     }
@@ -246,19 +246,6 @@ public sealed class FfmpegExporter
             default:
                 throw new NotSupportedException("The Linux editor currently exports GIF, APNG, MP4, and WebM.");
         }
-    }
-
-    private static void TryDeleteDirectory(string? path)
-    {
-        if (path is null)
-            return;
-        try
-        {
-            if (Directory.Exists(path))
-                Directory.Delete(path, recursive: true);
-        }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
     }
 
     private sealed record FrameMediaInfo(int Width, int Height, string PixelFormat);

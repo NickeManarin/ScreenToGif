@@ -16,8 +16,8 @@ public enum EditorArtifactKind
 /// <summary>Owns one editor workspace and the lifetime of every generated artifact batch.</summary>
 public sealed class EditorWorkspace : IDisposable
 {
-    private const string WorkspaceRootName = "screentogif-linux";
-    private const string OwnerFileName = ".owner";
+    internal const string WorkspaceRootName = "screentogif-linux";
+    internal const string OwnerFileName = ".owner";
     private bool _disposed;
 
     private EditorWorkspace(string rootPath)
@@ -31,7 +31,7 @@ public sealed class EditorWorkspace : IDisposable
         }
         catch
         {
-            ProjectArchive.TryDeleteWorkspace(RootPath);
+            TryDeleteDirectory(RootPath);
             throw;
         }
     }
@@ -105,7 +105,7 @@ public sealed class EditorWorkspace : IDisposable
         if (_disposed)
             return;
         _disposed = true;
-        ProjectArchive.TryDeleteWorkspace(RootPath);
+        TryDeleteDirectory(RootPath);
     }
 
     /// <summary>
@@ -124,6 +124,19 @@ public sealed class EditorWorkspace : IDisposable
         EditorArtifactKind.Recordings => "recordings",
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
+
+    internal static void TryDeleteDirectory(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Directory.Exists(path))
+            return;
+
+        try
+        {
+            Directory.Delete(path, recursive: true);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
 
     private static void TryDeleteFile(string path)
     {
