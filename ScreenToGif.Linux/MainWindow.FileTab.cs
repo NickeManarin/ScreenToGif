@@ -295,22 +295,6 @@ public partial class MainWindow
         });
     }
 
-    /// <summary>
-    /// Opens a recording this editor did not create, taking ownership of its workspace and frames.
-    /// The recorder has already closed by the time this runs, so there is nothing to confirm.
-    /// </summary>
-    internal async Task OpenRecordingAsync(LoadedProject recording, CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(recording);
-
-        var frameCount = recording.Frames.Count;
-        await ReplaceActiveProjectAsync(recording, cancellationToken);
-        MarkClean();
-        SetStatus(frameCount == 1
-            ? "Opened 1 recorded frame."
-            : $"Opened {frameCount} recorded frames.");
-    }
-
     private async Task OpenProjectPathAsync(string path)
     {
         if (!await ConfirmProjectReplacementAsync($"open {Path.GetFileName(path)}"))

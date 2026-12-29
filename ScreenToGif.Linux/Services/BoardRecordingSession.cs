@@ -36,7 +36,7 @@ public sealed class BoardRecording : IDisposable
     {
         try
         {
-            _framesPath = workspace.CreateBatch(EditorArtifactKind.Frames);
+            _framesPath = workspace.CreateBatch(EditorArtifactKind.Recordings);
         }
         catch
         {

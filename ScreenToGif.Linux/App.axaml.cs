@@ -153,12 +153,6 @@ public partial class App : Application, ICaptureShellHost
     }
 
     /// <summary>
-    /// Closes StartUp for good once a shell has handed its result to an editor window itself, so the
-    /// application does not end and StartUp does not reappear behind the editor.
-    /// </summary>
-    public void CloseStartup() => StartupWindows.FirstOrDefault()?.CloseForEditor();
-
-    /// <summary>
     /// Opens the editor on a capture shell's recording and closes StartUp behind it, the way choosing
     /// Editor from StartUp does. Reports its own failures rather than throwing, because it runs from a
     /// window-closed notification.
@@ -311,16 +305,6 @@ public partial class App : Application, ICaptureShellHost
 
         options.Show();
         return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Makes a window the application's main window, for a window that opened from a capture shell
-    /// rather than from Startup.
-    /// </summary>
-    internal void AdoptEditor(Window editor)
-    {
-        if (Desktop is not null)
-            Desktop.MainWindow = editor;
     }
 
     internal void HandleWindowClosed()

@@ -75,8 +75,7 @@ public sealed partial class DesktopWindowSmokeTests
                 Frames = frames.Length, Colors = colors, DelaysMs = frames.Select(frame => frame.DelayMs),
                 Result = "Owned X11 window, Recorder pause/resume/Stop, Editor and decoded APNG pixels/timing verified"
             }, new JsonSerializerOptions { WriteIndented = true }));
-            await Ui(editor.Close);
-            await UntilAsync(() => Desktop.Windows.OfType<StartupWindow>().Count(window => window.IsVisible) == 1);
+            await CheckUnsavedRecordingCloseAsync(editor);
         }
         finally
         {

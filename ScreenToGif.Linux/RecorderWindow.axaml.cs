@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using ScreenToGif.Linux.Models;
 using ScreenToGif.Linux.Services;
 using ScreenToGif.Linux.Services.Capture;
 
@@ -24,6 +23,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
 
     private RecordingLoop? _loop;
     private EditorWorkspace? _workspace;
+    private LoadedProject? _recording;
     private RecordingStatus _status;
     private PixelRect _region = new(0, 0, RecorderRegion.MinimumSide, RecorderRegion.MinimumSide);
     private bool _inputRegionUpdateQueued;
@@ -58,7 +58,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
     }
 
     /// <inheritdoc />
-    public bool HandedOffToEditor { get; private set; }
+    public LoadedProject? TakeRecording() => Interlocked.Exchange(ref _recording, null);
 
     private RecorderCaptureMode SelectedMode =>
         (ModeSelector.SelectedItem as CaptureModeChoice)?.Mode ?? RecorderCaptureMode.PerSecond;
@@ -205,7 +205,13 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
                 return;
             }
 
-            await HandOffToEditorAsync(frames);
+            if (_workspace is null)
+                return;
+
+            _recording = new LoadedProject(_workspace, frames);
+            _workspace = null;
+            _allowClose = true;
+            Close();
         }
         catch (ScreenCaptureException exception)
         {
@@ -374,47 +380,6 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             PreStartSeconds = settings.RecorderPreStartSeconds,
             ManualPlaybackDelayMs = settings.RecorderManualPlaybackDelayMs
         };
-    }
-
-    private async Task HandOffToEditorAsync(IReadOnlyList<EditorFrame> frames)
-    {
-        var workspace = _workspace;
-        if (workspace is null)
-            return;
-
-        // Ownership moves to the project, and from there to the editor; the recorder keeps neither.
-        _workspace = null;
-        var project = new LoadedProject(workspace, frames);
-
-        MainWindow? editor = null;
-        var failure = await RecordingHandOff.TransferAsync(project, async handedOver =>
-        {
-            var window = new MainWindow();
-            editor = window;
-            window.Closed += (_, _) => App.CurrentApp?.HandleWindowClosed();
-            window.Show();
-            await window.OpenRecordingAsync(handedOver);
-
-            // Adopting is part of taking ownership: the app has to know which window now holds the
-            // recording before the recorder stops being the one that would clean it up.
-            App.CurrentApp?.AdoptEditor(window);
-        });
-
-        if (failure is not null)
-        {
-            // The recording is already gone; the window that would have shown it is not.
-            editor?.Close();
-            await DisposeLoopAsync();
-            ReturnToIdle();
-            await ShowFailureAsync("The recording could not be opened in the editor", failure.Message);
-            RenderCommands();
-            return;
-        }
-
-        HandedOffToEditor = true;
-        await DisposeLoopAsync();
-        _allowClose = true;
-        Close();
     }
 
     /// <summary>Ends any recording in progress and deletes whatever it had captured.</summary>

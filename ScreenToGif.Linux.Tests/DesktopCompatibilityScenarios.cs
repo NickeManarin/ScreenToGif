@@ -440,33 +440,12 @@ public sealed partial class DesktopWindowSmokeTests
         await operation.WaitAsync(TimeSpan.FromSeconds(20));
         await UntilAsync(() => Desktop.Windows.OfType<StartupWindow>().Count(window => window.IsVisible) == 1);
 
-        // This route creates an editor directly from a capture result rather than from StartUp.
         var archive = Path.Combine(Environment.GetEnvironmentVariable("SCREENTOGIF_DESKTOP_SCREENSHOT_DIR")!, "recording.stg-linux");
-        using var project = await ProjectArchive.LoadAsync(archive);
-        // The screen recorder constructs an editor and adopts it after opening its recording.
-        var directEditor = await Ui(() => new MainWindow());
-        await Ui(directEditor.Show);
-        await Ui(() => directEditor.OpenRecordingAsync(project)).Unwrap();
-        await Ui(() => app.AdoptEditor(directEditor));
-        await Ui(app.CloseStartup);
-        await Ui(directEditor.Close);
-        await UntilAsync(() => Desktop.Windows.OfType<StartupWindow>().Count(window => window.IsVisible) == 1);
-
         using var capturedProject = await ProjectArchive.LoadAsync(archive);
         await Ui(() => Assert.True(app.AdoptRecording(capturedProject, CaptureShellAdoption.ReplaceProject)));
         var capturedEditor = await Ui(() => Desktop.Windows.OfType<MainWindow>().Single());
         await UntilAsync(() => capturedEditor.FindControl<ListBox>("FrameListBox")!.ItemCount > 0);
-        await LinuxSettings.UpdateAsync(settings => settings.AskBeforeCloseEditor = true);
-        await Ui(capturedEditor.Close);
-        await UntilAsync(() => Desktop.Windows.OfType<ConfirmDialog>().Any());
-        var prompt = await Ui(() => Desktop.Windows.OfType<ConfirmDialog>().Single());
-        await CaptureAsync(prompt, "editor-close-confirmation");
-        await Ui(() => Click(prompt.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "Cancel"))));
-        Assert.True(await Ui(() => capturedEditor.IsVisible));
-        Assert.True(await Ui(() => capturedEditor.FindControl<ListBox>("FrameListBox")!.ItemCount > 0));
-        await LinuxSettings.UpdateAsync(settings => settings.AskBeforeCloseEditor = false);
-        await Ui(capturedEditor.Close);
-        await UntilAsync(() => Desktop.Windows.OfType<StartupWindow>().Count(window => window.IsVisible) == 1);
+        await CheckUnsavedRecordingCloseAsync(capturedEditor);
         var startupCountAtExit = -1;
         await Ui(() =>
         {
@@ -478,6 +457,21 @@ public sealed partial class DesktopWindowSmokeTests
             app.ExitApplication();
         });
         Assert.Equal(0, startupCountAtExit);
+    }
+
+    private static async Task CheckUnsavedRecordingCloseAsync(MainWindow editor)
+    {
+        await LinuxSettings.UpdateAsync(settings => settings.AskBeforeCloseEditor = true);
+        await Ui(editor.Close);
+        await UntilAsync(() => Desktop.Windows.OfType<ConfirmDialog>().Any());
+        var prompt = await Ui(() => Desktop.Windows.OfType<ConfirmDialog>().Single());
+        await CaptureAsync(prompt, "editor-close-confirmation");
+        await Ui(() => Click(prompt.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "Cancel"))));
+        Assert.True(await Ui(() => editor.IsVisible));
+        Assert.True(await Ui(() => editor.FindControl<ListBox>("FrameListBox")!.ItemCount > 0));
+        await LinuxSettings.UpdateAsync(settings => settings.AskBeforeCloseEditor = false);
+        await Ui(editor.Close);
+        await UntilAsync(() => Desktop.Windows.OfType<StartupWindow>().Count(window => window.IsVisible) == 1);
     }
 
     private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

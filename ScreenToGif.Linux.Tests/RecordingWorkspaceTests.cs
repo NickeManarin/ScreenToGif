@@ -143,25 +143,14 @@ public sealed class RecordingWorkspaceTests : IDisposable
     }
 
     [Fact]
-    public void An_abandoned_recording_workspace_is_scavenged_once_its_owner_is_gone()
+    public void Abandoned_Board_frames_survive_until_the_retention_period_expires()
     {
-        string abandonedRoot;
-        string recordedFrame;
-
-        using (var workspace = EditorWorkspace.Create())
-        {
-            abandonedRoot = workspace.RootPath;
-            recordedFrame = Path.Combine(workspace.CreateBatch(EditorArtifactKind.Recordings), "000000.png");
-            File.WriteAllText(recordedFrame, "a frame from a recorder that never stopped");
-
-            // Claim the workspace for a process that has long since exited.
-            File.WriteAllText(Path.Combine(abandonedRoot, ".owner"), "1|1");
-        }
-
-        Directory.CreateDirectory(abandonedRoot);
+        using var workspace = EditorWorkspace.Create();
+        using var board = new BoardRecording(workspace);
+        var abandonedRoot = workspace.RootPath;
+        var recordedFrame = board.NextFramePath;
+        File.WriteAllText(recordedFrame, "a frame from a Board recording that never stopped");
         File.WriteAllText(Path.Combine(abandonedRoot, ".owner"), "1|1");
-        Directory.CreateDirectory(Path.GetDirectoryName(recordedFrame)!);
-        File.WriteAllText(recordedFrame, "a frame from a recorder that never stopped");
 
         using var live = EditorWorkspace.Create();
         var liveFrame = Path.Combine(live.CreateBatch(EditorArtifactKind.Recordings), "000000.png");
