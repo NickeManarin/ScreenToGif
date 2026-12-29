@@ -63,6 +63,7 @@ public sealed class LinuxApplicationSettings
     public bool DeleteCacheOnClose { get; set; }
     public bool RemoveOldProjects { get; set; } = true;
     public int ProjectRetentionDays { get; set; } = 5;
+    public Dictionary<string, ExportPreset> ExportPresets { get; set; } = [];
     public string FfmpegPath { get; set; } = "ffmpeg";
     public int WebcamFps { get; set; } = 15;
     public Dictionary<string, CameraResolution> WebcamResolutions { get; set; } = new(StringComparer.Ordinal);
@@ -71,6 +72,12 @@ public sealed class LinuxApplicationSettings
     public RecorderCaptureMode RecorderCaptureMode { get; set; } = RecorderCaptureMode.PerSecond;
     public int RecorderFramesPerSecond { get; set; } = 15;
     public bool RecorderFixedFrameRate { get; set; }
+    public string Language { get; set; } = "";
+    public bool AutoBorder { get; set; }
+    public bool AutoShadow { get; set; }
+    public bool AutoProgress { get; set; }
+    public bool FollowCursor { get; set; }
+    public RecorderShortcuts Shortcuts { get; set; } = new();
     public bool RecorderShowCursor { get; set; } = true;
     public bool RecorderPreStart { get; set; }
     public int RecorderPreStartSeconds { get; set; } = 3;
@@ -123,10 +130,17 @@ public sealed class LinuxApplicationSettings
         DeleteCacheOnClose = DeleteCacheOnClose,
         RemoveOldProjects = RemoveOldProjects,
         ProjectRetentionDays = ProjectRetentionDays,
+        ExportPresets = new(ExportPresets),
         FfmpegPath = FfmpegPath,
         RecorderCaptureMode = RecorderCaptureMode,
         RecorderFramesPerSecond = RecorderFramesPerSecond,
         RecorderFixedFrameRate = RecorderFixedFrameRate,
+        Language = Language,
+        AutoBorder = AutoBorder,
+        AutoShadow = AutoShadow,
+        AutoProgress = AutoProgress,
+        FollowCursor = FollowCursor,
+        Shortcuts = Shortcuts,
         RecorderShowCursor = RecorderShowCursor,
         RecorderPreStart = RecorderPreStart,
         RecorderPreStartSeconds = RecorderPreStartSeconds,
@@ -189,6 +203,12 @@ public sealed class LinuxApplicationSettingsStore
     /// <summary>Brings a value that a hand-edited or outdated file may hold out of range back into it.</summary>
     private static LinuxApplicationSettings Normalize(LinuxApplicationSettings settings)
     {
+        settings.ExportPresets = (settings.ExportPresets ?? [])
+            .Where(pair => pair.Value is { IsValid: true } && !string.IsNullOrWhiteSpace(pair.Key))
+            .ToDictionary();
+        settings.Shortcuts ??= new();
+        try { settings.Shortcuts.Parse(); }
+        catch (InvalidOperationException) { settings.Shortcuts = new(); }
         settings.WebcamFps = Math.Clamp(settings.WebcamFps, WebcamRecordingSession.MinimumFps, WebcamRecordingSession.MaximumFps);
         settings.WebcamResolutions = settings.WebcamResolutions is null
             ? new(StringComparer.Ordinal)

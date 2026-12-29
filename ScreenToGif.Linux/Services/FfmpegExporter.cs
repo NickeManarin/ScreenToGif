@@ -1,5 +1,6 @@
 using ScreenToGif.Linux.Models;
 using System.Globalization;
+using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 
@@ -14,7 +15,8 @@ public sealed class FfmpegExporter
         _ffmpeg = ffmpeg;
     }
 
-    public async Task ExportAsync(IEnumerable<EditorFrame> sourceFrames, string outputPath, CancellationToken cancellationToken = default)
+    public async Task ExportAsync(IEnumerable<EditorFrame> sourceFrames, string outputPath, CancellationToken cancellationToken = default,
+        ExportPreset? preset = null)
     {
         var frames = sourceFrames.ToArray();
 
@@ -28,6 +30,8 @@ public sealed class FfmpegExporter
         }
 
         var extension = Path.GetExtension(outputPath).ToLowerInvariant();
+        if (preset != null && (!preset.IsValid || extension != "." + preset.Extension))
+            throw new InvalidOperationException("Choose a file extension that matches the export preset.");
         if (extension == ".gif" && frames.Any(frame => frame.DelayMs < 10))
             throw new InvalidOperationException("GIF frame delays must be at least 10 ms. Increase the delay or export APNG, MP4, or WebM.");
 
@@ -36,27 +40,47 @@ public sealed class FfmpegExporter
         var stagedOutputPath = Path.Combine(
             outputDirectory,
             $".{Path.GetFileNameWithoutExtension(outputPath)}.{Guid.NewGuid():N}.tmp{Path.GetExtension(outputPath)}");
-        var prepared = await PrepareFramesAsync(frames, extension, cancellationToken);
+        var prepared = extension == ".zip" ? new PreparedExportFrames(frames, null)
+            : await PrepareFramesAsync(frames, extension, cancellationToken);
 
         try
         {
-            var isVideo = extension is ".mp4" or ".webm";
-            await File.WriteAllTextAsync(listPath, BuildConcatList(prepared.Frames, isVideo), cancellationToken);
-
-            var arguments = new List<string>
+            if (extension == ".zip")
+                await ExportImagesAsync(frames, stagedOutputPath, cancellationToken);
+            else if (preset?.Format == "Gifski")
             {
-                "-y", "-hide_banner", "-loglevel", "error",
-                "-f", "concat",
-                "-safe", "0",
-                "-i", listPath,
-                "-fps_mode", "vfr",
-                "-an"
-            };
+                try
+                {
+                    await Task.Run(() => GifskiExporter.Encode(prepared.Frames, stagedOutputPath,
+                        preset.Quality, cancellationToken), cancellationToken);
+                }
+                catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+                {
+                    throw new InvalidOperationException("Install libgifski.so with PNG support to use Gifski.", ex);
+                }
+            }
+            else
+            {
+                var isVideo = extension is ".mp4" or ".webm" or ".avi" or ".mkv" or ".mov";
+                await File.WriteAllTextAsync(listPath, BuildConcatList(prepared.Frames, isVideo), cancellationToken);
 
-            AddCodecArguments(arguments, stagedOutputPath, prepared.Frames[^1].DelayMs);
-            arguments.Add(stagedOutputPath);
+                var arguments = new List<string>
+                {
+                    "-y", "-hide_banner", "-loglevel", "error",
+                    "-f", "concat",
+                    "-safe", "0",
+                    "-i", listPath,
+                    "-fps_mode", "vfr",
+                    "-an"
+                };
 
-            await _ffmpeg.RunFfmpegCheckedAsync(arguments, cancellationToken);
+                AddCodecArguments(arguments, stagedOutputPath, prepared.Frames[^1].DelayMs, preset?.Quality);
+                arguments.Add(stagedOutputPath);
+
+                await _ffmpeg.RunFfmpegCheckedAsync(arguments, cancellationToken);
+                if (extension == ".webp" && frames.Length > 1)
+                    SetWebpDelays(stagedOutputPath, frames);
+            }
             cancellationToken.ThrowIfCancellationRequested();
             File.Move(stagedOutputPath, outputPath, overwrite: true);
         }
@@ -84,6 +108,44 @@ public sealed class FfmpegExporter
         }
     }
 
+    private static async Task ExportImagesAsync(EditorFrame[] frames, string output, CancellationToken token)
+    {
+        await using var stream = File.Create(output);
+        using var archive = new ZipArchive(stream, ZipArchiveMode.Create);
+        for (var i = 0; i < frames.Length; i++)
+        {
+            await using var input = File.OpenRead(frames[i].FilePath);
+            await using var entry = archive.CreateEntry($"{i:000000}.png", CompressionLevel.NoCompression).Open();
+            await input.CopyToAsync(entry, token);
+        }
+    }
+
+    // FFmpeg guesses the final duration. ANMF stores each delay as a 24-bit millisecond count.
+    private static void SetWebpDelays(string output, EditorFrame[] frames)
+    {
+        using var stream = File.Open(output, FileMode.Open, FileAccess.ReadWrite);
+        using var reader = new BinaryReader(stream);
+        stream.Position = 12;
+        var index = 0;
+        while (stream.Position + 8 <= stream.Length)
+        {
+            var frame = reader.ReadUInt32() == 0x464D4E41; // ANMF
+            var size = (long)reader.ReadUInt32();
+            var next = stream.Position + size + (size & 1);
+            if (next > stream.Length) throw new InvalidDataException("Incomplete WebP output.");
+            if (frame)
+            {
+                if (size < 16 || index == frames.Length || frames[index].DelayMs > 0xffffff)
+                    throw new InvalidDataException("Cannot preserve WebP frame timing.");
+                var ms = frames[index++].DelayMs;
+                stream.Position += 12;
+                stream.Write([(byte)ms, (byte)(ms >> 8), (byte)(ms >> 16)]);
+            }
+            stream.Position = next;
+        }
+        if (index != frames.Length) throw new InvalidDataException("WebP frame count changed during export.");
+    }
+
     private async Task<PreparedExportFrames> PrepareFramesAsync(
         IReadOnlyList<EditorFrame> frames,
         string extension,
@@ -97,7 +159,7 @@ public sealed class FfmpegExporter
 
         var canvasWidth = media.Max(info => info.Width);
         var canvasHeight = media.Max(info => info.Height);
-        if (extension is ".mp4" or ".webm")
+        if (extension is ".mp4" or ".webm" or ".avi" or ".mkv" or ".mov")
         {
             canvasWidth += canvasWidth % 2;
             canvasHeight += canvasHeight % 2;
@@ -209,9 +271,15 @@ public sealed class FfmpegExporter
     private const int MaximumGifFinalDelayCentiseconds = 65535;
     private const double MaximumApngFinalDelaySeconds = 65535;
 
-    private static void AddCodecArguments(ICollection<string> arguments, string outputPath, int lastDelayMs)
+    private static void AddCodecArguments(ICollection<string> arguments, string outputPath, int lastDelayMs, int? quality)
     {
-        switch (Path.GetExtension(outputPath).ToLowerInvariant())
+        var extension = Path.GetExtension(outputPath).ToLowerInvariant();
+        if (quality.HasValue && extension != ".webp")
+        {
+            arguments.Add("-crf");
+            arguments.Add(((100 - quality.Value) / 2 + 1).ToString(CultureInfo.InvariantCulture));
+        }
+        switch (extension)
         {
             case ".gif":
                 arguments.Add("-loop");
@@ -222,13 +290,27 @@ public sealed class FfmpegExporter
                 arguments.Add(Math.Clamp((int)Math.Round(lastDelayMs / 10d), 1, MaximumGifFinalDelayCentiseconds)
                     .ToString(CultureInfo.InvariantCulture));
                 break;
+            case ".webp":
+                arguments.Add("-c:v");
+                arguments.Add("libwebp");
+                arguments.Add("-quality");
+                arguments.Add((quality ?? 90).ToString(CultureInfo.InvariantCulture));
+                arguments.Add("-loop");
+                arguments.Add("0");
+                break;
+            case ".avi":
+            case ".mkv":
+            case ".mov":
             case ".mp4":
                 arguments.Add("-c:v");
                 arguments.Add("libx264");
                 arguments.Add("-pix_fmt");
                 arguments.Add("yuv420p");
-                arguments.Add("-movflags");
-                arguments.Add("+faststart");
+                if (extension is ".mov" or ".mp4")
+                {
+                    arguments.Add("-movflags");
+                    arguments.Add("+faststart");
+                }
                 break;
             case ".webm":
                 arguments.Add("-c:v");
@@ -244,7 +326,7 @@ public sealed class FfmpegExporter
                     .ToString("0.######", CultureInfo.InvariantCulture));
                 break;
             default:
-                throw new NotSupportedException("The Linux editor currently exports GIF, APNG, MP4, and WebM.");
+                throw new NotSupportedException("Unsupported export format.");
         }
     }
 

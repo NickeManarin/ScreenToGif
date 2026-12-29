@@ -56,6 +56,24 @@ public static class RecorderRegion
             regionHeight / renderScaling + 2 * borderThickness + commandBarHeight);
     }
 
+    public static PixelPoint Follow(PixelPoint cursor, PixelSize size, PixelRect screen) =>
+        new(Math.Clamp(cursor.X - size.Width / 2, screen.X, Math.Max(screen.X, screen.Right - size.Width)),
+            Math.Clamp(cursor.Y - size.Height / 2, screen.Y, Math.Max(screen.Y, screen.Bottom - size.Height)));
+
+    public static PixelRect ParseWindow(string output)
+    {
+        int Field(string name)
+        {
+            var line = output.Split('\n').LastOrDefault(line => line.TrimStart().StartsWith(name + ":", StringComparison.Ordinal));
+            return line != null && int.TryParse(line.Split(':')[1], out var value)
+                ? value : throw new InvalidDataException("Cannot read the selected window geometry.");
+        }
+        var rect = new PixelRect(Field("Absolute upper-left X"), Field("Absolute upper-left Y"), Field("Width"), Field("Height"));
+        if (rect.Width is < MinimumSide or > MaximumSide || rect.Height is < MinimumSide or > MaximumSide)
+            throw new InvalidDataException("The selected window is outside the supported size range.");
+        return rect;
+    }
+
     // Away from zero rather than to even: a half pixel always grows the region, so a frame the
     // user sized never silently records one row or column less than it shows.
     private static int ClampSide(double physicalPixels) =>

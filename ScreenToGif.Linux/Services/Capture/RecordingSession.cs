@@ -167,6 +167,14 @@ public sealed class RecordingSession : IAsyncDisposable
         RaiseStateChanged();
     }
 
+    public void Interact()
+    {
+        if (_disposed || _stage != RecordingStage.Recording || Settings.Mode != RecorderCaptureMode.Interaction)
+            return;
+        CaptureFrame(_clock.ElapsedMilliseconds);
+        RaiseStateChanged();
+    }
+
     public void Pause()
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
@@ -249,7 +257,7 @@ public sealed class RecordingSession : IAsyncDisposable
         {
             case RecordingStage.PreStarting:
                 return TickPreStart(now);
-            case RecordingStage.Recording when Settings.Mode == RecorderCaptureMode.Manual:
+            case RecordingStage.Recording when Settings.Mode is RecorderCaptureMode.Manual or RecorderCaptureMode.Interaction:
                 return Timeout.Infinite;
             case RecordingStage.Recording:
                 return TickCapture(now);
@@ -289,7 +297,7 @@ public sealed class RecordingSession : IAsyncDisposable
         }
 
         BeginCapturing(now);
-        return _stage == RecordingStage.Recording ? TickCapture(now) : Timeout.Infinite;
+        return _stage == RecordingStage.Recording && Settings.Mode != RecorderCaptureMode.Interaction ? TickCapture(now) : Timeout.Infinite;
     }
 
     private int TickCapture(long now)

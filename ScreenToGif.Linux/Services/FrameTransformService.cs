@@ -11,7 +11,8 @@ public enum FrameTransformKind
     RotateClockwise,
     RotateCounterClockwise,
     Border,
-    Shadow
+    Shadow,
+    Annotation
 }
 
 public sealed record FrameTransformRequest(
@@ -19,7 +20,8 @@ public sealed record FrameTransformRequest(
     int Width = 0,
     int Height = 0,
     int X = 0,
-    int Y = 0);
+    int Y = 0,
+    FrameAnnotation? Annotation = null);
 
 public sealed record TransformedFrame(EditorFrame Source, string FilePath);
 
@@ -49,14 +51,17 @@ public sealed class FrameTransformService(IFfmpegTool ffmpeg)
                 async (index, token) =>
             {
                 var output = Path.Combine(operationPath, $"{index:000000}.png");
-                await ffmpeg.RunFfmpegCheckedAsync(
-                [
-                    "-y", "-hide_banner", "-loglevel", "error",
-                    "-i", frames[index].FilePath,
-                    "-vf", Filter(request),
-                    "-frames:v", "1",
-                    output
-                ], token);
+                if (request.Annotation is { } annotation)
+                    annotation.Render(frames[index].FilePath, output, (index + 1f) / frames.Count);
+                else
+                    await ffmpeg.RunFfmpegCheckedAsync(
+                    [
+                        "-y", "-hide_banner", "-loglevel", "error",
+                        "-i", frames[index].FilePath,
+                        "-vf", Filter(request),
+                        "-frames:v", "1",
+                        output
+                    ], token);
 
                 if (!File.Exists(output))
                     throw new IOException("FFmpeg did not produce the transformed frame.");

@@ -49,8 +49,7 @@
         <Border x:Name="CommandBar" Grid.Row="1" Container.Sizing="Width" Background="#25272A" BorderBrush="#555A60" BorderThickness="1,1,1,0">
             <Grid Height="31" Margin="6,0" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <Button x:Name="SnapWindowButton" Classes="capture-tool" IsEnabled="False"
-                            ToolTip.Tip="Snapping the frame to a window needs a window-picker service built on global input hooks, which the Linux build does not have.">
+                    <Button x:Name="SnapWindowButton" Classes="capture-tool" Click="SnapWindowClick" ToolTip.Tip="Select an X11 window to record.">
                         <icons:WindowsIcon Kind="Crosshair" Width="20" Height="20" />
                     </Button>
                     <Button x:Name="OptionsButton" Classes="capture-tool" Click="OptionsClick"
@@ -114,7 +113,7 @@
                             ToolTip.Tip="Start recording (F7)">
                         <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                             <icons:WindowsIcon x:Name="RecordButtonIcon" Kind="Record" Width="18" Height="18" />
-                            <TextBlock x:Name="RecordButtonLabel" Text="Record" FontSize="12"
+                            <TextBlock x:Name="RecordButtonLabel" Text="{icons:Translate S.Recorder.Record}" FontSize="12"
                                        VerticalAlignment="Center" TextWrapping="NoWrap" />
                         </StackPanel>
                     </Button>

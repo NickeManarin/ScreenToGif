@@ -11,6 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="../ScreenToGif/Resources/Localization/StringResources.*.xaml"
+                      WithCulture="false" LogicalName="%(Filename)%(Extension)" />
     <AvaloniaResource Include="../ScreenToGif/Resources/Logo.ico" Link="Resources/Logo.ico" />
     <None Include="Resources/screentogif.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="screentogif.desktop" CopyToOutputDirectory="PreserveNewest" />

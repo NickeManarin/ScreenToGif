@@ -51,6 +51,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         Closing += RecorderClosing;
         Closed += RecorderClosed;
         KeyDown += RecorderKeyDown;
+        _pointerTimer.Tick += ReadPointer;
 
         RestoreRememberedPosition();
         RenderCommands();
@@ -72,6 +73,10 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             TryGetPlatformHandle()?.HandleDescriptor);
         if (_wayland)
         {
+            _suppressFieldSync = true;
+            ModeSelector.ItemsSource = CaptureModeChoice.All.Where(item => item.Mode != RecorderCaptureMode.Interaction).ToArray();
+            SeedFieldsFromSettings();
+            _status = RecordingSession.IdleStatus(SelectedMode);
             Height = MinHeight = 170;
             CanResize = false;
             CaptureWidthInput.Minimum = CaptureHeightInput.Minimum = 1;
@@ -134,22 +139,23 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
     {
         _isClosed = true;
         _preparationCancellation?.Cancel();
+        if (_picker is { HasExited: false }) _picker.Kill();
         _inputRegion.Dispose();
         await TearDownRecordingAsync();
     }
 
     private void RecorderKeyDown(object? sender, KeyEventArgs e)
     {
-        // ASM-4: the recorder's shortcuts act only while it has focus; there is no global hook.
-        switch (e.Key)
+        var keys = LinuxSettings.Current.Shortcuts.Parse();
+        switch (Array.FindIndex(keys, key => key.Matches(e)))
         {
-            case Key.F7:
+            case 0:
                 RecordClick(sender, new RoutedEventArgs());
                 break;
-            case Key.F8 when _status.CanStop:
+            case 1 when _status.CanStop:
                 StopClick(sender, new RoutedEventArgs());
                 break;
-            case Key.F9 when _status.CanDiscard:
+            case 2 when _status.CanDiscard:
                 DiscardClick(sender, new RoutedEventArgs());
                 break;
             default:
@@ -268,7 +274,8 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         _suppressFieldSync = true;
         try
         {
-            ModeSelector.SelectedItem = CaptureModeChoice.For(settings.RecorderCaptureMode);
+            ModeSelector.SelectedItem = CaptureModeChoice.For(_wayland && settings.RecorderCaptureMode == RecorderCaptureMode.Interaction
+                ? RecorderCaptureMode.PerSecond : settings.RecorderCaptureMode);
             FrequencyInput.Value = settings.RecorderFramesPerSecond;
         }
         finally
@@ -326,6 +333,13 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             writer = new PngFrameWriter(workspace.CreateBatch(EditorArtifactKind.Recordings));
             var session = new RecordingSession(source, writer, clock, settings, () => _region);
             _loop = new RecordingLoop(session, OnStatusChanged, OnRecordingFailed);
+            _follow = !_wayland && LinuxSettings.Current.FollowCursor;
+            if (_follow || settings.Mode == RecorderCaptureMode.Interaction)
+            {
+                _pointer = new X11ScreenSource();
+                _buttons = 0;
+                _pointerTimer.Start();
+            }
             source = null;
             writer = null;
             _workspace = workspace;
@@ -424,6 +438,9 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
 
     private async Task DisposeLoopAsync()
     {
+        _pointerTimer.Stop();
+        _pointer?.Dispose();
+        _pointer = null;
         var loop = _loop;
         _loop = null;
         if (loop is not null)
@@ -462,15 +479,19 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
                                                           _status.CanSnap);
         RecordButtonIcon.Kind = _status.CanPause ? "Pause" : manual ? "Camera" : "Record";
         RecordButtonLabel.Text = _status.CanPause ? "Pause" : manual ? "Snap" : recording ? "Resume" : "Record";
+        var keys = LinuxSettings.Current.Shortcuts;
+        ToolTip.SetTip(StopButton, $"Stop and open the recording in the editor ({keys.Stop})");
+        ToolTip.SetTip(DiscardButton, $"Discard this recording ({keys.Discard})");
         if (!_sessionUnavailable)
             ToolTip.SetTip(RecordButton, _status.CanPause
-                ? "Pause recording (F7)"
+                ? $"Pause recording ({keys.Record})"
                 : manual
-                    ? "Capture one frame (F7)"
-                    : recording ? "Resume recording (F7)" : "Start recording (F7)");
+                    ? $"Capture one frame ({keys.Record})"
+                    : recording ? $"Resume recording ({keys.Record})" : $"Start recording ({keys.Record})");
 
         // Size is fixed once a recording starts; frequency re-opens while paused, as on Windows.
         var idle = !recording || _status.CanChangeRegion;
+        SnapWindowButton.IsEnabled = !_wayland && !_sessionUnavailable && !recording && !preparing && _picker == null;
         ModeSelector.IsEnabled = idle && !preparing;
         OptionsButton.IsEnabled = !preparing;
         CaptureWidthInput.IsEnabled = idle && !_wayland;
@@ -480,7 +501,7 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
         FrequencyInput.IsEnabled = !preparing && (!recording || _status.CanChangeFrequency);
 
         // Manual captures only on Snap, so it has no rate to show; the other modes name their unit.
-        FrequencyGroup.IsVisible = !manual;
+        FrequencyGroup.IsVisible = !manual && SelectedMode != RecorderCaptureMode.Interaction;
         FrequencyUnit.Text = FrequencyUnitText(SelectedMode);
         ToolTip.SetTip(FrequencyInput, SelectedMode switch
         {
@@ -798,7 +819,8 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
             new(RecorderCaptureMode.PerSecond, "Per second"),
             new(RecorderCaptureMode.PerMinute, "Per minute"),
             new(RecorderCaptureMode.PerHour, "Per hour"),
-            new(RecorderCaptureMode.Manual, "Manual")
+            new(RecorderCaptureMode.Manual, "Manual"),
+            new(RecorderCaptureMode.Interaction, "On click")
         ];
 
         public static CaptureModeChoice For(RecorderCaptureMode mode) =>

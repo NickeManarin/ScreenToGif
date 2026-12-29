@@ -15,6 +15,28 @@ public sealed class RecordingSessionTests
     private static readonly PixelRect Region = new(10, 20, 64, 48);
 
     [Fact]
+    public async Task On_click_only_captures_interactions_while_recording()
+    {
+        var clock = new FakeRecordingClock();
+        await using var session = new RecordingSession(new FakeScreenSource(Region.Size), new FakeFrameWriter(), clock,
+            new RecordingSettings { Mode = RecorderCaptureMode.Interaction, ManualPlaybackDelayMs = 120,
+                PreStartEnabled = true, PreStartSeconds = 1 }, () => Region);
+        session.Record();
+        session.Interact();
+        clock.Advance(1200);
+        session.Tick();
+        Assert.Equal(0, session.FrameCount);
+        session.Interact();
+        session.Pause();
+        session.Interact();
+        Assert.Equal(1, session.FrameCount);
+        session.Record();
+        session.Interact();
+        var frames = await session.StopAsync();
+        Assert.Equal([120, 120], frames.Select(frame => frame.DelayMs));
+    }
+
+    [Fact]
     public async Task Stream_timestamps_measure_frame_gaps_and_exclude_paused_time()
     {
         var clock = new FakeRecordingClock();

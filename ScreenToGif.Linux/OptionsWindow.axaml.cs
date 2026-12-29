@@ -85,12 +85,25 @@ public partial class OptionsWindow : Window
         RemoveOldProjectsCheckBox.IsChecked = settings.RemoveOldProjects;
         RetentionDaysUpDown.Value = Math.Clamp(settings.ProjectRetentionDays, 1, 30);
         FfmpegPathTextBox.Text = settings.FfmpegPath;
+        AutoBorderCheck.IsChecked = settings.AutoBorder;
+        AutoShadowCheck.IsChecked = settings.AutoShadow;
+        AutoProgressCheck.IsChecked = settings.AutoProgress;
+        LanguageList.ItemsSource = new[] { "Auto detect" }.Concat(Translations.Languages.Select(
+            code => $"{System.Globalization.CultureInfo.GetCultureInfo(code).NativeName} ({code})")).ToArray();
+        LanguageList.SelectedIndex = Array.IndexOf(Translations.Languages, settings.Language) + 1;
         LoadRecorderSettings(settings);
     }
 
     private void LoadRecorderSettings(LinuxApplicationSettings settings)
     {
+        RecordKey.Text = settings.Shortcuts.Record;
+        StopKey.Text = settings.Shortcuts.Stop;
+        DiscardKey.Text = settings.Shortcuts.Discard;
+        FollowCursorCheck.IsChecked = settings.FollowCursor;
+        FollowCursorCheck.IsEnabled = InteractionRadio.IsEnabled = !WaylandScreenSource.IsWaylandSession(
+            Environment.GetEnvironmentVariable("XDG_SESSION_TYPE"), TryGetPlatformHandle()?.HandleDescriptor);
         _seededCaptureMode = settings.RecorderCaptureMode;
+        InteractionRadio.IsChecked = settings.RecorderCaptureMode == RecorderCaptureMode.Interaction;
         RecorderManualRadio.IsChecked = settings.RecorderCaptureMode == RecorderCaptureMode.Manual;
         RecorderPerSecondRadio.IsChecked = settings.RecorderCaptureMode == RecorderCaptureMode.PerSecond;
         RecorderPerMinuteRadio.IsChecked = settings.RecorderCaptureMode == RecorderCaptureMode.PerMinute;
@@ -242,7 +255,7 @@ public partial class OptionsWindow : Window
 
         // A fixed frame rate and a manual delay each belong to one capture mode only.
         RecorderFixedFrameRateCheckBox.IsEnabled = RecorderPerSecondRadio.IsChecked == true;
-        RecorderManualDelayRow.IsEnabled = RecorderManualRadio.IsChecked == true;
+        RecorderManualDelayRow.IsEnabled = RecorderManualRadio.IsChecked == true || InteractionRadio.IsChecked == true;
         RecorderPreStartSecondsRow.IsEnabled = RecorderPreStartCheckBox.IsChecked == true;
 
         // The location is remembered only alongside the size, as on Windows, and is cleared when
@@ -290,6 +303,10 @@ public partial class OptionsWindow : Window
         settings.RemoveOldProjects = RemoveOldProjectsCheckBox.IsChecked == true;
         settings.ProjectRetentionDays = (int)(RetentionDaysUpDown.Value ?? 5);
         settings.FfmpegPath = string.IsNullOrWhiteSpace(FfmpegPathTextBox.Text) ? "ffmpeg" : FfmpegPathTextBox.Text.Trim();
+        settings.AutoBorder = AutoBorderCheck.IsChecked == true;
+        settings.AutoShadow = AutoShadowCheck.IsChecked == true;
+        settings.AutoProgress = AutoProgressCheck.IsChecked == true;
+        settings.Language = LanguageList.SelectedIndex > 0 ? Translations.Languages[LanguageList.SelectedIndex - 1] : "";
         ReadRecorderSettings(settings);
     }
 
@@ -302,6 +319,9 @@ public partial class OptionsWindow : Window
             settings.RecorderCaptureMode = captureMode;
         settings.RecorderFixedFrameRate = RecorderFixedFrameRateCheckBox.IsChecked == true;
         settings.RecorderManualPlaybackDelayMs = (int)(RecorderManualDelayUpDown.Value ?? 1000);
+        settings.Shortcuts = new RecorderShortcuts(RecordKey.Text ?? "", StopKey.Text ?? "", DiscardKey.Text ?? "");
+        settings.Shortcuts.Parse();
+        settings.FollowCursor = FollowCursorCheck.IsChecked == true;
         settings.RecorderShowCursor = RecorderShowCursorCheckBox.IsChecked == true;
         settings.RecorderRememberSize = RecorderRememberSizeCheckBox.IsChecked == true;
         settings.RecorderRememberPosition = RecorderRememberPositionCheckBox.IsChecked == true;
@@ -312,6 +332,7 @@ public partial class OptionsWindow : Window
 
     private RecorderCaptureMode SelectedRecorderCaptureMode()
     {
+        if (InteractionRadio.IsChecked == true) return RecorderCaptureMode.Interaction;
         if (RecorderManualRadio.IsChecked == true)
             return RecorderCaptureMode.Manual;
         if (RecorderPerMinuteRadio.IsChecked == true)
@@ -344,6 +365,23 @@ public partial class OptionsWindow : Window
             StorageVolumeText.Text = "Storage status unavailable";
             StorageUsageText.Text = ex.Message;
         }
+    }
+
+    private async void CheckUpdatesClick(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button) return;
+        button.IsEnabled = false;
+        ReleaseStatus.Text = "Checking GitHub releases…";
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            ReleaseStatus.Text = await OnlineServices.Default.CheckUpdatesAsync(timeout.Token);
+        }
+        catch (Exception ex)
+        {
+            ReleaseStatus.Text = $"Could not check for updates. {ex.Message}";
+        }
+        finally { button.IsEnabled = true; }
     }
 
     private async void TestFfmpegClick(object? sender, RoutedEventArgs e)
