@@ -77,6 +77,7 @@ public static class ProjectArchive
         object manifest = windows ? new
         {
             Relative = "",
+            CreationDate = $"/Date({DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()})/",
             Frames = archiveFrames.Select(entry => new { entry.Path, Delay = entry.Frame.DelayMs }),
             size.Width, size.Height, Dpi = 96, BitDepth = 32
         } : new LinuxProjectManifest
