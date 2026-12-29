@@ -146,8 +146,8 @@
                                         </RadioButton>
                                     </Border>
                                     <Border Classes="option-card" Width="135">
-                                        <RadioButton x:Name="StartAutomaticallyRadio" GroupName="StartupMode" IsCheckedChanged="StartupModeChanged">
-                                            <StackPanel Orientation="Horizontal" Spacing="4"><icons:WindowsIcon Kind="Play" Width="32" Height="32" /><TextBlock Text="Start with&#xA;Linux" VerticalAlignment="Center" /></StackPanel>
+                                        <RadioButton x:Name="StartAutomaticallyRadio" GroupName="StartupMode" IsCheckedChanged="StartupModeChanged" IsEnabled="{OnPlatform True, macOS=False}" ToolTip.Tip="{OnPlatform {x:Null}, macOS='Starting at sign-in is not available on macOS yet.'}" ToolTip.ShowOnDisabled="True">
+                                            <StackPanel Orientation="Horizontal" Spacing="4"><icons:WindowsIcon Kind="Play" Width="32" Height="32" /><TextBlock Text="{OnPlatform 'Start with&#xA;Linux', macOS='Start with&#xA;macOS'}" VerticalAlignment="Center" /></StackPanel>
                                         </RadioButton>
                                     </Border>
                                 </StackPanel>

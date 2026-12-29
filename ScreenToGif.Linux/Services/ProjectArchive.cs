@@ -1,4 +1,5 @@
 using ScreenToGif.Linux.Models;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.Json;
@@ -293,8 +294,9 @@ public static class ProjectArchive
             // No process carries that id any more.
             return WorkspaceOwnership.Dead;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
         {
+            // macOS throws Win32Exception for the start time of a process another user owns.
             return WorkspaceOwnership.Unknown;
         }
     }
