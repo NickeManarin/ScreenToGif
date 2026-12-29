@@ -745,7 +745,10 @@ public partial class RecorderWindow : Window, ICaptureShellWindow
 
         var size = RecorderRegion.WindowSizeFor(settings.RecorderWidth, settings.RecorderHeight,
             ViewportBorder, CommandBarHeight, RenderScaling);
-        Width = Math.Max(MinWidth, size.Width);
+
+        // The default is the Windows recorder's width, which would open this bar already collapsed.
+        if (settings.RecorderWidth != new LinuxApplicationSettings().RecorderWidth)
+            Width = Math.Max(MinWidth, size.Width);
         Height = Math.Max(MinHeight, size.Height);
     }
 

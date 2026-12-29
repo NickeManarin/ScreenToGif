@@ -14,7 +14,7 @@ These departures are deliberate:
 
 - The capture mode is a dropdown in the bar rather than a separate frequency button, and the frame count and pre-start countdown show in the bar.
 - Discard is visible whenever a recording is running or paused, and closing the window with frames asks first.
-- The bar is wider than Windows (684 against 530 minimum) because the dropdown and the frame count share it, and the bar's width is the smallest recordable width.
+- The bar is wider than Windows (690 against 530) because the dropdown and the frame count share it. As the window narrows below that, the bar hides its status, size, rate and mode in turn, down to a 216 minimum, so that the bar does not decide how narrow a recording can be.
 - The numeric fields have no spinners, which at 31 px left no room for the value, and they are the dropdown's height.
 - A typed width or height applies on Enter or when the field loses focus, not on every keystroke, and the field then shows the size actually recorded.
 - The frame-rate field, indicator and unit are hidden in Manual and the unit reads fps, fpm or fph by mode, as Windows does.
