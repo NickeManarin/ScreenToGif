@@ -1,5 +1,6 @@
 using ScreenToGif.Util.Codification.Apng.Chunks;
 using System.IO;
+using System.Numerics;
 using System.Text;
 using System.Windows;
 using System.Windows.Media;
@@ -119,8 +120,9 @@ public class Apng : IDisposable
             InternalStream.WriteUInt32(BitHelper.ConvertEndian((uint)rect.Height)); //Height, 4 bytes.
             InternalStream.WriteUInt32(BitHelper.ConvertEndian((uint)rect.X)); //OffsetX, 4 bytes.
             InternalStream.WriteUInt32(BitHelper.ConvertEndian((uint)rect.Y)); //OffsetY, 4 bytes.
-            InternalStream.WriteUInt16(BitHelper.ConvertEndian((ushort)delay)); //Delay numerator, 2 bytes.
-            InternalStream.WriteUInt16(BitHelper.ConvertEndian((ushort)1000)); //Delay denominator, 2 bytes.
+            var (numerator, denominator) = GetFrameDelay(delay);
+            InternalStream.WriteUInt16(BitHelper.ConvertEndian(numerator)); //Delay numerator, 2 bytes.
+            InternalStream.WriteUInt16(BitHelper.ConvertEndian(denominator)); //Delay denominator, 2 bytes.
 
             if (IsFirstFrame)
             {
@@ -159,6 +161,22 @@ public class Apng : IDisposable
 
             IsFirstFrame = false;
         }
+    }
+
+    private static (ushort Numerator, ushort Denominator) GetFrameDelay(int milliseconds)
+    {
+        if (milliseconds <= ushort.MaxValue)
+            return ((ushort)milliseconds, 1000);
+
+        //Both fields in fcTL are unsigned 16-bit values. Reduce the fraction before losing precision.
+        var divisor = (int)BigInteger.GreatestCommonDivisor(milliseconds, 1000);
+        if (milliseconds / divisor <= ushort.MaxValue)
+            return ((ushort)(milliseconds / divisor), (ushort)(1000 / divisor));
+
+        //Use the largest denominator that fits, up to the format limit of 65535 seconds.
+        var denominator = Math.Max(1, ushort.MaxValue * 1000 / milliseconds);
+        var numerator = Math.Min(ushort.MaxValue, Math.Round(milliseconds * denominator / 1000d));
+        return ((ushort)numerator, (ushort)denominator);
     }
 
     private static IEnumerable<byte[]> GetData(Stream ms)
