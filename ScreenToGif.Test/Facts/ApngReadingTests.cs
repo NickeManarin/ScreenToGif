@@ -73,6 +73,38 @@ public class ApngReadingTests
         }
     }
 
+    [Theory]
+    [InlineData(65535, 0)]
+    [InlineData(65536, 0)]
+    [InlineData(65537, 1)] //This millisecond delay cannot be represented exactly in fcTL.
+    [InlineData(66000, 0)] //Three identical 22-second frames can be combined during export.
+    [InlineData(120000, 0)]
+    public void ExportPreservesLongFrameDelays(int delay, int tolerance)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.png");
+
+        try
+        {
+            File.WriteAllBytes(path, Convert.FromBase64String(FfmpegPng));
+
+            using var stream = new MemoryStream();
+            using (var encoder = new Apng(stream, 2, 1))
+            {
+                encoder.AddFrame(path, new Int32Rect(0, 0, 8, 8), delay);
+                encoder.AddFrame(path, new Int32Rect(0, 0, 8, 8), 100);
+            }
+
+            var decoder = new Apng(stream);
+            Assert.True(decoder.ReadFrames());
+            Assert.InRange(decoder.GetFrame(0).Delay, delay - tolerance, delay + tolerance);
+            Assert.Equal(100, decoder.GetFrame(1).Delay);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     [Fact]
     public void FrameIsNotScaledByTheDpi()
     {
